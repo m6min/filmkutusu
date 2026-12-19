@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Nuxt build & generated outputs
+.nuxt/
+.output/
+.nitro/
+.cache/
+.data/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & test artifacts
+*.log
+coverage/
+playwright-report/
+test-results/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+
+# Local planning file
+ROADMAP.md
