@@ -45,6 +45,7 @@ const emit = defineEmits<{
           v-if="actionLabel && actionTo"
           variant="primary"
           :to="actionTo"
+          @click="emit('action')"
         >
           {{ actionLabel }}
         </AppButton>

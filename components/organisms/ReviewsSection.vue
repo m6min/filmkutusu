@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import AppAlert from '~/components/atoms/AppAlert.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
 import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
@@ -43,6 +43,7 @@ const libraryStore = useLibraryStore()
 const localReviews = ref<Review[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
+let requestSeq = 0
 
 const displayedReviews = computed(() => {
   const source = props.reviews ?? (props.filmId ? localReviews.value : libraryStore.publicReviews)
@@ -51,6 +52,7 @@ const displayedReviews = computed(() => {
 
 async function loadReviews(): Promise<void> {
   if (!props.autoFetch || props.reviews !== undefined) return
+  const seq = ++requestSeq
   loading.value = true
   error.value = null
   try {
@@ -58,15 +60,28 @@ async function loadReviews(): Promise<void> {
       filmId: props.filmId,
       maxItems: props.compact ? props.maxItems : 24,
     })
+    if (seq !== requestSeq) return
     if (props.filmId) {
       localReviews.value = items
     }
   } catch (err) {
+    if (seq !== requestSeq) return
     error.value = err instanceof Error ? err.message : 'Yorumlar yüklenirken bir hata oluştu.'
   } finally {
-    loading.value = false
+    if (seq === requestSeq) {
+      loading.value = false
+    }
   }
 }
+
+watch(
+  () => props.filmId,
+  () => {
+    if (import.meta.client) {
+      void loadReviews()
+    }
+  },
+)
 
 onMounted(() => {
   void loadReviews()

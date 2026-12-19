@@ -59,10 +59,10 @@ const yearOptions = computed<SelectOption[]>(() => [
 
 const sortOptions: SelectOption[] = [
   { value: 'popular', label: 'Popülerlik' },
-  { value: 'rating', label: 'En yüksek puan' },
+  { value: 'rating_desc', label: 'En yüksek puan' },
   { value: 'year_desc', label: 'En yeni' },
   { value: 'year_asc', label: 'En eski' },
-  { value: 'title', label: 'Ada göre (A-Z)' },
+  { value: 'title_asc', label: 'Ada göre (A-Z)' },
 ]
 
 const hasActiveFilters = computed(() =>

@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
         </div>
 
         <footer v-if="authStore.isAuthenticated" class="watchlist-drawer__footer">
-          <AppButton to="/hesabim/izleme-listem" variant="primary" block @click="close">
+          <AppButton to="/hesabim/kutum" variant="primary" block @click="close">
             Tüm listeyi yönet
           </AppButton>
         </footer>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import LogoutDialog from '~/components/organisms/LogoutDialog.vue'
 import SiteFooter from '~/components/organisms/SiteFooter.vue'
 import SiteHeader from '~/components/organisms/SiteHeader.vue'
 import ToastContainer from '~/components/organisms/ToastContainer.vue'
+import WatchlistDrawer from '~/components/organisms/WatchlistDrawer.vue'
 </script>
 
 <template>
@@ -16,6 +18,9 @@ import ToastContainer from '~/components/organisms/ToastContainer.vue'
     </main>
 
     <SiteFooter />
+
+    <WatchlistDrawer />
+    <LogoutDialog />
     <ToastContainer />
   </div>
 </template>

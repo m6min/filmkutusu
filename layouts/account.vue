@@ -10,11 +10,10 @@ import type { IconName } from '~/types'
 
 const accountLinks: Array<{ to: string; label: string; icon: IconName; exact?: boolean }> = [
   { to: '/hesabim', label: 'Özet', icon: 'user', exact: true },
-  { to: '/hesabim/izleme-listem', label: 'İzleme listem', icon: 'bookmark' },
+  { to: '/hesabim/kutum', label: 'Film kutum', icon: 'bookmark' },
   { to: '/hesabim/gunluk', label: 'Günlüğüm', icon: 'calendar' },
   { to: '/hesabim/listelerim', label: 'Listelerim', icon: 'list' },
   { to: '/hesabim/yorumlarim', label: 'Yorumlarım', icon: 'edit' },
-  { to: '/hesabim/ayarlar', label: 'Ayarlar', icon: 'filter' },
 ]
 </script>
 

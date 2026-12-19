@@ -20,6 +20,7 @@ const { apiGet } = useApiClient()
 const film = ref<Film | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
+let requestSeq = 0
 
 const isOpen = computed(() => uiStore.activeModal === 'quick-view')
 const filmId = computed(() => uiStore.modalPayload?.filmId ?? '')
@@ -34,15 +35,21 @@ function close(): void {
 
 async function fetchFilm(id: string): Promise<void> {
   if (!id) return
+  const seq = ++requestSeq
   loading.value = true
   error.value = null
   film.value = null
   try {
-    film.value = await apiGet<Film>(`/films/${encodeURIComponent(id)}`)
+    const result = await apiGet<Film>(`/films/${encodeURIComponent(id)}`)
+    if (seq !== requestSeq || !isOpen.value) return
+    film.value = result
   } catch (err) {
+    if (seq !== requestSeq || !isOpen.value) return
     error.value = err instanceof Error ? err.message : 'Film bilgileri yüklenemedi.'
   } finally {
-    loading.value = false
+    if (seq === requestSeq) {
+      loading.value = false
+    }
   }
 }
 
@@ -70,6 +77,8 @@ watch(
       window.addEventListener('keydown', onKeydown)
       if (id) void fetchFilm(id)
     } else {
+      requestSeq += 1
+      loading.value = false
       window.removeEventListener('keydown', onKeydown)
     }
   },
