@@ -3,5 +3,5 @@
   "compilerOptions": {
     "strict": true
   },
-  "exclude": ["server-api", "node_modules", ".nuxt", ".output", "dist"]
+  "exclude": ["server-api", "node_modules", ".output", "dist"]
 }
