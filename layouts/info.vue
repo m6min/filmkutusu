@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import SiteFooter from '~/components/organisms/SiteFooter.vue'
+import SiteHeader from '~/components/organisms/SiteHeader.vue'
+import ToastContainer from '~/components/organisms/ToastContainer.vue'
+</script>
+
+<template>
+  <div class="layout-info">
+    <a href="#main-content" class="skip-link">İçeriğe geç</a>
+    <SiteHeader />
+
+    <main id="main-content" class="layout-info__main" tabindex="-1">
+      <div class="layout-info__container">
+        <slot />
+      </div>
+    </main>
+
+    <SiteFooter />
+    <ToastContainer />
+  </div>
+</template>
+
+<style scoped>
+.layout-info {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+}
+
+.layout-info__main {
+  flex: 1 0 auto;
+  padding: 48px 18px 24px;
+}
+
+.layout-info__container {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .layout-info__main {
+    padding-top: 32px;
+  }
+}
+</style>
