@@ -31,3 +31,27 @@ Bu dosya, `filmkutusu` projesinde gelistirme sureci boyunca yapay zeka araclarin
 - **Amac / Istem Ozeti:** `types/` klasoru altinda film, katalog, kullanici, yorum, gunluk, liste, API ve UI alanlarina ait merkezi TypeScript tip ve arayuzlerinin olusturulmasi ve `types/index.ts` uzerinden `verbatimModuleSyntax` uyumlu bicimde disa aktarilmasi.
 - **Cikti Degerlendirmesi:** Toplam 9 dosya ve 53 tip/arayuz `strict: true` altinda acik `any` ve emoji kullanmadan uretildi; tum capraz dosya bagimliliklari `import type` ve `export type *` ile tanimlandi. Her mantiksal grup ayri Conventional Commit ile kayda alindi.
 - **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 3 - Express 5 Yerel JSON API ve TMDB Snapshot Verileri (Faz 2)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity coklu ajan akisi (api-dev, integrator)
+- **Amac / Istem Ozeti:** Resmi TMDB v3 API'den tek seferlik snapshot scripti (`scripts/fetch-tmdb-snapshot.ts`) ile yerel JSON katalog verilerinin (`server-api/data/`) uretilmesi, Express 5 + TypeScript tabanli 18 GET uclu katalog sunucusunun kurulmasi ve Supertest + Vitest ile API testlerinin yazilmasi.
+- **Cikti Degerlendirmesi:** 140 film, 19 tur, 14 studyo, 6 editoryal secki, bannerlar ve 12 SSS maddesi yerel JSON olarak olusturuldu; TMDB logosu `public/tmdb-logo.svg` konumuna tasindi ve kaynak bildirimi korundu. Kok `package.json` uzerinden `workspaces: ["server-api"]` baglantisi kurularak `npm run typecheck -w server-api` (0 hata) ve `npm test -w server-api` (10/10 test) yesil gecti.
+- **Elle Yapilan Duzeltmeler:** Kok `tsconfig.json` icindeki `exclude` listesine `server-api` eklenerek Nuxt ve Express derleme sinirlari ayrildi.
+
+### Kayit 4 - Atomic Design Bilesen Kutuphanesi ve Layout Kabuklari (Faz 3)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity coklu ajan akisi (atoms-dev, molecules-dev, organisms-dev, integrator)
+- **Amac / Istem Ozeti:** Atomic Design katman kurallarina uygun 17 atom, 14 molekul, 13 organizma ve 4 layout (`default`, `auth`, `account`, `info`) dosyasinin `wp-hw` referans tasarim dili korunarak gelistirilmesi ve `scripts/check-atomic.ts` denetim scriptinin yazilmasi.
+- **Cikti Degerlendirmesi:** Tum bilesenler `<script setup lang="ts">`, `strict: true`, sifir acik `any`, sifir emoji ve `v-html` yasagina uygun uretildi; erisilebilir dokunma hedefleri (48px/44px), `:focus-visible` ve `prefers-reduced-motion` kurallari uygulandi. `npm run check:atomic` calistirildi (48 dosya incelendi, 0 ihlal) ve `npm run typecheck` 0 hata verdi.
+- **Elle Yapilan Duzeltmeler:** Kok `tsconfig.json` icindeki `exclude` dizisinden `.nuxt` kaldirilarak `.nuxt/nuxt.d.ts` global tiplerinin yuklenmesi saglandi.
+
+### Kayit 5 - Firebase Istemci Katmani, Pinia Storelar, Composablelar ve Middleware (Faz 4)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity coklu ajan akisi (state-dev, integrator)
+- **Amac / Istem Ozeti:** `plugins/firebase.client.ts`, 5 koleksiyonlu `firestore.rules` (users, userFilms, reviews, diaryEntries, lists), yardimci moduller (`utils/`), 5 Pinia Setup Store (`ui`, `auth`, `catalog`, `library`, `lists`), 7 composable ve 3 rota middleware (`auth`, `guest`, `valid-film`) dosyasinin olusturulmasi.
+- **Cikti Degerlendirmesi:** Firebase baslatma istemciye ozel ve eksik ortam degiskenlerinde cokmeyecek sekilde guvenli kurgulandi; SSR/hidrasyon tutarliligi korundu. `npm run typecheck` ile 0 hata dogrulandi.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
