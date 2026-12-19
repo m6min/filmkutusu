@@ -23,3 +23,11 @@ Bu dosya, `filmkutusu` projesinde gelistirme sureci boyunca yapay zeka araclarin
 - **Amac / Istem Ozeti:** `.gitignore` ve `AGENTS.md` yonetisim dosyalarinin commit edilmesi, `.env.example` ve `AI-LOG.md` dosyalarinin olusturulmasi, Nuxt 3 + Pinia + TypeScript + Vitest iskeletinin (`routeRules` dahil) kurulmasi ve `wp-hw` referansli temel CSS token'larinin projeye entegre edilmesi.
 - **Cikti Degerlendirmesi:** Kurulum adimlari parcali Conventional Commit yapisiyla planlandi; `ROADMAP.md` dosyasinin ignore edildigi, Nuxt 3.x surumunun ve `strict: true` ayarlarinin korundugu dogrulandi.
 - **Elle Yapilan Duzeltmeler:** Ilk kurulum asamasi icin ek elle duzeltme gerekmedi; tum kontroller otomatik tip ve test komutlariyla dogrulanacak.
+
+### Kayit 2 - Faz 1 Merkezi TypeScript Tipleri (Faz 1)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity coklu ajan akisi (types-author)
+- **Amac / Istem Ozeti:** `types/` klasoru altinda film, katalog, kullanici, yorum, gunluk, liste, API ve UI alanlarina ait merkezi TypeScript tip ve arayuzlerinin olusturulmasi ve `types/index.ts` uzerinden `verbatimModuleSyntax` uyumlu bicimde disa aktarilmasi.
+- **Cikti Degerlendirmesi:** Toplam 9 dosya ve 53 tip/arayuz `strict: true` altinda acik `any` ve emoji kullanmadan uretildi; tum capraz dosya bagimliliklari `import type` ve `export type *` ile tanimlandi. Her mantiksal grup ayri Conventional Commit ile kayda alindi.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
