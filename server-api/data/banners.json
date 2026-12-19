@@ -1,0 +1,41 @@
+[
+  {
+    "id": "hero-main",
+    "placement": "hero",
+    "eyebrow": "filmkutusu",
+    "title": "İzlediğin filmleri biriktir, izleyeceklerine yer aç,",
+    "highlight": "hikâyeni paylaş.",
+    "description": "Kişisel film arşivini oluştur, izleme listeni düzenle, puanla ve yorumlarınla topluluğa katıl.",
+    "ctaLabel": "Kendi filmkutunu oluştur",
+    "ctaTo": "/kayit",
+    "secondaryLabel": "Önce filmlere göz at",
+    "secondaryTo": "/filmler",
+    "imageUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1920&q=80",
+    "photoCredit": "Sunil Prajapati / Unsplash",
+    "photoSourceUrl": "https://unsplash.com/photos/a-theater-with-red-chairs-and-a-projector-screen-x98hoavNuj4"
+  },
+  {
+    "id": "discovery-evening",
+    "placement": "discovery",
+    "eyebrow": "Editoryal Seçkiler",
+    "title": "Bu akşam ne izleyelim?",
+    "description": "Türlere göre filtrelenmiş özenli seçkileri keşfet, ruh haline uygun filmi saniyeler içinde bul.",
+    "ctaLabel": "Seçkileri incele",
+    "ctaTo": "/seckiler/sinema-tarihinin-baslangiclari",
+    "imageUrl": "https://images.unsplash.com/photo-1777047023610-570a81998609?auto=format&fit=crop&w=1200&q=80",
+    "photoCredit": "NASA / Unsplash",
+    "photoSourceUrl": "https://unsplash.com/photos/xJt4Q7WRrJU"
+  },
+  {
+    "id": "join-community",
+    "placement": "join",
+    "eyebrow": "Ücretsiz Hesap",
+    "title": "Film arşivin burada başlasın.",
+    "description": "İzlediğin filmleri günlüğüne ekle, özel listeler oluştur ve sinema zevkini başkalarıyla paylaş.",
+    "ctaLabel": "Hesap oluştur",
+    "ctaTo": "/kayit",
+    "secondaryLabel": "Giriş yap",
+    "secondaryTo": "/giris",
+    "imageUrl": null
+  }
+]

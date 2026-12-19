@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "sinema-tarihinin-baslangiclari",
+    "title": "Unutulmaz Başyapıtlar",
+    "subtitle": "Yıllara meydan okuyan klasikler",
+    "description": "Eleştirmenlerden ve izleyicilerden en yüksek puanları alan, sinema tarihine damga vurmuş seçkin yapımlar.",
+    "curator": "filmkutusu Editör",
+    "coverUrl": "https://image.tmdb.org/t/p/w1280/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+    "accentColor": "#FF7854",
+    "filmIds": [
+      "tmdb-1560520",
+      "tmdb-980431",
+      "tmdb-1311031",
+      "tmdb-1007757",
+      "tmdb-1632181",
+      "tmdb-278",
+      "tmdb-238",
+      "tmdb-1621552",
+      "tmdb-424",
+      "tmdb-240",
+      "tmdb-389",
+      "tmdb-687163"
+    ]
+  },
+  {
+    "slug": "bilim-kurgu-yolculugu",
+    "title": "Bilim Kurgu Yolculuğu",
+    "subtitle": "Uzay, zaman ve gelecek tasvirleri",
+    "description": "İnsanlığın sınırlarını, teknolojiyi ve alternatif evrenleri sorgulatan etkileyici bilim kurgu filmleri.",
+    "curator": "filmkutusu Editör",
+    "coverUrl": "https://image.tmdb.org/t/p/w1280/2I1OFQJ0L9T0dpU6FobKFWV2PxX.jpg",
+    "accentColor": "#4A6FA5",
+    "filmIds": [
+      "tmdb-687163",
+      "tmdb-157336",
+      "tmdb-27205",
+      "tmdb-1891",
+      "tmdb-324857",
+      "tmdb-969681",
+      "tmdb-603",
+      "tmdb-299536",
+      "tmdb-299534",
+      "tmdb-24428"
+    ]
+  },
+  {
+    "slug": "animasyon-dunyasi",
+    "title": "Animasyon Dünyası",
+    "subtitle": "Her yaşa seslenen yaratıcı evrenler",
+    "description": "Görsel anlatımı ve duygusal hikâyeleriyle yetişkinlerin de başucu filmlerine dönüşen animasyonlar.",
+    "curator": "filmkutusu Editör",
+    "coverUrl": "https://image.tmdb.org/t/p/w1280/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+    "accentColor": "#E07A5F",
+    "filmIds": [
+      "tmdb-1560520",
+      "tmdb-980431",
+      "tmdb-1311031",
+      "tmdb-1007757",
+      "tmdb-1218925",
+      "tmdb-129",
+      "tmdb-372058",
+      "tmdb-324857",
+      "tmdb-4935",
+      "tmdb-12477"
+    ]
+  },
+  {
+    "slug": "guclu-dramlar",
+    "title": "Derinlikli Dram Seçkisi",
+    "subtitle": "İnsan hikâyeleri ve unutulmaz performanslar",
+    "description": "İlişkileri, kayıpları ve umutları sarsıcı bir dille işleyen yüksek puanlı dram filmleri.",
+    "curator": "filmkutusu Editör",
+    "coverUrl": "https://image.tmdb.org/t/p/w1280/caBIySpwuFi2i7ynvHIlnxJLOdN.jpg",
+    "accentColor": "#BC3D3A",
+    "filmIds": [
+      "tmdb-1560520",
+      "tmdb-1311031",
+      "tmdb-278",
+      "tmdb-238",
+      "tmdb-424",
+      "tmdb-240",
+      "tmdb-389",
+      "tmdb-157336",
+      "tmdb-13",
+      "tmdb-496243",
+      "tmdb-497",
+      "tmdb-769"
+    ]
+  },
+  {
+    "slug": "aksiyon-ve-macera-gecesi",
+    "title": "Aksiyon ve Macera Gecesi",
+    "subtitle": "Soluksuz izlenen yüksek tempolu seçki",
+    "description": "Hafta sonu ekran başına geçip temponun hiç düşmediği bir gece geçirmek isteyenler için öneriler.",
+    "curator": "filmkutusu Editör",
+    "coverUrl": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+    "accentColor": "#C84B31",
+    "filmIds": [
+      "tmdb-1003596",
+      "tmdb-1170608",
+      "tmdb-969681",
+      "tmdb-1300968",
+      "tmdb-1368337",
+      "tmdb-693134",
+      "tmdb-656908",
+      "tmdb-438631",
+      "tmdb-1003598",
+      "tmdb-299536"
+    ]
+  },
+  {
+    "slug": "hafta-sonu-komedisi",
+    "title": "Hafta Sonu Komedisi",
+    "subtitle": "Gülümseten ve keyif veren yapımlar",
+    "description": "Günün yorgunluğunu atmak için hafif, zekice ve eğlenceli komedi filmlerinden oluşan bir derleme.",
+    "curator": "filmkutusu Editör",
+    "coverUrl": "https://image.tmdb.org/t/p/w1280/6IY6Ok90VrBR4Xnr9DIeCeeCYP2.jpg",
+    "accentColor": "#D4A359",
+    "filmIds": [
+      "tmdb-1584720",
+      "tmdb-1515392",
+      "tmdb-771",
+      "tmdb-1301248",
+      "tmdb-687163",
+      "tmdb-1137888",
+      "tmdb-1653298",
+      "tmdb-1402181",
+      "tmdb-772",
+      "tmdb-496243"
+    ]
+  }
+]

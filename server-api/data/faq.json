@@ -1,0 +1,74 @@
+[
+  {
+    "id": "faq-1",
+    "category": "Genel",
+    "question": "filmkutusu nedir?",
+    "answer": "filmkutusu; film keşfetmeni, izlediğin filmleri kaydetmeni, 0,5 ile 5 arasında puanlamanı, yorum yazmanı ve özel film listeleri oluşturmanı sağlayan Türkçe sinema günlüğü ve katalog uygulamasıdır."
+  },
+  {
+    "id": "faq-2",
+    "category": "Genel",
+    "question": "filmkutusu ücretsiz mi?",
+    "answer": "Evet. Hesap oluşturma, film arama, puanlama, yorum yazma, izleme günlüğü tutma ve özel liste oluşturma gibi tüm özellikler tamamen ücretsizdir."
+  },
+  {
+    "id": "faq-3",
+    "category": "Hesap",
+    "question": "Hesap oluşturmadan filmlere göz atabilir miyim?",
+    "answer": "Elbette. Oturum açmadan tüm katalog, türler, stüdyolar, seçkiler, arama ve film detay sayfalarını özgürce inceleyebilirsin. Yalnızca puanlama, yorum yazma, izleme listesi ve günlük tutma gibi kişisel özellikler için hesap gerekir."
+  },
+  {
+    "id": "faq-4",
+    "category": "Hesap",
+    "question": "Şifremi unuttum, nasıl sıfırlayabilirim?",
+    "answer": "Giriş sayfasındaki Şifremi Unuttum bağlantısına tıklayıp kayıtlı e-posta adresini girebilirsin. Sana güvenli bir şifre sıfırlama bağlantısı gönderilir."
+  },
+  {
+    "id": "faq-5",
+    "category": "Puanlama ve Yorum",
+    "question": "Puanlama sistemi nasıl çalışıyor?",
+    "answer": "Filmleri 0,5 yıldızdan 5 yıldıza kadar yarım yıldız adımlarla puanlayabilirsin. Dilersen yalnızca puan verebilir ya da puanla birlikte yazılı yorum paylaşabilirsin."
+  },
+  {
+    "id": "faq-6",
+    "category": "Puanlama ve Yorum",
+    "question": "Spoiler içeren yorumları nasıl gizleyebilirim?",
+    "answer": "Yorum yazma formunda yer alan Spoiler içerir seçeneğini işaretlediğinde yorumun varsayılan olarak gizli gösterilir. Diğer kullanıcılar isterlerse tek tıkla içeriği açıp okuyabilir."
+  },
+  {
+    "id": "faq-7",
+    "category": "Puanlama ve Yorum",
+    "question": "Yazdığım bir yorumu düzenleyebilir veya silebilir miyim?",
+    "answer": "Evet. Kendi yorumlarını ilgili film detay sayfasından veya hesabındaki yorumlar bölümünden istediğin zaman düzenleyebilir ya da silebilirsin."
+  },
+  {
+    "id": "faq-8",
+    "category": "Listeler ve Günlük",
+    "question": "İzleme listesi ile izleme günlüğü arasındaki fark nedir?",
+    "answer": "İzleme listesi henüz izlemediğin ama daha sonra izlemek istediğin filmleri topladığın listedir. İzleme günlüğü ise izlediğin filmleri tarih, puan ve notlarınla birlikte kronolojik olarak kaydettiğin alandır."
+  },
+  {
+    "id": "faq-9",
+    "category": "Listeler ve Günlük",
+    "question": "Özel film listeleri oluşturabilir miyim?",
+    "answer": "Evet. Hesabım sayfasındaki Listelerim bölümünden tematik listeler oluşturabilir, başlık ve açıklama ekleyebilir, filmleri dilediğin gibi ekleyip çıkarabilirsin."
+  },
+  {
+    "id": "faq-10",
+    "category": "Veri ve Gizlilik",
+    "question": "Film verileri nereden geliyor?",
+    "answer": "Film afişleri, özetler, yönetmen ve oyuncu bilgileri TMDB (The Movie Database) kataloğundan alınan yerel bir anlık görüntü (snapshot) ile sunulur. Çalışan uygulama dış bir API anahtarına bağımlı olmadan çalışır."
+  },
+  {
+    "id": "faq-11",
+    "category": "Veri ve Gizlilik",
+    "question": "Kişisel verilerim güvende mi?",
+    "answer": "Kullanıcı hesapları ve kişisel kütüphane verileri Firebase Authentication ve Cloud Firestore üzerinde saklanır. Güvenlik kuralları sayesinde her kullanıcı yalnızca kendi verisini düzenleyebilir ve silebilir."
+  },
+  {
+    "id": "faq-12",
+    "category": "Listeler ve Günlük",
+    "question": "Bir filmi birden fazla kez izlersem günlüğe ekleyebilir miyim?",
+    "answer": "Evet. Yeniden izleme (rewatch) seçeneğini işaretleyerek aynı filmi farklı izleme tarihleri ve yeni notlarla günlüğüne ekleyebilirsin."
+  }
+]
