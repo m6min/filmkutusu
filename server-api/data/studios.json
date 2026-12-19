@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "marvel-studios",
+    "name": "Marvel Studios",
+    "country": "ABD",
+    "foundedYear": 1993,
+    "description": "Birbirine bağlı süper kahraman evreniyle tanınan yapım stüdyosu.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/mIkZDuulwMPzESbzF9lg3rD8CcO.png",
+    "filmCount": 18
+  },
+  {
+    "slug": "warner-bros-pictures",
+    "name": "Warner Bros. Pictures",
+    "country": "ABD",
+    "foundedYear": 1923,
+    "description": "Büyük ölçekli sinema yapımları ve klasik arşiv filmleriyle tanınan köklü stüdyo.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/zhD3hhtKB5qyv7ZeL4uLpNxgMVU.png",
+    "filmCount": 10
+  },
+  {
+    "slug": "paramount-pictures",
+    "name": "Paramount Pictures",
+    "country": "ABD",
+    "foundedYear": 1912,
+    "description": "Geniş tür yelpazesi ve unutulmaz sinema serileriyle bilinen Amerikan stüdyosu.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/mMr8s78RBL5nzBzkvak9YtwjWQO.png",
+    "filmCount": 8
+  },
+  {
+    "slug": "legendary-pictures",
+    "name": "Legendary Pictures",
+    "country": "ABD",
+    "foundedYear": 2000,
+    "description": "Yüksek bütçeli bilim kurgu ve macera prodüksiyonlarıyla öne çıkan yapım şirketi.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/5UQsZrfbfG2dYJbx8DxfoTr2Bvu.png",
+    "filmCount": 8
+  },
+  {
+    "slug": "pixar",
+    "name": "Pixar",
+    "country": "ABD",
+    "foundedYear": 1986,
+    "description": "Bilgisayar destekli animasyonda güçlü hikâye anlatıcılığıyla öne çıkan stüdyo.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/1TjvGVDMYsj6JBxOAkUHpPEwLf7.png",
+    "filmCount": 8
+  },
+  {
+    "slug": "syncopy",
+    "name": "Syncopy",
+    "country": "Birleşik Krallık",
+    "foundedYear": 2001,
+    "description": "Katmanlı senaryoları ve sinematik ölçeğiyle bilinen İngiliz yapım şirketi.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/3tvBqYsBhxWeHlu62SIJ1el93O7.png",
+    "filmCount": 6
+  },
+  {
+    "slug": "columbia-pictures",
+    "name": "Columbia Pictures",
+    "country": "ABD",
+    "foundedYear": 1924,
+    "description": "Drama, komedi ve aksiyon alanında pek çok klasik esere imza atan stüdyo.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/71BqEFAF4V3qjjMPCpLuyJFB9A.png",
+    "filmCount": 6
+  },
+  {
+    "slug": "pascal-pictures",
+    "name": "Pascal Pictures",
+    "country": "ABD",
+    "foundedYear": null,
+    "description": "Pascal Pictures yapım şirketinin katalogdaki filmleri.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/nw4kyc29QRpNtFbdsBHkRSFavvt.png",
+    "filmCount": 5
+  },
+  {
+    "slug": "20th-century-fox",
+    "name": "20th Century Fox",
+    "country": "ABD",
+    "foundedYear": null,
+    "description": "20th Century Fox yapım şirketinin katalogdaki filmleri.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/nM2MfoMqzJQRiSynsDabOtFKetD.png",
+    "filmCount": 5
+  },
+  {
+    "slug": "new-line-cinema",
+    "name": "New Line Cinema",
+    "country": "ABD",
+    "foundedYear": 1967,
+    "description": "Korku klasiklerinden epik fantastik üçlemelere uzanan güçlü film kataloğu.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/2ycs64eqV5rqKYHyQK0GVoKGvfX.png",
+    "filmCount": 4
+  },
+  {
+    "slug": "universal-pictures",
+    "name": "Universal Pictures",
+    "country": "ABD",
+    "foundedYear": 1912,
+    "description": "Hollywood tarihinin en eski aktif film stüdyolarından biri.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/8lvHyhjr8oUKOOy2dKXoALWKdp0.png",
+    "filmCount": 4
+  },
+  {
+    "slug": "skydance-animation",
+    "name": "Skydance Animation",
+    "country": "ABD",
+    "foundedYear": null,
+    "description": "Skydance Animation yapım şirketinin katalogdaki filmleri.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/xXacUDRuwn3UmlAQSDOORxoDqll.png",
+    "filmCount": 4
+  },
+  {
+    "slug": "kevin-feige-productions",
+    "name": "Kevin Feige Productions",
+    "country": "ABD",
+    "foundedYear": null,
+    "description": "Kevin Feige Productions yapım şirketinin katalogdaki filmleri.",
+    "logoUrl": null,
+    "filmCount": 4
+  },
+  {
+    "slug": "studio-ghibli",
+    "name": "Studio Ghibli",
+    "country": "Japonya",
+    "foundedYear": 1985,
+    "description": "El çizimi animasyonları ve şiirsel dünyalarıyla dünyaca ünlü Japon stüdyosu.",
+    "logoUrl": "https://image.tmdb.org/t/p/w300/uFuxPEZRUcBTEiYIxjHJq62Vr77.png",
+    "filmCount": 3
+  }
+]

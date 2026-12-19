@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "dram",
+    "name": "Dram",
+    "description": "İnsan ilişkileri, içsel çatışmalar ve derin karakter hikâyeleri.",
+    "imageUrl": "https://images.unsplash.com/photo-1772056900817-32d7ac158b79?auto=format&fit=crop&w=800&q=80",
+    "imagePosition": "center",
+    "imageCredit": "Vlad Ionita",
+    "imageSourceUrl": "https://unsplash.com/photos/IzyZpfvLhVM",
+    "featuredOnHome": true,
+    "accentColor": "#BC3D3A",
+    "filmCount": 51
+  },
+  {
+    "slug": "bilim-kurgu",
+    "name": "Bilim-Kurgu",
+    "description": "Gelecek tasvirleri, uzay yolculukları ve teknolojiyle şekillenen dünyalar.",
+    "imageUrl": "https://images.unsplash.com/photo-1777047023610-570a81998609?auto=format&fit=crop&w=800&q=80",
+    "imagePosition": "center",
+    "imageCredit": "NASA",
+    "imageSourceUrl": "https://unsplash.com/photos/xJt4Q7WRrJU",
+    "featuredOnHome": true,
+    "accentColor": "#4A6FA5",
+    "filmCount": 36
+  },
+  {
+    "slug": "komedi",
+    "name": "Komedi",
+    "description": "Gündelik hayatı mizahla aydınlatan, tempo dolu ve eğlenceli filmler.",
+    "imageUrl": "https://images.unsplash.com/photo-1761585501321-862927978237?auto=format&fit=crop&w=800&q=80",
+    "imagePosition": "center 35%",
+    "imageCredit": "Jared Pizarro",
+    "imageSourceUrl": "https://unsplash.com/photos/Ehk94eNSk7Q",
+    "featuredOnHome": true,
+    "accentColor": "#D4A359",
+    "filmCount": 27
+  },
+  {
+    "slug": "animasyon",
+    "name": "Animasyon",
+    "description": "Her yaşa seslenen yaratıcı dünyalar ve özgün görsel anlatımlar.",
+    "imageUrl": "https://images.unsplash.com/photo-1517981834318-5f56734fe518?auto=format&fit=crop&w=800&q=80",
+    "imagePosition": "center",
+    "imageCredit": "Ankush Minda",
+    "imageSourceUrl": "https://unsplash.com/photos/VcD5OD2jDGA",
+    "featuredOnHome": true,
+    "accentColor": "#E07A5F",
+    "filmCount": 26
+  },
+  {
+    "slug": "macera",
+    "name": "Macera",
+    "description": "Bilinmeyen rotalar, keşifler ve soluksuz yolculuklar.",
+    "imageUrl": null,
+    "accentColor": "#5E8B7E",
+    "filmCount": 57
+  },
+  {
+    "slug": "aksiyon",
+    "name": "Aksiyon",
+    "description": "Yüksek tempolu sahneler, takip hikâyeleri ve gerilim dolu anlar.",
+    "imageUrl": null,
+    "accentColor": "#C84B31",
+    "filmCount": 55
+  },
+  {
+    "slug": "gerilim",
+    "name": "Gerilim",
+    "description": "Merak duygusunu diri tutan, psikolojik ve tempolu hikâyeler.",
+    "imageUrl": null,
+    "accentColor": "#5B626A",
+    "filmCount": 28
+  },
+  {
+    "slug": "suc",
+    "name": "Suç",
+    "description": "Soruşturmalar, yeraltı dünyası ve adalet arayışını işleyen yapımlar.",
+    "imageUrl": null,
+    "accentColor": "#7D5A50",
+    "filmCount": 25
+  },
+  {
+    "slug": "fantastik",
+    "name": "Fantastik",
+    "description": "Gerçekliğin sınırlarını aşan büyülü evrenler ve efsaneler.",
+    "imageUrl": null,
+    "accentColor": "#7B6079",
+    "filmCount": 25
+  },
+  {
+    "slug": "aile",
+    "name": "Aile",
+    "description": "Birlikte izlenebilen sıcak, eğlenceli ve ilham verici filmler.",
+    "imageUrl": null,
+    "accentColor": "#D49A6A",
+    "filmCount": 18
+  },
+  {
+    "slug": "romantik",
+    "name": "Romantik",
+    "description": "Aşk, karşılaşmalar ve duygusal bağlar üzerine filmler.",
+    "imageUrl": null,
+    "accentColor": "#C0576A",
+    "filmCount": 14
+  },
+  {
+    "slug": "gizem",
+    "name": "Gizem",
+    "description": "İpuçlarını birleştirerek gerçeğe ulaşılan sürükleyici öyküler.",
+    "imageUrl": null,
+    "accentColor": "#4F5D75",
+    "filmCount": 8
+  },
+  {
+    "slug": "korku",
+    "name": "Korku",
+    "description": "Tansiyonu yükselten, karanlık atmosferli ve ürpertici yapımlar.",
+    "imageUrl": null,
+    "accentColor": "#6E2E35",
+    "filmCount": 6
+  },
+  {
+    "slug": "savas",
+    "name": "Savaş",
+    "description": "Çatışma dönemlerini ve insanlık hikâyelerini ele alan yapımlar.",
+    "imageUrl": null,
+    "accentColor": "#6B635B",
+    "filmCount": 6
+  },
+  {
+    "slug": "tarih",
+    "name": "Tarih",
+    "description": "Geçmiş dönemleri, gerçek olayları ve unutulmaz figürleri anlatan filmler.",
+    "imageUrl": null,
+    "accentColor": "#9A7B4F",
+    "filmCount": 5
+  },
+  {
+    "slug": "muzik",
+    "name": "Müzik",
+    "description": "Müzik, sahne ve ritmin hikâyenin merkezinde olduğu filmler.",
+    "imageUrl": null,
+    "accentColor": "#A65D7F",
+    "filmCount": 3
+  },
+  {
+    "slug": "vahsi-bati",
+    "name": "Vahşi Batı",
+    "description": "Vahşi Batı türündeki seçkin filmler.",
+    "imageUrl": null,
+    "accentColor": "#FF7854",
+    "filmCount": 2
+  },
+  {
+    "slug": "belgesel",
+    "name": "Belgesel",
+    "description": "Gerçek hayat hikâyelerine ve dünyaya yakından bakan yapımlar.",
+    "imageUrl": null,
+    "accentColor": "#6D8299",
+    "filmCount": 1
+  },
+  {
+    "slug": "tv-film",
+    "name": "TV film",
+    "description": "TV film türündeki seçkin filmler.",
+    "imageUrl": null,
+    "accentColor": "#FF7854",
+    "filmCount": 0
+  }
+]
