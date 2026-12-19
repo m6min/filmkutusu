@@ -55,3 +55,27 @@ Bu dosya, `filmkutusu` projesinde gelistirme sureci boyunca yapay zeka araclarin
 - **Amac / Istem Ozeti:** `plugins/firebase.client.ts`, 5 koleksiyonlu `firestore.rules` (users, userFilms, reviews, diaryEntries, lists), yardimci moduller (`utils/`), 5 Pinia Setup Store (`ui`, `auth`, `catalog`, `library`, `lists`), 7 composable ve 3 rota middleware (`auth`, `guest`, `valid-film`) dosyasinin olusturulmasi.
 - **Cikti Degerlendirmesi:** Firebase baslatma istemciye ozel ve eksik ortam degiskenlerinde cokmeyecek sekilde guvenli kurgulandi; SSR/hidrasyon tutarliligi korundu. `npm run typecheck` ile 0 hata dogrulandi.
 - **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 6 - SSR Sayfalari ve Ana Sayfa Bento Yerlesimi (Faz 5)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity coklu ajan akisi (ssr-pages-dev, integrator)
+- **Amac / Istem Ozeti:** `app.vue` ve 8 SSR sayfasinin (`/`, `/filmler`, `/filmler/[id]`, `/arama`, `/turler/[slug]`, `/studyolar/[slug]`, `/seckiler/[slug]`, `/yorumlar`) `wp-hw` ana sayfa yerlesimi ve `useSeoMeta` / `useAsyncData` kurallariyla olusturulmasi.
+- **Cikti Degerlendirmesi:** HeroBanner, "Izlemeye deger" bento secki, "Izleyenlerin gozunden" yorum kutusu, 4 fotografli "Bu aksam ne izleyelim?" tur kartlari ve oturuma duyarli `join-banner` korundu. Film detayinda `valid-film` middleware, puanlama, gunluk, yorum ve benzer filmler baglandi. `npm run typecheck` (0 hata) ve `npm run check:atomic` (48 dosya, 0 ihlal) gecti.
+- **Elle Yapilan Duzeltmeler:** `PaginatedResponse` alan erisimleri `.pagination.*` yapisina uyarlandi.
+
+### Kayit 7 - SSG Statik Sayfalari ve Global Hata Sayfasi (Faz 6)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity coklu ajan akisi (ssg-pages-dev, integrator)
+- **Amac / Istem Ozeti:** 5 SSG sayfasinin (`/hakkinda`, `/sss`, `/iletisim`, `/gizlilik`, `/kullanim-kosullari`) `info` layout'u ve `useSeoMeta` ile, ayrica global Turkce `error.vue` sayfasinin olusturulmasi.
+- **Cikti Degerlendirmesi:** `/hakkinda` sayfasinda resmi `/tmdb-logo.svg` logosu ve TMDB kaynak bildirimi korundu. `/sss` sayfasinda prerender dayanikliligi icin yerel yedek SSS verisi ve erisilebilir akordeon uygulandi; `/iletisim` formunda istemci tarafli dogrulama ve bildirim eklendi. `npm run typecheck` ve `npm run check:atomic` yesil gecti.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 8 - CSR Kimlik Dogrulama ve Hesap Sayfalari (Faz 7)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity coklu ajan akisi (csr-pages-dev, integrator)
+- **Amac / Istem Ozeti:** 9 CSR sayfasinin (`/giris`, `/kayit`, `/sifre-sifirla`, `/hesabim`, `/hesabim/kutum`, `/hesabim/gunluk`, `/hesabim/listelerim`, `/hesabim/listelerim/[id]`, `/hesabim/yorumlarim`) ve `pages/hesabim.vue` ust kabugunun `auth`/`guest` middleware korumalariyla olusturulmasi.
+- **Cikti Degerlendirmesi:** Giris sonrasi guvenli `redirect` kontrolu, dogrulamali formlar, kutuphane sekmeleri, izleme gunlugu filtreleri, ozel liste olusturma/duzenleme/film ekleme ve yorum duzenleme/silme akislari tamamlandi. `npm run typecheck` ve `npm run check:atomic` 0 hata/ihlal ile gecti.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
