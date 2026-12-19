@@ -2,6 +2,9 @@
   "name": "filmkutusu",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "server-api"
+  ],
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
