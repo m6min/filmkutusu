@@ -1,0 +1,182 @@
+/* filmkutusu: İşlem hiyerarşisi ve buton stilleri.
+   primary = ilerle/kaydet, secondary = yardımcı işlem, priority = öne çıkan marka eylemi,
+   danger = onaylanmış silme/çıkış, ghost = sade çerçevesiz aksiyon, text-link = düşük öncelik. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-primary);
+  max-width: 100%;
+  padding: 12px 20px;
+  gap: var(--touch-gap);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font: 600 13px/1.5 var(--font-body);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+  transform: none;
+  touch-action: manipulation;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.button .app-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.secondary {
+  background: var(--surface);
+  color: var(--pearl);
+  border-color: var(--control-border);
+}
+
+.button.priority {
+  background: var(--priority);
+  border-color: var(--priority);
+  color: var(--pearl);
+}
+
+.button.danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.button.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pearl);
+}
+
+.button.large-button {
+  min-height: 52px;
+  padding-inline: 24px;
+  font-size: 14px;
+}
+
+.button.compact {
+  min-height: var(--touch-secondary);
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-secondary);
+  min-width: var(--touch-secondary);
+  max-width: 100%;
+  padding: 10px 12px;
+  gap: var(--touch-gap);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--pearl);
+  font: 500 13px/1.5 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.text-link .app-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Tüm ekranların üst kenarında ince marka vurgu çizgisi. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--priority);
+  pointer-events: none;
+  z-index: calc(var(--z-header) + 1);
+}
+
+.button:disabled,
+.text-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.button.primary:disabled {
+  background: var(--accent);
+}
+
+.button:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+button:focus-visible,
+a.button:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button.primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  .button.secondary:hover:not(:disabled) {
+    background: var(--surface-raised);
+    border-color: var(--muted);
+  }
+
+  .button.priority:hover:not(:disabled) {
+    background: var(--priority-hover);
+    border-color: var(--priority-hover);
+    color: var(--pearl);
+  }
+
+  .button.danger:hover:not(:disabled) {
+    background: var(--danger-bg-hover);
+    border-color: var(--danger-border-hover);
+  }
+
+  .button.ghost:hover:not(:disabled) {
+    background: var(--surface-raised);
+    border-color: var(--line);
+  }
+
+  .text-link:hover:not(:disabled) {
+    background: var(--surface-raised);
+    color: var(--pearl);
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .button {
+    padding-inline: 16px;
+  }
+
+  .button.large-button {
+    padding-inline: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .text-link {
+    transition: none;
+  }
+}

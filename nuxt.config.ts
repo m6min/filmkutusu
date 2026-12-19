@@ -2,6 +2,11 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-03-01',
   devtools: { enabled: true },
   modules: ['@pinia/nuxt'],
+  css: [
+    '~/assets/css/tokens.css',
+    '~/assets/css/base.css',
+    '~/assets/css/buttons.css',
+  ],
   components: [{ path: '~/components', pathPrefix: false }],
   typescript: {
     strict: true,

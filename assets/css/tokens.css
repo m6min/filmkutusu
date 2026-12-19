@@ -1,0 +1,102 @@
+/* filmkutusu: Merkezi tasarım token'ları (palet, tipografi, aralık, hareket ve katmanlar). */
+:root {
+  color-scheme: dark;
+
+  /* Zemin ve yüzey renkleri */
+  --ink: #121110;
+  --surface: #272321;
+  --surface-raised: #35302b;
+  --surface-input: #1c1917;
+
+  /* Metin renkleri */
+  --pearl: #fff7ed;
+  --text-soft: #f4eadd;
+  --muted: #cfc4b7;
+  --placeholder: #c1b5a7;
+
+  /* Vurgu ve aksiyon renkleri */
+  --accent: #ff7854;
+  --accent-hover: #ff9476;
+  --accent-soft: #ffb08f;
+  --on-accent: #21120d;
+  --priority: #bc3d3a;
+  --priority-hover: #a93230;
+
+  /* Puanlama ve kenarlık renkleri */
+  --rating: #ffd27a;
+  --star-outline: #a69a8b;
+  --line: #50483f;
+  --control-border: #928477;
+  --focus-ring: #fff0d5;
+
+  /* Durum renkleri: yüzey, kenarlık ve metin */
+  --danger-bg: #432b2b;
+  --danger-bg-hover: #543333;
+  --danger-border: #926461;
+  --danger-border-hover: #b8857e;
+  --danger-text: #ffe2dc;
+
+  --success-bg: #1e3326;
+  --success-border: #4d7d5e;
+  --success-text: #d7f5e1;
+
+  --warning-bg: #3b2f1c;
+  --warning-border: #9a7b44;
+  --warning-text: #ffebc2;
+
+  --info-bg: #1f2b38;
+  --info-border: #557696;
+  --info-text: #d8ebff;
+
+  /* Tipografi */
+  --font-heading: 'Syne', 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+
+  /* Köşe yarıçapları */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-button: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Boşluk ölçeği */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Dokunma hedefleri ve bitişik hedef boşluğu */
+  --touch-primary: 48px;
+  --touch-secondary: 44px;
+  --touch-gap: 8px;
+
+  /* Kabuk (shell) ve üst çubuk ölçüleri */
+  --shell-max: 1120px;
+  --shell-gutter: 64px;
+  --shell-gutter-mobile: 36px;
+  --header-height: 90px;
+  --header-height-mobile: 76px;
+
+  /* Hareket geçişleri */
+  --motion: 180ms ease;
+  --motion-fast: 160ms ease;
+
+  /* Z-index katmanları */
+  --z-base: 0;
+  --z-header: 20;
+  --z-dropdown: 40;
+  --z-overlay: 60;
+  --z-modal: 80;
+  --z-skip: 100;
+
+  /* Ana sayfa sinematik hero görseli */
+  --cinema-image: url('https://images.unsplash.com/photo-1710943927636-b9778251a7f2?auto=format&fit=crop&w=2000&q=85');
+}
