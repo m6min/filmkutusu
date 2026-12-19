@@ -1,0 +1,286 @@
+<script setup lang="ts">
+import { computed, reactive, ref } from 'vue'
+import AppAlert from '~/components/atoms/AppAlert.vue'
+import AppButton from '~/components/atoms/AppButton.vue'
+import AppCheckbox from '~/components/atoms/AppCheckbox.vue'
+import AppHeading from '~/components/atoms/AppHeading.vue'
+import AppIcon from '~/components/atoms/AppIcon.vue'
+import AppInput from '~/components/atoms/AppInput.vue'
+import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
+import AppTextarea from '~/components/atoms/AppTextarea.vue'
+import DiaryRow from '~/components/molecules/DiaryRow.vue'
+import EmptyState from '~/components/molecules/EmptyState.vue'
+import FormField from '~/components/molecules/FormField.vue'
+import StarRatingInput from '~/components/molecules/StarRatingInput.vue'
+import { useLibrary } from '~/composables/useLibrary'
+import { useToast } from '~/composables/useToast'
+import type { DiaryEntry, FilmRatingValue, FilmSummary } from '~/types'
+
+const props = withDefaults(
+  defineProps<{
+    entries?: DiaryEntry[]
+    loading?: boolean
+    film?: Pick<FilmSummary, 'id' | 'title' | 'year' | 'posterUrl'> | null
+    showAddForm?: boolean
+  }>(),
+  {
+    entries: undefined,
+    loading: false,
+    film: null,
+    showAddForm: false,
+  },
+)
+
+const emit = defineEmits<{
+  edit: [entry: DiaryEntry]
+  delete: [entry: DiaryEntry]
+  saved: [entry: DiaryEntry]
+}>()
+
+const library = useLibrary()
+const toast = useToast()
+
+const formOpen = ref(props.showAddForm)
+const submitting = ref(false)
+const formError = ref<string | null>(null)
+
+const today = new Date().toISOString().slice(0, 10)
+const draft = reactive<{
+  watchedDate: string
+  rating: FilmRatingValue | null
+  liked: boolean
+  rewatch: boolean
+  note: string
+}>({
+  watchedDate: today,
+  rating: null,
+  liked: false,
+  rewatch: false,
+  note: '',
+})
+
+const resolvedEntries = computed(() => props.entries ?? library.diaryEntries.value)
+const isLoading = computed(() => props.loading || library.loading.value)
+
+function resetDraft(): void {
+  draft.watchedDate = today
+  draft.rating = null
+  draft.liked = false
+  draft.rewatch = false
+  draft.note = ''
+  formError.value = null
+}
+
+async function handleSubmit(): Promise<void> {
+  if (!props.film) return
+  if (!draft.watchedDate) {
+    formError.value = 'İzleme tarihini seçmelisin.'
+    return
+  }
+
+  submitting.value = true
+  formError.value = null
+  try {
+    const created = await library.submitDiaryEntry(props.film, {
+      filmId: props.film.id,
+      watchedDate: draft.watchedDate,
+      rating: draft.rating,
+      liked: draft.liked,
+      rewatch: draft.rewatch,
+      note: draft.note,
+    })
+    if (created) {
+      resetDraft()
+      formOpen.value = false
+      emit('saved', created)
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+
+async function handleDelete(entry: DiaryEntry): Promise<void> {
+  emit('delete', entry)
+  if (props.entries !== undefined) return
+  const ok = await library.deleteDiaryEntry(entry.id)
+  if (ok) {
+    toast.success('Günlük kaydı silindi.')
+  } else {
+    toast.error('Günlük kaydı silinemedi.')
+  }
+}
+</script>
+
+<template>
+  <section class="diary-section" aria-label="İzleme günlüğü">
+    <div v-if="film" class="diary-section__header">
+      <AppHeading :level="2" visual-size="md">İzleme günlüğü</AppHeading>
+      <AppButton
+        variant="secondary"
+        size="compact"
+        @click="formOpen = !formOpen"
+      >
+        <AppIcon :name="formOpen ? 'close' : 'plus'" :size="16" />
+        <span>{{ formOpen ? 'Formu kapat' : 'Günlüğe ekle' }}</span>
+      </AppButton>
+    </div>
+
+    <form
+      v-if="film && formOpen"
+      class="diary-section__form"
+      novalidate
+      @submit.prevent="handleSubmit"
+    >
+      <AppAlert v-if="formError" tone="error" :message="formError" />
+
+      <div class="diary-section__row">
+        <FormField label="İzleme tarihi" for="diary-watched-date" required>
+          <template #default="{ id }">
+            <AppInput
+              :id="id"
+              v-model="draft.watchedDate"
+              type="date"
+              :disabled="submitting"
+            />
+          </template>
+        </FormField>
+
+        <div class="diary-section__rating">
+          <span class="diary-section__label">Puanın</span>
+          <StarRatingInput v-model="draft.rating" :disabled="submitting" />
+        </div>
+      </div>
+
+      <FormField label="Kısa not" for="diary-note">
+        <template #default="{ id }">
+          <AppTextarea
+            :id="id"
+            v-model="draft.note"
+            :rows="2"
+            :maxlength="300"
+            placeholder="Bu izlemede sende kalan bir detay..."
+            :disabled="submitting"
+          />
+        </template>
+      </FormField>
+
+      <div class="diary-section__checks">
+        <AppCheckbox
+          id="diary-liked"
+          v-model="draft.liked"
+          label="Bu filmi beğendim"
+          :disabled="submitting"
+        />
+        <AppCheckbox
+          id="diary-rewatch"
+          v-model="draft.rewatch"
+          label="Yeniden izleme"
+          :disabled="submitting"
+        />
+      </div>
+
+      <div class="diary-section__actions">
+        <AppButton variant="ghost" :disabled="submitting" @click="formOpen = false">
+          Vazgeç
+        </AppButton>
+        <AppButton type="submit" variant="primary" :loading="submitting">
+          Günlüğe kaydet
+        </AppButton>
+      </div>
+    </form>
+
+    <div v-if="isLoading" class="diary-section__list" aria-busy="true" aria-label="Günlük kayıtları yükleniyor">
+      <AppSkeleton v-for="n in 3" :key="n" variant="rect" height="72px" />
+    </div>
+
+    <EmptyState
+      v-else-if="resolvedEntries.length === 0"
+      icon="calendar"
+      title="Günlük kaydı bulunamadı"
+      description="İzlediğin filmleri tarih ve kısa notlarla kaydederek sinema günlüğünü oluşturabilirsin."
+      action-label="Filmlere göz at"
+      action-to="/filmler"
+    />
+
+    <div v-else class="diary-section__list">
+      <DiaryRow
+        v-for="entry in resolvedEntries"
+        :key="entry.id"
+        :entry="entry"
+        @edit="emit('edit', $event)"
+        @delete="handleDelete"
+      />
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.diary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.diary-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diary-section__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.diary-section__row {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+
+.diary-section__rating {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diary-section__label {
+  color: var(--pearl);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.diary-section__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.diary-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.diary-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 680px) {
+  .diary-section__row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
