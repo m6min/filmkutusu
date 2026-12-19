@@ -73,6 +73,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   let unsubscribeAuth: Unsubscribe | null = null
   let initPromise: Promise<void> | null = null
+  let registering = false
 
   const isAuthenticated = computed(() => Boolean(uid.value))
   const displayName = computed(() => profile.value?.displayName ?? '')
@@ -142,6 +143,9 @@ export const useAuthStore = defineStore('auth', () => {
       }
 
       unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
+        if (registering) {
+          return
+        }
         if (!user) {
           uid.value = null
           profile.value = null
@@ -204,6 +208,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     loading.value = true
     error.value = null
+    registering = true
 
     try {
       const credential = await createUserWithEmailAndPassword(auth, input.email.trim(), input.password)
@@ -242,6 +247,7 @@ export const useAuthStore = defineStore('auth', () => {
       error.value = mapFirebaseError(err, 'Kayıt olurken bir hata oluştu.')
       return false
     } finally {
+      registering = false
       loading.value = false
     }
   }

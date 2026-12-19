@@ -21,7 +21,9 @@ const props = withDefaults(
 
 const generatedId = useId()
 const resolvedFor = computed(() => props.for ?? props.id ?? generatedId)
-const hintId = computed(() => (props.hint ? `${resolvedFor.value}-hint` : undefined))
+const hintId = computed(() =>
+  props.hint && !props.error ? `${resolvedFor.value}-hint` : undefined,
+)
 const errorId = computed(() => (props.error ? `${resolvedFor.value}-error` : undefined))
 
 const describedBy = computed(() => {

@@ -51,6 +51,12 @@ export const useUiStore = defineStore('ui', () => {
       durationMs,
     }
 
+    if (toasts.value.length >= 4) {
+      const dropped = toasts.value.slice(0, toasts.value.length - 3)
+      for (const oldItem of dropped) {
+        clearToastTimer(oldItem.id)
+      }
+    }
     toasts.value = [...toasts.value.slice(-3), item]
 
     if (import.meta.client && durationMs > 0) {

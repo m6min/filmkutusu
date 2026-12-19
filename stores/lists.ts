@@ -164,13 +164,24 @@ export const useListsStore = defineStore('lists', () => {
       return false
     }
 
-    const existing = getListById(listId) ?? (activeList.value?.id === listId ? activeList.value : null)
-    const patch = {
-      title: draft.title !== undefined ? draft.title.trim() : (existing?.title ?? ''),
-      description:
-        draft.description !== undefined ? draft.description.trim() : (existing?.description ?? ''),
-      isPublic: draft.isPublic !== undefined ? draft.isPublic : (existing?.isPublic ?? true),
+    if (draft.title !== undefined && draft.title.trim().length < 2) {
+      error.value = 'Liste başlığı en az 2 karakter olmalıdır.'
+      return false
+    }
+
+    const patch: Partial<Pick<FilmList, 'title' | 'description' | 'isPublic'>> & {
+      updatedAt: string
+    } = {
       updatedAt: new Date().toISOString(),
+    }
+    if (draft.title !== undefined) {
+      patch.title = draft.title.trim()
+    }
+    if (draft.description !== undefined) {
+      patch.description = draft.description.trim()
+    }
+    if (draft.isPublic !== undefined) {
+      patch.isPublic = draft.isPublic
     }
 
     error.value = null

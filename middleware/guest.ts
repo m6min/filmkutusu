@@ -11,9 +11,11 @@ export default defineNuxtRouteMiddleware(async (to) => {
   }
 
   if (authStore.isAuthenticated) {
-    const redirect = typeof to.query.redirect === 'string' && to.query.redirect.startsWith('/')
-      ? to.query.redirect
-      : '/hesabim'
+    const rawRedirect = typeof to.query.redirect === 'string' ? to.query.redirect : ''
+    const redirect =
+      rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') && !rawRedirect.startsWith('/\\')
+        ? rawRedirect
+        : '/hesabim'
     return navigateTo(redirect)
   }
 })

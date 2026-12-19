@@ -71,9 +71,10 @@ function onClear(): void {
         @update:model-value="emit('update:modelValue', $event)"
       />
       <button
-        v-if="hasValue"
+        v-if="hasValue && !disabled"
         type="button"
         class="search-bar__clear"
+        :disabled="disabled"
         aria-label="Aramayı temizle"
         @click="onClear"
       >

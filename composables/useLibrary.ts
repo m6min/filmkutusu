@@ -17,6 +17,7 @@ export function useLibrary() {
   const libraryStore = useLibraryStore()
   const listsStore = useListsStore()
   const uiStore = useUiStore()
+  const route = useRoute()
 
   const {
     filmStates,
@@ -46,7 +47,6 @@ export function useLibrary() {
     if (authStore.isAuthenticated) {
       return true
     }
-    const route = useRoute()
     uiStore.openModal('login', {
       redirectTo: route.fullPath,
       reason: reason ?? 'Bu işlemi yapmak için oturum açmanız gerekiyor.',
