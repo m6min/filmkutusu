@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isCreatingOwnDoc() {
+      return isSignedIn() && request.resource.data.uid == request.auth.uid;
+    }
+
+    function isUpdatingOwnDoc() {
+      return isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid;
+    }
+
+    function isDeletingOwnDoc() {
+      return isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    function isValidRating(value) {
+      return value == null
+        || (value is number && value >= 0.5 && value <= 5 && (value * 2) % 1 == 0);
+    }
+
+    // 1. Kullanici profilleri: giris yapan kullanici kendi profilini okur/yazar.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.username is string;
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(uid);
+    }
+
+    // 2. Kullanici film durumlari (izlendi, begendi, izleme listesi, puan): yalnizca sahibi erisir.
+    match /userFilms/{docId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isCreatingOwnDoc()
+        && request.resource.data.filmId is string
+        && isValidRating(request.resource.data.rating);
+      allow update: if isUpdatingOwnDoc()
+        && isValidRating(request.resource.data.rating);
+      allow delete: if isDeletingOwnDoc();
+    }
+
+    // 3. Yorumlar: herkese acik okunur; yalnizca sahibi olusturur, gunceller veya siler.
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isCreatingOwnDoc()
+        && request.resource.data.filmId is string
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 10
+        && isValidRating(request.resource.data.rating);
+      allow update: if isUpdatingOwnDoc()
+        && isValidRating(request.resource.data.rating);
+      allow delete: if isDeletingOwnDoc();
+    }
+
+    // 4. Izleme gunlugu kayitlari: yalnizca sahibi erisir.
+    match /diaryEntries/{entryId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isCreatingOwnDoc()
+        && request.resource.data.filmId is string
+        && request.resource.data.watchedDate is string
+        && isValidRating(request.resource.data.rating);
+      allow update: if isUpdatingOwnDoc()
+        && isValidRating(request.resource.data.rating);
+      allow delete: if isDeletingOwnDoc();
+    }
+
+    // 5. Ozel film listeleri: herkese acik listeler okunur, ozel listeler yalnizca sahibine aciktir.
+    match /lists/{listId} {
+      allow read: if resource.data.isPublic == true
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isCreatingOwnDoc()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.isPublic is bool;
+      allow update: if isUpdatingOwnDoc()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2;
+      allow delete: if isDeletingOwnDoc();
+    }
+
+    // Varsayilan reddetme: tanimlanmamis tum yollar kapalidir.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
