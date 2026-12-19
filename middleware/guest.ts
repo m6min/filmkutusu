@@ -1,0 +1,19 @@
+import { useAuthStore } from '~/stores/auth'
+
+export default defineNuxtRouteMiddleware(async (to) => {
+  if (!import.meta.client) {
+    return
+  }
+
+  const authStore = useAuthStore()
+  if (!authStore.initialized) {
+    await authStore.init()
+  }
+
+  if (authStore.isAuthenticated) {
+    const redirect = typeof to.query.redirect === 'string' && to.query.redirect.startsWith('/')
+      ? to.query.redirect
+      : '/hesabim'
+    return navigateTo(redirect)
+  }
+})
