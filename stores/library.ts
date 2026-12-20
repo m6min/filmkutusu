@@ -278,7 +278,6 @@ export const useLibraryStore = defineStore('library', () => {
     const now = new Date().toISOString()
     const payload: Omit<Review, 'id'> = {
       uid: authStore.uid,
-      authorName: authStore.profile.displayName,
       authorUsername: authStore.profile.username,
       authorAvatarColor: authStore.profile.avatarColor,
       filmId: film.id,

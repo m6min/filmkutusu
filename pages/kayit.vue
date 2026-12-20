@@ -12,7 +12,6 @@ import { useToast } from '~/composables/useToast'
 import {
   validateEmailField,
   validatePasswordField,
-  validateRequiredText,
   validateUsernameField,
 } from '~/utils/validators'
 
@@ -29,7 +28,6 @@ const auth = useAuth()
 const toast = useToast()
 
 const form = ref({
-  displayName: '',
   username: '',
   email: '',
   password: '',
@@ -37,7 +35,6 @@ const form = ref({
 })
 
 const { errors, validateField, validateAll, clearFieldError } = useFormValidation(form, {
-  displayName: (value) => validateRequiredText(value, 'Ad soyad', 2, 60),
   username: (value) => validateUsernameField(value),
   email: (value) => validateEmailField(value),
   password: (value) => validatePasswordField(value, 6),
@@ -59,7 +56,6 @@ async function handleSubmit(): Promise<void> {
   }
 
   const ok = await auth.register({
-    displayName: form.value.displayName,
     username: form.value.username,
     email: form.value.email,
     password: form.value.password,
@@ -91,29 +87,6 @@ async function handleSubmit(): Promise<void> {
     />
 
     <form class="auth-page__form" novalidate @submit.prevent="handleSubmit">
-      <FormField
-        label="Ad soyad"
-        for="register-name"
-        :error="errors.displayName"
-        required
-      >
-        <template #default="{ id, describedBy, invalid }">
-          <AppInput
-            :id="id"
-            v-model="form.displayName"
-            name="displayName"
-            autocomplete="name"
-            placeholder="Deniz Kaya"
-            :maxlength="60"
-            :aria-describedby="describedBy"
-            :invalid="invalid"
-            :disabled="auth.loading.value"
-            @update:model-value="clearFieldError('displayName')"
-            @blur="validateField('displayName')"
-          />
-        </template>
-      </FormField>
-
       <FormField
         label="Kullanıcı adı"
         for="register-username"

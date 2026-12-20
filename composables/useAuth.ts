@@ -16,7 +16,7 @@ export function useAuth() {
     error,
     isConfigured,
     isAuthenticated,
-    displayName,
+    username,
     userEmail,
   } = storeToRefs(authStore)
 
@@ -44,8 +44,7 @@ export function useAuth() {
   async function register(input: {
     email: string
     password: string
-    displayName: string
-    username?: string
+    username: string
   }): Promise<boolean> {
     const ok = await authStore.register(input)
     if (ok) {
@@ -69,7 +68,7 @@ export function useAuth() {
     error,
     isConfigured,
     isAuthenticated,
-    displayName,
+    username,
     userEmail,
     init,
     login,

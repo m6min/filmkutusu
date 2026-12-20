@@ -34,7 +34,6 @@ service cloud.firestore {
       allow read: if isOwner(uid);
       allow create: if isOwner(uid)
         && request.resource.data.uid == uid
-        && request.resource.data.displayName is string
         && request.resource.data.username is string;
       allow update: if isOwner(uid)
         && request.resource.data.uid == resource.data.uid;

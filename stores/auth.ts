@@ -45,16 +45,26 @@ function getFirebaseClients(): { auth: Auth | null; db: Firestore | null; ready:
   }
 }
 
-function buildFallbackProfile(user: User, displayNameOverride?: string): UserProfile {
+function normalizeUsername(raw: string, fallbackSeed: string): string {
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]/g, '')
+    .slice(0, 24)
+  if (cleaned.length >= 3) {
+    return cleaned
+  }
+  return (slugifyTr(fallbackSeed) || 'sinefil').slice(0, 24)
+}
+
+function buildFallbackProfile(user: User, usernameOverride?: string): UserProfile {
   const now = new Date().toISOString()
   const email = user.email ?? ''
-  const baseName = displayNameOverride?.trim() || user.displayName?.trim() || email.split('@')[0] || 'Sinefil'
-  const usernameSeed = slugifyTr(baseName) || 'sinefil'
+  const fallbackSeed = user.displayName?.trim() || email.split('@')[0] || 'sinefil'
   return {
     uid: user.uid,
     email,
-    displayName: baseName,
-    username: usernameSeed.slice(0, 20),
+    username: normalizeUsername(usernameOverride ?? '', fallbackSeed),
     bio: '',
     avatarColor: pickAvatarColor(user.uid),
     favoriteGenreSlugs: [],
@@ -76,7 +86,7 @@ export const useAuthStore = defineStore('auth', () => {
   let registering = false
 
   const isAuthenticated = computed(() => Boolean(uid.value))
-  const displayName = computed(() => profile.value?.displayName ?? '')
+  const username = computed(() => profile.value?.username ?? '')
   const userEmail = computed(() => profile.value?.email ?? '')
 
   async function loadUserProfile(user: User, db: Firestore | null): Promise<UserProfile> {
@@ -92,14 +102,10 @@ export const useAuthStore = defineStore('auth', () => {
       return {
         uid: user.uid,
         email: typeof data.email === 'string' ? data.email : (user.email ?? ''),
-        displayName:
-          typeof data.displayName === 'string' && data.displayName.trim()
-            ? data.displayName
-            : (user.displayName ?? 'Sinefil'),
         username:
           typeof data.username === 'string' && data.username.trim()
             ? data.username
-            : slugifyTr(user.displayName || user.email?.split('@')[0] || 'sinefil'),
+            : normalizeUsername('', user.displayName || user.email?.split('@')[0] || 'sinefil'),
         bio: typeof data.bio === 'string' ? data.bio : '',
         avatarColor:
           typeof data.avatarColor === 'string' && data.avatarColor
@@ -197,8 +203,7 @@ export const useAuthStore = defineStore('auth', () => {
   async function register(input: {
     email: string
     password: string
-    displayName: string
-    username?: string
+    username: string
   }): Promise<boolean> {
     const { auth, db, ready } = getFirebaseClients()
     if (!auth || !ready) {
@@ -212,22 +217,20 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       const credential = await createUserWithEmailAndPassword(auth, input.email.trim(), input.password)
-      const trimmedName = input.displayName.trim()
+      const now = new Date().toISOString()
+      const cleanUsername = normalizeUsername(
+        input.username,
+        input.email.split('@')[0] || 'sinefil',
+      )
 
       await updateProfile(credential.user, {
-        displayName: trimmedName,
+        displayName: cleanUsername,
       })
-
-      const now = new Date().toISOString()
-      const cleanUsername =
-        slugifyTr(input.username?.trim() || trimmedName || input.email.split('@')[0] || 'sinefil')
-        || 'sinefil'
 
       const nextProfile: UserProfile = {
         uid: credential.user.uid,
         email: credential.user.email ?? input.email.trim(),
-        displayName: trimmedName || cleanUsername,
-        username: cleanUsername.slice(0, 24),
+        username: cleanUsername,
         bio: '',
         avatarColor: pickAvatarColor(credential.user.uid),
         favoriteGenreSlugs: [],
@@ -292,7 +295,6 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function updateUserProfile(patch: {
-    displayName?: string
     username?: string
     bio?: string
     avatarColor?: string
@@ -313,10 +315,9 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       const updatedFields = {
-        displayName: patch.displayName !== undefined ? patch.displayName.trim() : profile.value.displayName,
         username:
           patch.username !== undefined
-            ? slugifyTr(patch.username).slice(0, 24) || profile.value.username
+            ? normalizeUsername(patch.username, profile.value.username)
             : profile.value.username,
         bio: patch.bio !== undefined ? patch.bio.trim() : profile.value.bio,
         avatarColor: patch.avatarColor ?? profile.value.avatarColor,
@@ -326,9 +327,9 @@ export const useAuthStore = defineStore('auth', () => {
 
       await updateDoc(doc(db, 'users', uid.value), updatedFields)
 
-      if (auth?.currentUser && patch.displayName !== undefined) {
+      if (auth?.currentUser && patch.username !== undefined) {
         await updateProfile(auth.currentUser, {
-          displayName: updatedFields.displayName,
+          displayName: updatedFields.username,
         })
       }
 
@@ -357,7 +358,7 @@ export const useAuthStore = defineStore('auth', () => {
     error,
     isConfigured,
     isAuthenticated,
-    displayName,
+    username,
     userEmail,
     init,
     login,

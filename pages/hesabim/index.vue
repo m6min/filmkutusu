@@ -13,7 +13,7 @@ import { useFormValidation } from '~/composables/useFormValidation'
 import { useLibrary } from '~/composables/useLibrary'
 import { useToast } from '~/composables/useToast'
 import { formatRating } from '~/utils/format'
-import { validateRequiredText, validateUsernameField } from '~/utils/validators'
+import { validateUsernameField } from '~/utils/validators'
 
 useHead({
   title: 'Hesabım — filmkutusu',
@@ -24,7 +24,6 @@ const library = useLibrary()
 const toast = useToast()
 
 const form = ref({
-  displayName: '',
   username: '',
   bio: '',
 })
@@ -33,7 +32,6 @@ const saving = ref(false)
 const saveError = ref<string | null>(null)
 
 const { errors, validateField, validateAll, clearFieldError } = useFormValidation(form, {
-  displayName: (value) => validateRequiredText(value, 'Ad soyad', 2, 60),
   username: (value) => validateUsernameField(value),
   bio: (value) =>
     value.trim().length > 240 ? 'Biyografi en fazla 240 karakter olabilir.' : undefined,
@@ -44,7 +42,6 @@ watch(
   (nextProfile) => {
     if (!nextProfile) return
     form.value = {
-      displayName: nextProfile.displayName,
       username: nextProfile.username,
       bio: nextProfile.bio,
     }
@@ -57,8 +54,7 @@ const formattedAverage = computed(() => {
   return avg === null ? '—' : formatRating(avg)
 })
 
-const memberName = computed(() => auth.profile.value?.displayName || 'Sinefil')
-const memberUsername = computed(() => auth.profile.value?.username || '')
+const memberUsername = computed(() => auth.profile.value?.username || 'sinefil')
 
 async function handleSaveProfile(): Promise<void> {
   saveError.value = null
@@ -70,7 +66,6 @@ async function handleSaveProfile(): Promise<void> {
   saving.value = true
   try {
     const ok = await auth.updateUserProfile({
-      displayName: form.value.displayName,
       username: form.value.username,
       bio: form.value.bio,
     })
@@ -90,10 +85,9 @@ async function handleSaveProfile(): Promise<void> {
 <template>
   <div class="account-overview">
     <header class="account-overview__header">
-      <AppAvatar :name="memberName" size="lg" />
+      <AppAvatar :name="memberUsername" size="lg" />
       <div class="account-overview__identity">
-        <AppHeading :level="1" visual-size="lg">{{ memberName }}</AppHeading>
-        <p v-if="memberUsername" class="account-overview__handle">@{{ memberUsername }}</p>
+        <AppHeading :level="1" visual-size="lg">@{{ memberUsername }}</AppHeading>
         <p v-if="auth.userEmail.value" class="account-overview__email">{{ auth.userEmail.value }}</p>
       </div>
     </header>
@@ -132,56 +126,33 @@ async function handleSaveProfile(): Promise<void> {
           Profil bilgileri
         </AppHeading>
         <p class="account-overview__hint">
-          Görünen adını, kullanıcı adını ve kısa biyografini buradan güncelleyebilirsin.
+          Kullanıcı adını ve kısa biyografini buradan güncelleyebilirsin.
         </p>
       </div>
 
       <AppAlert v-if="saveError" tone="error" :message="saveError" />
 
       <form class="account-overview__form" novalidate @submit.prevent="handleSaveProfile">
-        <div class="account-overview__row">
-          <FormField
-            label="Ad soyad"
-            for="profile-display-name"
-            :error="errors.displayName"
-            required
-          >
-            <template #default="{ id, describedBy, invalid }">
-              <AppInput
-                :id="id"
-                v-model="form.displayName"
-                name="displayName"
-                :maxlength="60"
-                :aria-describedby="describedBy"
-                :invalid="invalid"
-                :disabled="saving"
-                @update:model-value="clearFieldError('displayName')"
-                @blur="validateField('displayName')"
-              />
-            </template>
-          </FormField>
-
-          <FormField
-            label="Kullanıcı adı"
-            for="profile-username"
-            :error="errors.username"
-            required
-          >
-            <template #default="{ id, describedBy, invalid }">
-              <AppInput
-                :id="id"
-                v-model="form.username"
-                name="username"
-                :maxlength="24"
-                :aria-describedby="describedBy"
-                :invalid="invalid"
-                :disabled="saving"
-                @update:model-value="clearFieldError('username')"
-                @blur="validateField('username')"
-              />
-            </template>
-          </FormField>
-        </div>
+        <FormField
+          label="Kullanıcı adı"
+          for="profile-username"
+          :error="errors.username"
+          required
+        >
+          <template #default="{ id, describedBy, invalid }">
+            <AppInput
+              :id="id"
+              v-model="form.username"
+              name="username"
+              :maxlength="24"
+              :aria-describedby="describedBy"
+              :invalid="invalid"
+              :disabled="saving"
+              @update:model-value="clearFieldError('username')"
+              @blur="validateField('username')"
+            />
+          </template>
+        </FormField>
 
         <FormField
           label="Biyografi"
@@ -286,12 +257,6 @@ async function handleSaveProfile(): Promise<void> {
   gap: 16px;
 }
 
-.account-overview__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
 .account-overview__actions {
   display: flex;
   justify-content: flex-end;
@@ -300,10 +265,6 @@ async function handleSaveProfile(): Promise<void> {
 @media (max-width: 680px) {
   .account-overview__panel {
     padding: 18px;
-  }
-
-  .account-overview__row {
-    grid-template-columns: 1fr;
   }
 
   .account-overview__actions :deep(.app-button) {

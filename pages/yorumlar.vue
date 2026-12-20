@@ -67,7 +67,7 @@ const filteredReviews = computed<Review[]>(() => {
     list = list.filter(
       (item) =>
         item.filmTitle.toLocaleLowerCase('tr-TR').includes(term) ||
-        item.authorName.toLocaleLowerCase('tr-TR').includes(term) ||
+        item.authorUsername.toLocaleLowerCase('tr-TR').includes(term) ||
         item.title.toLocaleLowerCase('tr-TR').includes(term),
     )
   }

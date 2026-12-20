@@ -51,12 +51,10 @@ function toggleSpoiler(): void {
   <article class="review-card" :class="{ 'is-compact': compact }">
     <header class="review-card__header">
       <div class="review-card__author">
-        <AppAvatar :name="review.authorName" :size="compact ? 'sm' : 'md'" />
+        <AppAvatar :name="review.authorUsername" :size="compact ? 'sm' : 'md'" />
         <div class="review-card__author-info">
-          <span class="review-card__author-name">{{ review.authorName }}</span>
+          <span class="review-card__author-name">@{{ review.authorUsername }}</span>
           <span class="review-card__meta">
-            <span>@{{ review.authorUsername }}</span>
-            <span aria-hidden="true">•</span>
             <time :datetime="review.watchedAt || review.createdAt">{{ formattedDate }}</time>
           </span>
         </div>

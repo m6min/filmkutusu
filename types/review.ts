@@ -3,7 +3,6 @@ import type { FilmRatingValue } from './film'
 export interface Review {
   id: string
   uid: string
-  authorName: string
   authorUsername: string
   authorAvatarColor: string
   filmId: string
