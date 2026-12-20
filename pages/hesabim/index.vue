@@ -85,7 +85,11 @@ async function handleSaveProfile(): Promise<void> {
 <template>
   <div class="account-overview">
     <header class="account-overview__header">
-      <AppAvatar :name="memberUsername" size="lg" />
+      <AppAvatar
+        :name="memberUsername"
+        :color="auth.profile.value?.avatarColor"
+        size="lg"
+      />
       <div class="account-overview__identity">
         <AppHeading :level="1" visual-size="lg">@{{ memberUsername }}</AppHeading>
         <p v-if="auth.userEmail.value" class="account-overview__email">{{ auth.userEmail.value }}</p>

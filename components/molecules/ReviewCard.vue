@@ -51,7 +51,11 @@ function toggleSpoiler(): void {
   <article class="review-card" :class="{ 'is-compact': compact }">
     <header class="review-card__header">
       <div class="review-card__author">
-        <AppAvatar :name="review.authorUsername" :size="compact ? 'sm' : 'md'" />
+        <AppAvatar
+          :name="review.authorUsername"
+          :color="review.authorAvatarColor"
+          :size="compact ? 'sm' : 'md'"
+        />
         <div class="review-card__author-info">
           <span class="review-card__author-name">@{{ review.authorUsername }}</span>
           <span class="review-card__meta">

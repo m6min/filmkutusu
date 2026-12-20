@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import AppAvatar from '~/components/atoms/AppAvatar.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useAuthStore } from '~/stores/auth'
 import type { Banner, FilmSummary, Genre } from '~/types'
@@ -123,6 +124,13 @@ const wallColumns = computed<WallFilm[][]>(() => {
   })
 })
 
+const sampleAvatars: ReadonlyArray<{ name: string; color: string }> = [
+  { name: 'ayse.yilmaz', color: '#FF7854' },
+  { name: 'mert.kaya', color: '#2B6E68' },
+  { name: 'zeynep.demir', color: '#FFD27A' },
+  { name: 'can.ozkan', color: '#5B4B9E' },
+]
+
 const sampleNames = ['Mert', 'Zeynep', 'Can', 'Elif', 'Deniz', 'Burak']
 
 const featuredRatingCard = computed(() => {
@@ -235,10 +243,13 @@ function toggleSpoiler(): void {
 
         <div class="hero-banner__proof">
           <div class="hero-banner__avatars" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
+            <AppAvatar
+              v-for="avatar in sampleAvatars"
+              :key="avatar.name"
+              :name="avatar.name"
+              :color="avatar.color"
+              size="sm"
+            />
           </div>
           <small>
             <strong>12.400+ yorum</strong> ve <strong>3.100 liste</strong><br>
@@ -560,22 +571,17 @@ function toggleSpoiler(): void {
   flex-shrink: 0;
 }
 
-.hero-banner__avatars span {
+.hero-banner__avatars :deep(.app-avatar) {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
   border: 2px solid var(--ink);
   margin-left: -10px;
-  background: linear-gradient(135deg, var(--surface-raised), var(--priority));
 }
 
-.hero-banner__avatars span:first-child {
+.hero-banner__avatars :deep(.app-avatar:first-child) {
   margin-left: 0;
-  background: linear-gradient(135deg, var(--accent), var(--priority));
-}
-
-.hero-banner__avatars span:nth-child(3) {
-  background: linear-gradient(135deg, var(--rating), var(--accent));
 }
 
 .hero-banner__proof small {
