@@ -33,12 +33,13 @@ const {
   error,
   refresh,
 } = await useAsyncData('home-page-data', async () => {
-  const [featured, genres, banners] = await Promise.all([
+  const [featured, genres, banners, wallPage] = await Promise.all([
     filmsApi.getFeaturedFilms(5),
     filmsApi.getGenres(),
     filmsApi.getBanners(),
+    filmsApi.getFilms({ sort: 'popular', pageSize: 18 }),
   ])
-  return { featured, genres, banners }
+  return { featured, genres, banners, wallFilms: wallPage.items }
 })
 
 const heroBanner = computed<Banner | null>(() => {
@@ -47,9 +48,11 @@ const heroBanner = computed<Banner | null>(() => {
 })
 
 const featuredFilms = computed<FilmSummary[]>(() => homeData.value?.featured ?? [])
+const allGenres = computed<Genre[]>(() => homeData.value?.genres ?? [])
+const wallFilms = computed<FilmSummary[]>(() => homeData.value?.wallFilms ?? [])
 
 const homeGenres = computed<Genre[]>(() => {
-  const all = homeData.value?.genres ?? []
+  const all = allGenres.value
   const picked = all.filter((item) => item.featuredOnHome)
   const source = picked.length >= 4 ? picked : all
   return source.slice(0, 4)
@@ -77,7 +80,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 
 <template>
   <div class="home-page">
-    <HeroBanner :banner="heroBanner" />
+    <HeroBanner :banner="heroBanner" :films="wallFilms" :genres="allGenres" />
 
     <div class="shell home-content">
       <section id="secim" class="home-selection" aria-labelledby="selection-heading">
