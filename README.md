@@ -202,5 +202,4 @@ Bağımlılık kuralları `npm run check:atomic` ile doğrulanır (48 dosya, 0 i
 ## Bilinen Eksikler ve Geliştirme Notları
 
 - `/iletisim` formu istemci tarafında doğrulanıp onay bildirimi gösterir; gerçek bir e-posta gönderim servisi bağlanmamıştır.
-- Firestore sorgularındaki bileşik `where` + `orderBy` kombinasyonları için ilk canlı kurulumda Firebase konsolundan bileşik indeks oluşturulması gerekebilir.
 - Etkileşimli tarayıcı E2E testleri (Playwright vb.) bu sürümün kapsamı dışındadır; doğrulama Vitest birim testleri ve Supertest API testleriyle yürütülmektedir.

@@ -7,7 +7,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  orderBy,
   query,
   updateDoc,
   where,
@@ -65,16 +64,14 @@ export const useListsStore = defineStore('lists', () => {
 
     try {
       const snap = await getDocs(
-        query(
-          collection(db, 'lists'),
-          where('uid', '==', currentUid),
-          orderBy('updatedAt', 'desc'),
-        ),
+        query(collection(db, 'lists'), where('uid', '==', currentUid)),
       )
-      lists.value = snap.docs.map((docSnap) => ({
-        ...(docSnap.data() as Omit<FilmList, 'id'>),
-        id: docSnap.id,
-      }))
+      lists.value = snap.docs
+        .map((docSnap) => ({
+          ...(docSnap.data() as Omit<FilmList, 'id'>),
+          id: docSnap.id,
+        }))
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
       loadedForUid.value = currentUid
     } catch (err) {
       error.value = mapFirebaseError(err, 'Listeler yüklenemedi.')

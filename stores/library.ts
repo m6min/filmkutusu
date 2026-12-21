@@ -98,20 +98,8 @@ export const useLibraryStore = defineStore('library', () => {
     try {
       const [statesSnap, diarySnap, reviewsSnap] = await Promise.all([
         getDocs(query(collection(db, 'userFilms'), where('uid', '==', currentUid))),
-        getDocs(
-          query(
-            collection(db, 'diaryEntries'),
-            where('uid', '==', currentUid),
-            orderBy('watchedDate', 'desc'),
-          ),
-        ),
-        getDocs(
-          query(
-            collection(db, 'reviews'),
-            where('uid', '==', currentUid),
-            orderBy('createdAt', 'desc'),
-          ),
-        ),
+        getDocs(query(collection(db, 'diaryEntries'), where('uid', '==', currentUid))),
+        getDocs(query(collection(db, 'reviews'), where('uid', '==', currentUid))),
       ])
 
       const nextStates: Record<string, UserFilmState> = {}
@@ -124,14 +112,18 @@ export const useLibraryStore = defineStore('library', () => {
       })
 
       filmStates.value = nextStates
-      diaryEntries.value = diarySnap.docs.map((docSnap) => ({
-        ...(docSnap.data() as Omit<DiaryEntry, 'id'>),
-        id: docSnap.id,
-      }))
-      userReviews.value = reviewsSnap.docs.map((docSnap) => ({
-        ...(docSnap.data() as Omit<Review, 'id'>),
-        id: docSnap.id,
-      }))
+      diaryEntries.value = diarySnap.docs
+        .map((docSnap) => ({
+          ...(docSnap.data() as Omit<DiaryEntry, 'id'>),
+          id: docSnap.id,
+        }))
+        .sort((a, b) => b.watchedDate.localeCompare(a.watchedDate))
+      userReviews.value = reviewsSnap.docs
+        .map((docSnap) => ({
+          ...(docSnap.data() as Omit<Review, 'id'>),
+          id: docSnap.id,
+        }))
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       loadedForUid.value = currentUid
     } catch (err) {
       error.value = mapFirebaseError(err, 'Kütüphane verileri yüklenemedi.')
@@ -235,18 +227,17 @@ export const useLibraryStore = defineStore('library', () => {
     try {
       const maxItems = options?.maxItems ?? 24
       const constraints = options?.filmId
-        ? [
-            where('filmId', '==', options.filmId),
-            orderBy('createdAt', 'desc'),
-            limit(maxItems),
-          ]
+        ? [where('filmId', '==', options.filmId)]
         : [orderBy('createdAt', 'desc'), limit(maxItems)]
 
       const snap = await getDocs(query(collection(db, 'reviews'), ...constraints))
-      const items = snap.docs.map((docSnap) => ({
+      const rawItems = snap.docs.map((docSnap) => ({
         ...(docSnap.data() as Omit<Review, 'id'>),
         id: docSnap.id,
       }))
+      const items = options?.filmId
+        ? rawItems.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, maxItems)
+        : rawItems
 
       if (!options?.filmId) {
         publicReviews.value = items
