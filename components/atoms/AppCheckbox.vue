@@ -57,8 +57,8 @@ function onChange(event: Event): void {
     >
     <span class="app-checkbox__box" aria-hidden="true">
       <svg
-        v-if="modelValue"
         class="app-checkbox__check"
+        :class="{ 'is-checked': modelValue }"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -114,18 +114,20 @@ function onChange(event: Event): void {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  border: 1.5px solid var(--control-border);
+  border: 1.5px solid var(--line-hover);
   border-radius: var(--radius-xs);
   background: var(--surface-input);
   color: var(--on-accent);
   transition:
     background-color var(--motion-fast),
-    border-color var(--motion-fast);
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
 }
 
 .app-checkbox__input:checked + .app-checkbox__box {
   background: var(--accent);
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 120, 84, 0.18);
 }
 
 .app-checkbox.is-invalid .app-checkbox__box {
@@ -138,12 +140,22 @@ function onChange(event: Event): void {
 }
 
 .app-checkbox:hover:not(.is-disabled) .app-checkbox__box {
-  border-color: var(--pearl);
+  border-color: var(--accent-soft);
 }
 
 .app-checkbox__check {
   width: 14px;
   height: 14px;
+  opacity: 0;
+  transform: scale(0.65);
+  transition:
+    opacity var(--motion-fast),
+    transform var(--motion-editorial);
+}
+
+.app-checkbox__check.is-checked {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .app-checkbox__label {
@@ -151,7 +163,8 @@ function onChange(event: Event): void {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-checkbox__box {
+  .app-checkbox__box,
+  .app-checkbox__check {
     transition: none;
   }
 }

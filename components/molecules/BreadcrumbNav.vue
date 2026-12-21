@@ -76,15 +76,19 @@ withDefaults(
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-secondary);
-  padding: 0 4px;
-  border-radius: var(--radius-xs);
+  padding: 0 8px;
+  margin-inline: -4px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
-  transition: color var(--motion-fast);
+  transition:
+    color var(--motion-fast),
+    background-color var(--motion-fast);
 }
 
 .breadcrumb-nav__link:hover {
   color: var(--pearl);
+  background: rgba(255, 247, 237, 0.06);
 }
 
 .breadcrumb-nav__link:focus-visible {

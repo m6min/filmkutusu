@@ -24,7 +24,7 @@ withDefaults(
   justify-content: center;
   gap: 5px;
   border: 1px solid transparent;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -33,24 +33,25 @@ withDefaults(
 }
 
 .size-sm {
-  padding: 3px 7px;
+  padding: 3px 8px;
   font-size: 11px;
 }
 
 .size-md {
-  padding: 4px 10px;
+  padding: 5px 10px;
   font-size: 12px;
 }
 
 .tone-neutral {
-  background: var(--surface-raised);
-  border-color: var(--line);
+  background: rgba(53, 48, 43, 0.72);
+  border-color: var(--line-subtle);
   color: var(--text-soft);
 }
 
 .tone-accent {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: rgba(255, 120, 84, 0.16);
+  border-color: rgba(255, 120, 84, 0.4);
+  color: var(--accent-soft);
 }
 
 .tone-priority {

@@ -117,6 +117,7 @@ const stars = computed(() => {
   overflow: hidden;
   color: var(--rating);
   white-space: nowrap;
+  filter: drop-shadow(0 0 6px rgba(255, 210, 122, 0.28));
 }
 
 .star-rating__fill :deep(.app-icon) {

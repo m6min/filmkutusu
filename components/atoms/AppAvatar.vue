@@ -118,7 +118,7 @@ function onError(): void {
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 247, 237, 0.14);
   border-radius: var(--radius-pill);
   background: var(--surface-raised);
   color: var(--pearl);
@@ -126,6 +126,7 @@ function onError(): void {
   font-weight: 600;
   letter-spacing: 0.02em;
   user-select: none;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
 }
 
 .size-sm {

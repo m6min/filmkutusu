@@ -119,6 +119,11 @@ function onClear(): void {
   color: var(--muted);
   pointer-events: none;
   z-index: 1;
+  transition: color var(--motion-fast);
+}
+
+.search-bar__field:focus-within .search-bar__icon {
+  color: var(--accent-soft);
 }
 
 .search-bar__input {
@@ -159,6 +164,9 @@ function onClear(): void {
   padding-left: 38px;
   padding-right: 44px;
   font-size: 13px;
+  background: var(--glass-dark);
+  border-color: var(--line-subtle);
+  backdrop-filter: blur(10px);
 }
 
 .variant-compact .search-bar__icon {
@@ -168,7 +176,10 @@ function onClear(): void {
 .variant-hero .search-bar__input {
   min-height: 52px;
   font-size: 15px;
-  background: rgba(28, 25, 23, 0.92);
+  background: var(--glass-dark);
+  border-color: var(--line-hover);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
 }
 
 @media (max-width: 600px) {

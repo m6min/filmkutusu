@@ -82,11 +82,16 @@ const hasError = computed(() => Boolean(props.error))
 }
 
 .form-field__label {
-  color: var(--pearl);
+  color: var(--text-soft);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
+  transition: color var(--motion-fast);
+}
+
+.form-field:focus-within .form-field__label {
+  color: var(--pearl);
 }
 
 .form-field__required {

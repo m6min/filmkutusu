@@ -41,7 +41,7 @@ withDefaults(
   justify-content: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--muted);
@@ -54,12 +54,13 @@ withDefaults(
   transition:
     background-color var(--motion-fast),
     border-color var(--motion-fast),
-    color var(--motion-fast);
+    color var(--motion-fast),
+    transform var(--motion-editorial);
 }
 
 .app-tag.variant-subtle {
   background: transparent;
-  border-color: var(--line);
+  border-color: var(--line-subtle);
 }
 
 .app-tag.is-active {
@@ -82,8 +83,9 @@ withDefaults(
 @media (hover: hover) and (pointer: fine) {
   .app-tag.is-link:hover:not(.is-active) {
     background: var(--surface-raised);
-    border-color: var(--control-border);
+    border-color: var(--line-hover);
     color: var(--pearl);
+    transform: translateY(-1px);
   }
 }
 

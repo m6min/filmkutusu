@@ -46,14 +46,20 @@ withDefaults(
   width: 100%;
   height: 1px;
   border: 0;
-  background: var(--line);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--line-hover) 15%,
+    var(--line-hover) 85%,
+    transparent 100%
+  );
 }
 
 .app-divider.is-vertical {
   width: 1px;
   align-self: stretch;
   min-height: 20px;
-  background: var(--line);
+  background: var(--line-subtle);
 }
 
 .app-divider.is-labeled {
@@ -66,7 +72,7 @@ withDefaults(
 .app-divider__line {
   flex: 1;
   height: 1px;
-  background: var(--line);
+  background: var(--line-subtle);
 }
 
 .app-divider__label {

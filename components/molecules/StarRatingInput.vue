@@ -191,10 +191,16 @@ function getFillPercent(starIndex: number): string {
 .star-rating-input__track {
   display: inline-flex;
   align-items: center;
-  padding: 2px;
-  border: 1px solid var(--line);
+  padding: 2px 4px;
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-md);
   background: var(--surface-input);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: border-color var(--motion-fast);
+}
+
+.star-rating-input__track:hover {
+  border-color: var(--line-hover);
 }
 
 .star-rating-input__track:focus-visible {
@@ -239,6 +245,8 @@ function getFillPercent(starIndex: number): string {
   overflow: hidden;
   color: var(--rating);
   white-space: nowrap;
+  filter: drop-shadow(0 0 6px rgba(255, 210, 122, 0.32));
+  transition: width var(--motion-fast);
 }
 
 .star-rating-input__fill :deep(.app-icon) {

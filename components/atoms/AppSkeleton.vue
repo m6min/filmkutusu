@@ -40,12 +40,12 @@ const inlineStyle = computed(() => {
   width: 100%;
   background: linear-gradient(
     90deg,
-    var(--surface) 25%,
-    var(--surface-raised) 50%,
-    var(--surface) 75%
+    var(--surface) 20%,
+    rgba(255, 247, 237, 0.08) 50%,
+    var(--surface) 80%
   );
   background-size: 200% 100%;
-  animation: app-skeleton-shimmer 1.5s ease-in-out infinite;
+  animation: app-skeleton-shimmer 1.6s var(--ease-editorial) infinite;
 }
 
 .variant-text {

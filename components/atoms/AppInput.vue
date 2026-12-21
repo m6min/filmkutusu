@@ -96,17 +96,19 @@ defineExpose({
   min-width: 0;
   min-height: var(--touch-primary);
   padding: 12px 14px;
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--line-hover);
   border-radius: var(--radius-sm);
   background: var(--surface-input);
   color: var(--pearl);
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
   transition:
     border-color var(--motion-fast),
     background-color var(--motion-fast),
-    color var(--motion-fast);
+    color var(--motion-fast),
+    box-shadow var(--motion-fast);
 }
 
 .app-input::placeholder {
@@ -114,7 +116,14 @@ defineExpose({
 }
 
 .app-input:hover:not(:disabled):not(:focus) {
-  border-color: var(--muted);
+  border-color: rgba(255, 247, 237, 0.32);
+}
+
+.app-input:focus:not(.is-invalid) {
+  border-color: var(--accent-soft);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 0 3px rgba(255, 120, 84, 0.16);
 }
 
 .app-input.is-invalid {

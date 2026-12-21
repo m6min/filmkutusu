@@ -76,7 +76,7 @@ const emit = defineEmits<{
   gap: 8px;
   min-height: var(--touch-secondary);
   padding: 8px 16px;
-  border: 1px solid var(--control-border);
+  border: 1px solid var(--line-hover);
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--text-soft);
@@ -88,7 +88,9 @@ const emit = defineEmits<{
   transition:
     background-color var(--motion-fast),
     border-color var(--motion-fast),
-    color var(--motion-fast);
+    color var(--motion-fast),
+    box-shadow var(--motion-fast),
+    transform var(--motion-editorial);
 }
 
 .app-chip.is-active {
@@ -96,6 +98,7 @@ const emit = defineEmits<{
   border-color: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
+  box-shadow: 0 6px 18px -6px rgba(255, 120, 84, 0.55);
 }
 
 .app-chip.is-disabled,
@@ -141,12 +144,20 @@ const emit = defineEmits<{
 @media (hover: hover) and (pointer: fine) {
   .app-chip.is-interactive:hover:not(:disabled):not(.is-active) {
     background: var(--surface-raised);
-    border-color: var(--muted);
+    border-color: rgba(255, 247, 237, 0.32);
     color: var(--pearl);
+    transform: translateY(-1px);
+  }
+
+  .app-chip.is-interactive.is-active:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
   }
 
   .app-chip__remove:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 120, 84, 0.18);
+    color: var(--pearl);
   }
 }
 

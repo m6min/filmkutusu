@@ -140,6 +140,10 @@ function goTo(target: number): void {
   font-variant-numeric: tabular-nums;
 }
 
+.pagination-bar__page[aria-current='page'] {
+  box-shadow: var(--shadow-accent);
+}
+
 .pagination-bar__ellipsis {
   display: inline-flex;
   align-items: center;

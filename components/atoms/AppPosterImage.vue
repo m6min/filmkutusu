@@ -74,6 +74,15 @@ function onError(): void {
   background: var(--surface);
 }
 
+.app-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 247, 237, 0.09);
+  pointer-events: none;
+}
+
 .app-poster__img {
   display: block;
   width: 100%;
