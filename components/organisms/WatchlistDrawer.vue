@@ -54,13 +54,14 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="isOpen" class="drawer-backdrop" @click.self="close">
-      <aside
-        class="watchlist-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="watchlist-drawer-title"
-      >
+    <Transition name="drawer-slide">
+      <div v-if="isOpen" class="drawer-backdrop" @click.self="close">
+        <aside
+          class="watchlist-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="watchlist-drawer-title"
+        >
         <header class="watchlist-drawer__header">
           <div>
             <AppHeading id="watchlist-drawer-title" :level="2" visual-size="md">
@@ -143,8 +144,9 @@ onBeforeUnmount(() => {
             Tüm listeyi yönet
           </AppButton>
         </footer>
-      </aside>
-    </div>
+        </aside>
+      </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -155,8 +157,8 @@ onBeforeUnmount(() => {
   z-index: var(--z-modal);
   display: flex;
   justify-content: flex-end;
-  background: rgba(12, 11, 10, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 11, 10, 0.78);
+  backdrop-filter: blur(10px);
 }
 
 .watchlist-drawer {
@@ -164,8 +166,10 @@ onBeforeUnmount(() => {
   height: 100%;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--line);
-  background: var(--surface);
+  border-left: 1px solid var(--line-subtle);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(18px);
+  box-shadow: -20px 0 60px -12px rgba(0, 0, 0, 0.78);
 }
 
 .watchlist-drawer__header {
@@ -174,7 +178,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 12px;
   padding: 20px 24px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .watchlist-drawer__subtitle {
@@ -192,6 +196,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--muted);
+  transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 
 .watchlist-drawer__close:hover {
@@ -211,7 +216,7 @@ onBeforeUnmount(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .watchlist-drawer__item {
@@ -220,9 +225,15 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 12px;
   padding: 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-md);
-  background: var(--ink);
+  background: rgba(18, 17, 16, 0.56);
+  transition: background-color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.watchlist-drawer__item:hover {
+  background: rgba(53, 48, 43, 0.6);
+  border-color: var(--line-hover);
 }
 
 .watchlist-drawer__item-link {
@@ -237,6 +248,8 @@ onBeforeUnmount(() => {
 .watchlist-drawer__poster {
   width: 44px;
   flex-shrink: 0;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
 }
 
 .watchlist-drawer__info {
@@ -269,16 +282,51 @@ onBeforeUnmount(() => {
   min-height: var(--touch-secondary);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--danger-text);
+  color: var(--muted);
   flex-shrink: 0;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 
-.watchlist-drawer__remove:hover {
+.watchlist-drawer__remove:hover,
+.watchlist-drawer__remove:focus-visible {
   background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .watchlist-drawer__footer {
   padding: 16px 24px 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-subtle);
+}
+
+.drawer-slide-enter-active,
+.drawer-slide-leave-active {
+  transition: opacity var(--motion-editorial);
+}
+
+.drawer-slide-enter-active .watchlist-drawer,
+.drawer-slide-leave-active .watchlist-drawer {
+  transition: transform var(--motion-editorial);
+}
+
+.drawer-slide-enter-from,
+.drawer-slide-leave-to {
+  opacity: 0;
+}
+
+.drawer-slide-enter-from .watchlist-drawer,
+.drawer-slide-leave-to .watchlist-drawer {
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watchlist-drawer__close,
+  .watchlist-drawer__item,
+  .watchlist-drawer__remove,
+  .drawer-slide-enter-active,
+  .drawer-slide-leave-active,
+  .drawer-slide-enter-active .watchlist-drawer,
+  .drawer-slide-leave-active .watchlist-drawer {
+    transition: none;
+  }
 }
 </style>

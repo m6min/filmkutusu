@@ -16,19 +16,31 @@ const currentYear = computed(() => new Date().getFullYear())
         <p class="site-footer__tagline">
           İzlediğin filmleri biriktir, notlarını düzenle ve kendi sinema arşivini oluştur.
         </p>
+        <NuxtLink
+          v-if="!authStore.isAuthenticated"
+          to="/kayit"
+          class="site-footer__link site-footer__link--accent"
+        >
+          Aramıza katıl
+        </NuxtLink>
       </div>
 
       <nav class="site-footer__nav" aria-label="Alt gezinme">
-        <NuxtLink to="/filmler" class="site-footer__link">Filmler</NuxtLink>
-        <NuxtLink to="/yorumlar" class="site-footer__link">Yorumlar</NuxtLink>
-        <NuxtLink to="/hakkinda" class="site-footer__link">Hakkında</NuxtLink>
-        <NuxtLink to="/sss" class="site-footer__link">Sıkça Sorulan Sorular</NuxtLink>
-        <NuxtLink to="/iletisim" class="site-footer__link">İletişim</NuxtLink>
-        <NuxtLink to="/gizlilik" class="site-footer__link">Gizlilik</NuxtLink>
-        <NuxtLink to="/kullanim-kosullari" class="site-footer__link">Kullanım Koşulları</NuxtLink>
-        <NuxtLink v-if="!authStore.isAuthenticated" to="/kayit" class="site-footer__link site-footer__link--accent">
-          Aramıza katıl
-        </NuxtLink>
+        <div class="site-footer__col">
+          <h2 class="site-footer__heading">Keşfet</h2>
+          <NuxtLink to="/filmler" class="site-footer__link">Filmler</NuxtLink>
+          <NuxtLink to="/yorumlar" class="site-footer__link">Yorumlar</NuxtLink>
+          <NuxtLink to="/arama" class="site-footer__link">Arama</NuxtLink>
+          <NuxtLink to="/hakkinda" class="site-footer__link">Hakkında</NuxtLink>
+        </div>
+
+        <div class="site-footer__col">
+          <h2 class="site-footer__heading">Bilgi &amp; Yasal</h2>
+          <NuxtLink to="/sss" class="site-footer__link">Sık sorulan sorular</NuxtLink>
+          <NuxtLink to="/iletisim" class="site-footer__link">İletişim</NuxtLink>
+          <NuxtLink to="/gizlilik" class="site-footer__link">Gizlilik</NuxtLink>
+          <NuxtLink to="/kullanim-kosullari" class="site-footer__link">Kullanım koşulları</NuxtLink>
+        </div>
       </nav>
 
       <div class="site-footer__meta">
@@ -43,9 +55,9 @@ const currentYear = computed(() => new Date().getFullYear())
 
 <style scoped>
 .site-footer {
-  margin-top: 64px;
-  border-top: 1px solid var(--line);
-  background: var(--ink);
+  margin-top: 0;
+  border-top: 1px solid var(--line-subtle);
+  background: var(--surface-footer);
 }
 
 .site-footer__inner {
@@ -53,7 +65,7 @@ const currentYear = computed(() => new Date().getFullYear())
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 32px;
   align-items: start;
-  padding-block: 44px 48px;
+  padding-block: 48px 52px;
 }
 
 .site-footer__brand-col {
@@ -88,16 +100,33 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .site-footer__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+
+.site-footer__col {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.site-footer__heading {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .site-footer__link {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-secondary);
-  padding: 6px 4px;
+  padding: 6px 2px;
   color: var(--text-soft);
   font-size: 13px;
   border-radius: var(--radius-xs);
@@ -105,6 +134,7 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .site-footer__link--accent {
+  width: fit-content;
   color: var(--accent-soft);
   font-weight: 500;
 }

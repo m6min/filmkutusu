@@ -94,13 +94,14 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="isOpen" class="modal-backdrop" @click.self="close">
-      <div
-        class="quick-view-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="quick-view-title"
-      >
+    <Transition name="modal-fade">
+      <div v-if="isOpen" class="modal-backdrop" @click.self="close">
+        <div
+          class="quick-view-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="quick-view-title"
+        >
         <button
           type="button"
           class="quick-view-modal__close"
@@ -133,9 +134,15 @@ onBeforeUnmount(() => {
 
           <div class="quick-view-modal__content">
             <div class="quick-view-modal__meta">
-              <span>{{ film.year }}</span>
-              <span v-if="film.runtime">{{ film.runtime }} dk</span>
-              <AppRatingValue :value="film.rating" size="sm" />
+              <span class="quick-view-modal__meta-pill">{{ film.year }}</span>
+              <template v-if="film.runtime">
+                <span class="quick-view-modal__meta-dot" aria-hidden="true"></span>
+                <span class="quick-view-modal__meta-pill">{{ film.runtime }} dk</span>
+              </template>
+              <span class="quick-view-modal__meta-dot" aria-hidden="true"></span>
+              <span class="quick-view-modal__meta-pill quick-view-modal__meta-pill--rating">
+                <AppRatingValue :value="film.rating" size="sm" />
+              </span>
             </div>
 
             <AppHeading id="quick-view-title" :level="2" visual-size="lg">
@@ -177,8 +184,9 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
+        </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -191,8 +199,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(12, 11, 10, 0.8);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 11, 10, 0.78);
+  backdrop-filter: blur(10px);
 }
 
 .quick-view-modal {
@@ -201,21 +209,32 @@ onBeforeUnmount(() => {
   max-height: 90vh;
   overflow-y: auto;
   padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 120, 84, 0.14), transparent 44%),
+    radial-gradient(circle at 82% 8%, rgba(255, 210, 122, 0.08), transparent 40%),
+    var(--glass-bg-strong);
+  box-shadow: var(--shadow-modal);
 }
 
 .quick-view-modal__close {
   position: absolute;
   top: 14px;
   right: 14px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: var(--touch-secondary);
   min-height: var(--touch-secondary);
   border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+}
+
+.quick-view-modal__close:hover:not(:disabled) {
   background: var(--surface-raised);
   color: var(--pearl);
 }
@@ -240,6 +259,10 @@ onBeforeUnmount(() => {
 
 .quick-view-modal__poster {
   width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  border: 1px solid var(--line-subtle);
 }
 
 .quick-view-modal__content {
@@ -253,9 +276,32 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.quick-view-modal__meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-pill);
+  background: rgba(18, 17, 16, 0.48);
+  color: var(--text-soft);
+}
+
+.quick-view-modal__meta-pill--rating {
+  border-color: rgba(255, 210, 122, 0.22);
+  background: rgba(255, 210, 122, 0.08);
+}
+
+.quick-view-modal__meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--line-hover);
 }
 
 .quick-view-modal__director {
@@ -285,6 +331,27 @@ onBeforeUnmount(() => {
   margin-top: 8px;
 }
 
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-active .quick-view-modal,
+.modal-fade-leave-active .quick-view-modal {
+  transition: transform var(--motion-editorial), opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-from .quick-view-modal,
+.modal-fade-leave-to .quick-view-modal {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
 @media (max-width: 680px) {
   .quick-view-modal {
     padding: 20px;
@@ -300,6 +367,16 @@ onBeforeUnmount(() => {
 
   .quick-view-modal__content {
     padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-view-modal__close,
+  .modal-fade-enter-active,
+  .modal-fade-leave-active,
+  .modal-fade-enter-active .quick-view-modal,
+  .modal-fade-leave-active .quick-view-modal {
+    transition: none;
   }
 }
 </style>

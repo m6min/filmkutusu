@@ -114,6 +114,7 @@ function closeMenu(): void {
               <span v-if="watchlistCount > 0" class="site-header__badge" aria-hidden="true">
                 {{ watchlistCount }}
               </span>
+              <span class="site-header__mobile-label">İzleme listem</span>
             </button>
             <NuxtLink
               to="/hesabim"
@@ -123,7 +124,7 @@ function closeMenu(): void {
               title="Hesabım"
             >
               <AppIcon name="user" :size="18" />
-              <span class="sr-only">Hesabım</span>
+              <span class="site-header__mobile-label">Hesabım</span>
             </NuxtLink>
             <button
               type="button"
@@ -193,10 +194,10 @@ function closeMenu(): void {
   min-height: var(--header-height);
   display: flex;
   align-items: center;
-  background: rgba(18, 17, 16, 0.94);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  transition: background-color var(--motion), border-color var(--motion);
+  background: rgba(18, 17, 16, 0.9);
+  border-bottom: 1px solid var(--line-subtle);
+  backdrop-filter: blur(14px);
+  transition: background-color var(--motion-editorial), border-color var(--motion-editorial);
 }
 
 .site-header.over-hero {
@@ -207,9 +208,15 @@ function closeMenu(): void {
   backdrop-filter: none;
 }
 
+.site-header.over-hero :deep(.search-bar__input) {
+  background: rgba(18, 17, 16, 0.48);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255, 247, 237, 0.16);
+}
+
 .site-header.over-hero.menu-open {
-  background: rgba(18, 17, 16, 0.97);
-  border-bottom-color: var(--line);
+  background: rgba(18, 17, 16, 0.96);
+  border-bottom-color: var(--line-subtle);
 }
 
 .site-header__nav {
@@ -240,6 +247,7 @@ function closeMenu(): void {
   height: 28px;
   color: var(--accent);
   flex-shrink: 0;
+  transition: transform var(--motion-editorial), color var(--motion-fast);
 }
 
 .site-header__brand-dot {
@@ -258,12 +266,14 @@ function closeMenu(): void {
 .site-header__links {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  margin-right: auto;
 }
 
 .site-header__link,
 .site-header__login-link,
 .site-header__account-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -275,14 +285,39 @@ function closeMenu(): void {
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
-  transition: color var(--motion-fast), background-color var(--motion-fast);
+  transition: color var(--motion-fast), background-color var(--motion-fast), box-shadow var(--motion-fast);
 }
 
-.site-header__link.is-selected,
+.site-header__link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity var(--motion-editorial), transform var(--motion-editorial);
+}
+
+.site-header__link.is-selected {
+  color: var(--pearl);
+  background: rgba(255, 120, 84, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 120, 84, 0.18);
+}
+
+.site-header__link.is-selected::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
 .site-header__login-link.is-selected,
 .site-header__account-link.is-selected {
   color: var(--pearl);
-  background: rgba(255, 247, 237, 0.1);
+  background: rgba(255, 120, 84, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 120, 84, 0.24);
 }
 
 .site-header__search {
@@ -344,6 +379,10 @@ function closeMenu(): void {
   line-height: 1;
 }
 
+.site-header__mobile-label {
+  display: none;
+}
+
 .site-header__logout-mobile {
   display: none;
 }
@@ -355,19 +394,31 @@ function closeMenu(): void {
   min-width: var(--touch-secondary);
   min-height: var(--touch-secondary);
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-md);
-  background: rgba(39, 35, 33, 0.9);
+  background: var(--glass-bg);
   color: var(--pearl);
+  backdrop-filter: blur(10px);
+  transition: background-color var(--motion-fast), border-color var(--motion-fast);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .site-header__brand:hover .site-header__brand-mark {
+    transform: rotate(-6deg) scale(1.06);
+    color: var(--accent-hover);
+  }
+
   .site-header__link:hover,
   .site-header__login-link:hover,
   .site-header__account-link:hover,
   .site-header__icon-btn:hover {
     color: var(--pearl);
     background: rgba(255, 247, 237, 0.1);
+  }
+
+  .site-header__menu-toggle:hover {
+    border-color: var(--line-hover);
+    background: var(--surface-raised);
   }
 }
 
@@ -405,9 +456,11 @@ function closeMenu(): void {
     align-items: stretch;
     gap: 12px;
     padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-float);
   }
 
   .site-header__menu.is-open {
@@ -417,6 +470,15 @@ function closeMenu(): void {
   .site-header__links {
     flex-direction: column;
     align-items: stretch;
+    margin-right: 0;
+  }
+
+  .site-header__link::after {
+    display: none;
+  }
+
+  .site-header__mobile-label {
+    display: inline;
   }
 
   .site-header__link,
@@ -443,16 +505,25 @@ function closeMenu(): void {
     justify-content: flex-start;
     width: 100%;
     min-height: var(--touch-primary);
-    border-color: var(--line);
+    padding: 0 14px;
+    border-color: var(--line-subtle);
+  }
+
+  .site-header__watchlist-btn .site-header__badge {
+    order: 3;
+    margin-left: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header,
+  .site-header__brand-mark,
   .site-header__link,
+  .site-header__link::after,
   .site-header__login-link,
   .site-header__account-link,
-  .site-header__icon-btn {
+  .site-header__icon-btn,
+  .site-header__menu-toggle {
     transition: none;
   }
 }

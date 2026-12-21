@@ -73,13 +73,14 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="isOpen" class="modal-backdrop" @click.self="close">
-      <div
-        class="login-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="login-modal-title"
-      >
+    <Transition name="modal-fade">
+      <div v-if="isOpen" class="modal-backdrop" @click.self="close">
+        <div
+          class="login-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="login-modal-title"
+        >
         <div class="login-modal__header">
           <div>
             <AppHeading id="login-modal-title" :level="2" visual-size="md">
@@ -146,8 +147,9 @@ onBeforeUnmount(() => {
             Hesap oluştur
           </NuxtLink>
         </p>
+        </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -160,8 +162,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(12, 11, 10, 0.8);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 11, 10, 0.78);
+  backdrop-filter: blur(10px);
 }
 
 .login-modal {
@@ -170,9 +172,10 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 18px;
   padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--shadow-modal);
 }
 
 .login-modal__header {
@@ -199,6 +202,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--muted);
+  transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 
 .login-modal__close:hover:not(:disabled) {
@@ -224,5 +228,36 @@ onBeforeUnmount(() => {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-active .login-modal,
+.modal-fade-leave-active .login-modal {
+  transition: transform var(--motion-editorial), opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-from .login-modal,
+.modal-fade-leave-to .login-modal {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-modal__close,
+  .modal-fade-enter-active,
+  .modal-fade-leave-active,
+  .modal-fade-enter-active .login-modal,
+  .modal-fade-leave-active .login-modal {
+    transition: none;
+  }
 }
 </style>

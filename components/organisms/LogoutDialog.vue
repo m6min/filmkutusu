@@ -56,14 +56,15 @@ defineExpose({ open, close })
 
 <template>
   <Teleport to="body">
-    <div v-if="isOpen" class="modal-backdrop" @click.self="close">
-      <div
-        class="logout-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="logout-dialog-title"
-        aria-describedby="logout-dialog-desc"
-      >
+    <Transition name="modal-fade">
+      <div v-if="isOpen" class="modal-backdrop" @click.self="close">
+        <div
+          class="logout-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="logout-dialog-title"
+          aria-describedby="logout-dialog-desc"
+        >
         <div class="logout-dialog__header">
           <AppHeading id="logout-dialog-title" :level="2" visual-size="md">
             Çıkış yapmak istiyor musun?
@@ -100,8 +101,9 @@ defineExpose({ open, close })
             <span>Çıkış yap</span>
           </AppButton>
         </div>
+        </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -115,7 +117,7 @@ defineExpose({ open, close })
   justify-content: center;
   padding: 20px;
   background: rgba(12, 11, 10, 0.78);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(10px);
 }
 
 .logout-dialog {
@@ -124,9 +126,10 @@ defineExpose({ open, close })
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--shadow-modal);
   color: var(--text-soft);
 }
 
@@ -147,6 +150,7 @@ defineExpose({ open, close })
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--muted);
+  transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 
 .logout-dialog__close:hover:not(:disabled) {
@@ -169,6 +173,27 @@ defineExpose({ open, close })
   margin-top: 8px;
 }
 
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-active .logout-dialog,
+.modal-fade-leave-active .logout-dialog {
+  transition: transform var(--motion-editorial), opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-from .logout-dialog,
+.modal-fade-leave-to .logout-dialog {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
 @media (max-width: 480px) {
   .logout-dialog__actions {
     flex-direction: column-reverse;
@@ -176,6 +201,16 @@ defineExpose({ open, close })
 
   .logout-dialog__actions :deep(.app-button) {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logout-dialog__close,
+  .modal-fade-enter-active,
+  .modal-fade-leave-active,
+  .modal-fade-enter-active .logout-dialog,
+  .modal-fade-leave-active .logout-dialog {
+    transition: none;
   }
 }
 </style>

@@ -122,13 +122,14 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="isOpen" class="modal-backdrop" @click.self="close">
-      <div
-        class="list-editor-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="list-editor-title"
-      >
+    <Transition name="modal-fade">
+      <div v-if="isOpen" class="modal-backdrop" @click.self="close">
+        <div
+          class="list-editor-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="list-editor-title"
+        >
         <div class="list-editor-modal__header">
           <AppHeading id="list-editor-title" :level="2" visual-size="md">
             {{ editingListId ? 'Listeyi düzenle' : 'Yeni liste oluştur' }}
@@ -188,8 +189,9 @@ onBeforeUnmount(() => {
             </AppButton>
           </div>
         </form>
+        </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -202,8 +204,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(12, 11, 10, 0.8);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 11, 10, 0.78);
+  backdrop-filter: blur(10px);
 }
 
 .list-editor-modal {
@@ -212,9 +214,10 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 18px;
   padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--shadow-modal);
 }
 
 .list-editor-modal__header {
@@ -234,6 +237,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--muted);
+  transition: background-color var(--motion-fast), color var(--motion-fast);
 }
 
 .list-editor-modal__close:hover:not(:disabled) {
@@ -255,6 +259,27 @@ onBeforeUnmount(() => {
   margin-top: 4px;
 }
 
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-active .list-editor-modal,
+.modal-fade-leave-active .list-editor-modal {
+  transition: transform var(--motion-editorial), opacity var(--motion-editorial);
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-from .list-editor-modal,
+.modal-fade-leave-to .list-editor-modal {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
 @media (max-width: 480px) {
   .list-editor-modal__actions {
     flex-direction: column-reverse;
@@ -262,6 +287,16 @@ onBeforeUnmount(() => {
 
   .list-editor-modal__actions :deep(.app-button) {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-editor-modal__close,
+  .modal-fade-enter-active,
+  .modal-fade-leave-active,
+  .modal-fade-enter-active .list-editor-modal,
+  .modal-fade-leave-active .list-editor-modal {
+    transition: none;
   }
 }
 </style>

@@ -48,12 +48,17 @@ const uiStore = useUiStore()
 .toast-container__item {
   pointer-events: auto;
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-float);
 }
 
 .toast-item-enter-active,
 .toast-item-leave-active {
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition: opacity var(--motion-editorial), transform var(--motion-editorial);
+}
+
+.toast-item-move {
+  transition: transform var(--motion-editorial);
 }
 
 .toast-item-enter-from,
@@ -73,7 +78,8 @@ const uiStore = useUiStore()
 
 @media (prefers-reduced-motion: reduce) {
   .toast-item-enter-active,
-  .toast-item-leave-active {
+  .toast-item-leave-active,
+  .toast-item-move {
     transition: none;
   }
 }
