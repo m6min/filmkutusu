@@ -79,3 +79,67 @@ Bu dosya, `filmkutusu` projesinde gelistirme sureci boyunca yapay zeka araclarin
 - **Amac / Istem Ozeti:** 9 CSR sayfasinin (`/giris`, `/kayit`, `/sifre-sifirla`, `/hesabim`, `/hesabim/kutum`, `/hesabim/gunluk`, `/hesabim/listelerim`, `/hesabim/listelerim/[id]`, `/hesabim/yorumlarim`) ve `pages/hesabim.vue` ust kabugunun `auth`/`guest` middleware korumalariyla olusturulmasi.
 - **Cikti Degerlendirmesi:** Giris sonrasi guvenli `redirect` kontrolu, dogrulamali formlar, kutuphane sekmeleri, izleme gunlugu filtreleri, ozel liste olusturma/duzenleme/film ekleme ve yorum duzenleme/silme akislari tamamlandi. `npm run typecheck` ve `npm run check:atomic` 0 hata/ihlal ile gecti.
 - **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 9 - Ilk 6 Commit Kod Incelemesi (Review)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity `/review` akisi
+- **Amac / Istem Ozeti:** `37a146e..351d5c8` araligindaki 6 commit'in mantik, edge-case, guvenlik ve tip uyumu acisindan incelenmesi ve kesin hatalarin duzeltilmesi.
+- **Cikti Degerlendirmesi:** `FilterSidebar` siralama anahtarlari (`rating` -> `rating_desc`, `title` -> `title_asc`), `WatchlistDrawer` ve `layouts/account.vue` icindeki kirik `/hesabim/izleme-listem` baglantilari (`/hesabim/kutum`), `layouts/info.vue` eksik modal/cekmece kabuklari, `EmptyState` `actionTo` emit eksigi ve `QuickViewModal` / `ReviewsSection` yaris durumlari (race condition) tespit edildi.
+- **Elle Yapilan Duzeltmeler:** 7 kesin hata `03a726c` commit'i ile duzeltildi; iyilestirme onerileri dosyaya uygulanmayip raporlandi.
+
+### Kayit 10 - Onceki 6 Commit Kod Incelemesi (Review)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity `/review` akisi
+- **Amac / Istem Ozeti:** `dd35ac6..37a146e` araligindaki store, composable, middleware ve molekul commit'lerinin incelenip kesin hatalarin giderilmesi.
+- **Cikti Degerlendirmesi:** `middleware/guest.ts` open-redirect acigi (`//` ve `/\`), `useLibrary.ts` icinde setup disinda `useRoute()` cagrisi, `stores/auth.ts` kayit sirasinda `onAuthStateChanged` yaris durumu, `stores/lists.ts` kismi guncellemede alan kaybi, `stores/ui.ts` dusurulen toast zamanlayici sizintisi, `FormField.vue` kirik `aria-describedby` referansi ve `SearchBar.vue` devre disi temizle butonu bulundu.
+- **Elle Yapilan Duzeltmeler:** 7 kesin hata `018231b` commit'i ile duzeltilip `origin/main` dalina push edildi.
+
+### Kayit 11 - Ana Sayfa Hero Prototipinin Uyarlanmasi (Faz 5 Cilasi)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** Kullanicinin paylastigi HTML prototipinin `components/organisms/HeroBanner.vue` bilesenine SSR/hidrasyon guvenli, `v-html`'siz ve erisilebilir sekilde uyarlanmasi; ilk ekran yuksekliginde (above the fold) iki CTA butonunun gorunur kalmasi.
+- **Cikti Degerlendirmesi:** Analog film grain, fareyi takip eden projektor isigi, donen fiilli 3 satirli `Syne` baslik, 3B egik kayan afis duvari, puan/spoiler yuzen kartlari ve alt canli aktivite bandi Vue `v-for` ve `AppIcon` ile kuruldu; `svh` tabanli olculer ve mobil `order` duzenlemesiyle butonlar ilk ekrana alindi.
+- **Elle Yapilan Duzeltmeler:** Kullanici geri bildirimi uzerine baslik ve bosluklar kucultuldu, mobil/tablette `order: -1` kaldirildi.
+
+### Kayit 12 - Hero Afis Duvarinda Gercek Katalog Verilerinin Kullanimi (Faz 5 Cilasi)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** `HeroBanner.vue` icindeki 3B afis duvari, yuzen puan karti ve alt aktivite bandinin yerel JSON katalogdaki gercek film afisleri ve verileriyle doldurulmasi.
+- **Cikti Degerlendirmesi:** `pages/index.vue` icindeki `useAsyncData` sorgusuna populer 18 film eklendi; kirik gorselde grafik fallback ve koyu alt degrade scrim eklendi. `ff37146` commit'i ile kaydedildi.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 13 - Kayit ve Profilden Ad Soyad Alaninin Kaldirilmasi (Refaktor)
+
+- **Tarih:** 2026-12-20
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** Kayit formundan gereksiz `Ad soyad` (`displayName` / `authorName`) alaninin kaldirilmasi ve tum bagli tip, kural, store, composable ve arayuz dosyalarinin temizlenmesi.
+- **Cikti Degerlendirmesi:** 10 dosya guncellenerek tek kullanici kimligi olarak `@kullaniciadi` standardina gecildi; `normalizeUsername` ile nokta/alt cizgi iceren kullanici adlari korundu. `f2d3610` commit'i ile kaydedildi.
+- **Elle Yapilan Duzeltmeler:** `typecheck` ciktisinda yakalanan `pages/yorumlar.vue` `authorName` referansi `authorUsername` olarak duzeltildi.
+
+### Kayit 14 - Yuksek Kontrastli Bas Harf Avatarlari (Erisilebilirlik)
+
+- **Tarih:** 2026-12-20
+- **Amac / Istem Ozeti:** Ana sayfa sosyal kanit bolumundeki bos daireler yerine kullanici adindan 2 harfli, deterministik renkli ve WCAG kontrast kontrollu `AppAvatar` orneklerinin kullanilmasi.
+- **Arac:** Antigravity
+- **Cikti Degerlendirmesi:** `AppAvatar.vue` icine bagil parlaklik (luminance) hesabi ve 8 renkli palet eklendi; `HeroBanner.vue`, `ReviewCard.vue` ve `pages/hesabim/index.vue` guncellendi. `1fc2594` commit'i ile push edildi.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 15 - Etkilesim Cilasi ve Vitest Birim Testleri (Faz 8)
+
+- **Tarih:** 2026-12-21
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** Modal kaydirma kilidi ve odak iadesi, yerel tarih uretimi (`DiarySection.vue`), `useDebounce` `onScopeDispose` temizligi, kullanilmayan import temizligi ve `test/` altinda Vitest birim testlerinin yazilmasi.
+- **Cikti Degerlendirmesi:** 6 test dosyasinda toplam 23 birim test (`utils/format`, `utils/validators`, `utils/firebaseErrors`, `useFormValidation`, `useDebounce`, `stores/ui`, `stores/catalog`) yazildi ve 23/23 yesil gecti; `typecheck` 0 hata ve `check:atomic` 48 dosya 0 ihlal verdi.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 16 - Uretim Derlemesi, Prerender ve Teslim Dokumantasyonu (Faz 9)
+
+- **Tarih:** 2026-12-21
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** `nuxt build` ve Express API acikken `nuxt generate` dogrulamalarinin yapilmasi; `README.md` (render modu tablosu dahil), `PROJE-ANLATIMI.md`, `RAPOR-TASLAGI.md` ve `DEMO-SENARYOSU.md` teslim belgelerinin olusturulmasi.
+- **Cikti Degerlendirmesi:** Uretim derlemesi, statik sayfa uretimi ve tum dokumantasyon dosyalari tamamlandi; gizli bilgi ve emoji taramasi temiz gecti.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
