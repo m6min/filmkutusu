@@ -128,6 +128,16 @@ const watchlistIds = computed<string[]>(() =>
   library.watchlist.value.map((item) => item.filmId),
 )
 
+const studioMonogram = computed<string>(() => {
+  const name = studio.value?.name?.trim()
+  if (!name) return ''
+  const parts = name.split(/\s+/).filter(Boolean)
+  if (parts.length >= 2) {
+    return `${parts[0]?.charAt(0) ?? ''}${parts[1]?.charAt(0) ?? ''}`.toLocaleUpperCase('tr-TR')
+  }
+  return name.slice(0, 2).toLocaleUpperCase('tr-TR')
+})
+
 function setSort(sort: FilmSortOption): void {
   void router.replace({
     path: `/studyolar/${slug.value}`,
@@ -168,14 +178,18 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 
     <template v-else>
       <header class="studio-page__header">
+        <div v-if="studioMonogram" class="studio-page__monogram" aria-hidden="true">
+          {{ studioMonogram }}
+        </div>
         <div class="studio-page__info">
           <AppHeading :level="1" visual-size="xl" eyebrow="Stüdyo">
             {{ studio?.name ?? 'Yükleniyor...' }}
           </AppHeading>
           <div v-if="studio" class="studio-page__meta">
-            <span v-if="studio.country">{{ studio.country }}</span>
-            <span v-if="studio.foundedYear">Kuruluş: {{ studio.foundedYear }}</span>
-            <span>{{ totalResults }} film</span>
+            <span v-if="studio.country" class="studio-page__meta-item">{{ studio.country }}</span>
+            <span v-if="studio.country && studio.foundedYear" class="studio-page__meta-dot" aria-hidden="true" />
+            <span v-if="studio.foundedYear" class="studio-page__meta-item">Kuruluş: {{ studio.foundedYear }}</span>
+            <span class="studio-page__count-pill">{{ totalResults }} film</span>
           </div>
           <p v-if="studio?.description" class="studio-page__description">
             {{ studio.description }}
@@ -227,33 +241,79 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding-block: 36px 72px;
+  padding-block: 36px 56px;
 }
 
 .studio-page__header {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 22px;
   padding: 28px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse 60% 100% at 96% 12%, rgba(255, 120, 84, 0.1), transparent 62%),
+    linear-gradient(145deg, var(--surface-raised) 0%, var(--surface) 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.studio-page__monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 120, 84, 0.28);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background:
+    linear-gradient(145deg, rgba(255, 120, 84, 0.18), rgba(255, 120, 84, 0.04)),
+    var(--surface-raised);
+  color: var(--pearl);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 1px 0 rgba(255, 247, 237, 0.12);
 }
 
 .studio-page__info {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
   max-width: 760px;
 }
 
 .studio-page__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  align-items: center;
+  gap: 8px 12px;
   color: var(--accent-soft);
   font-size: 13px;
   font-weight: 500;
+}
+
+.studio-page__meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.studio-page__count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--glass-dark);
+  color: var(--pearl);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .studio-page__description {
@@ -277,8 +337,20 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 }
 
 @media (max-width: 600px) {
+  .studio-page {
+    padding-block: 28px 36px;
+  }
+
   .studio-page__header {
+    flex-direction: column;
+    gap: 16px;
     padding: 20px;
+  }
+
+  .studio-page__monogram {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
   }
 }
 </style>

@@ -128,6 +128,13 @@ const watchlistIds = computed<string[]>(() =>
   library.watchlist.value.map((item) => item.filmId),
 )
 
+const genreBackdropStyle = computed(() => {
+  if (genre.value?.imageUrl) {
+    return { backgroundImage: `url('${genre.value.imageUrl}')` }
+  }
+  return undefined
+})
+
 function setSort(sort: FilmSortOption): void {
   void router.replace({
     path: `/turler/${slug.value}`,
@@ -168,6 +175,13 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 
     <template v-else>
       <header class="taxonomy-page__header" :style="{ '--accent-stripe': genre?.accentColor || 'var(--accent)' }">
+        <div
+          v-if="genreBackdropStyle"
+          class="taxonomy-page__backdrop"
+          :style="genreBackdropStyle"
+          aria-hidden="true"
+        />
+        <div class="taxonomy-page__scrim" aria-hidden="true" />
         <div class="taxonomy-page__info">
           <AppHeading :level="1" visual-size="xl" eyebrow="Tür">
             {{ genre?.name ?? 'Yükleniyor...' }}
@@ -222,20 +236,42 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding-block: 36px 72px;
+  padding-block: 36px 56px;
 }
 
 .taxonomy-page__header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding: 28px;
-  border: 1px solid var(--line);
+  padding: 32px 28px;
+  border: 1px solid var(--line-subtle);
   border-left: 4px solid var(--accent-stripe, var(--accent));
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.taxonomy-page__backdrop {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.34;
+  z-index: -2;
+}
+
+.taxonomy-page__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 110% at 88% 18%, color-mix(in srgb, var(--accent-stripe, var(--accent)) 22%, transparent), transparent 65%),
+    linear-gradient(90deg, rgba(18, 17, 16, 0.96) 0%, rgba(18, 17, 16, 0.84) 55%, rgba(18, 17, 16, 0.56) 100%);
+  z-index: -1;
 }
 
 .taxonomy-page__info {
@@ -253,8 +289,14 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 }
 
 .taxonomy-page__count {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--glass-dark);
   color: var(--pearl);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -273,8 +315,12 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 }
 
 @media (max-width: 600px) {
+  .taxonomy-page {
+    padding-block: 28px 36px;
+  }
+
   .taxonomy-page__header {
-    padding: 20px;
+    padding: 22px 20px;
   }
 }
 </style>

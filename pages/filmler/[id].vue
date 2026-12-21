@@ -337,11 +337,17 @@ const backdropStyle = computed(() => {
 
               <div class="film-hero__meta">
                 <span>{{ film.year }}</span>
+                <span class="film-hero__meta-dot" aria-hidden="true" />
                 <span>{{ formatRuntime(film.runtime) }}</span>
-                <span v-if="film.director">{{ film.director }}</span>
-                <AppRatingValue :value="film.rating" />
-                <span v-if="film.voteCount > 0" class="film-hero__votes">
-                  ({{ formatCompactCount(film.voteCount) }} oy)
+                <template v-if="film.director">
+                  <span class="film-hero__meta-dot" aria-hidden="true" />
+                  <span>{{ film.director }}</span>
+                </template>
+                <span class="film-hero__rating-pill">
+                  <AppRatingValue :value="film.rating" />
+                  <span v-if="film.voteCount > 0" class="film-hero__votes">
+                    ({{ formatCompactCount(film.voteCount) }} oy)
+                  </span>
                 </span>
               </div>
 
@@ -385,66 +391,74 @@ const backdropStyle = computed(() => {
 
       <div class="shell film-detail__body">
         <section class="film-actions-card" aria-label="Film işlemleri">
-          <div class="film-actions-card__buttons">
-            <AppButton
-              :variant="inWatchlist ? 'primary' : 'secondary'"
-              @click="handleToggleWatchlist"
-            >
-              <AppIcon :name="inWatchlist ? 'bookmark-filled' : 'bookmark'" :size="18" />
-              <span>{{ inWatchlist ? 'İzleme listesinde' : 'İzleme listesine ekle' }}</span>
-            </AppButton>
+          <div class="film-actions-card__zone film-actions-card__zone--status">
+            <span class="film-actions-card__label">Durum</span>
+            <div class="film-actions-card__buttons">
+              <AppButton
+                :variant="inWatchlist ? 'primary' : 'secondary'"
+                @click="handleToggleWatchlist"
+              >
+                <AppIcon :name="inWatchlist ? 'bookmark-filled' : 'bookmark'" :size="18" />
+                <span>{{ inWatchlist ? 'İzleme listesinde' : 'İzleme listesine ekle' }}</span>
+              </AppButton>
 
-            <AppButton
-              :variant="isWatched ? 'primary' : 'secondary'"
-              @click="handleToggleWatched"
-            >
-              <AppIcon name="check" :size="18" />
-              <span>{{ isWatched ? 'İzlendi' : 'İzlendi işaretle' }}</span>
-            </AppButton>
+              <AppButton
+                :variant="isWatched ? 'primary' : 'secondary'"
+                @click="handleToggleWatched"
+              >
+                <AppIcon name="check" :size="18" />
+                <span>{{ isWatched ? 'İzlendi' : 'İzlendi işaretle' }}</span>
+              </AppButton>
 
-            <AppButton
-              :variant="isLiked ? 'priority' : 'secondary'"
-              @click="handleToggleLiked"
-            >
-              <AppIcon :name="isLiked ? 'heart-filled' : 'heart'" :size="18" />
-              <span>{{ isLiked ? 'Beğenildi' : 'Beğen' }}</span>
-            </AppButton>
+              <AppButton
+                :variant="isLiked ? 'priority' : 'secondary'"
+                @click="handleToggleLiked"
+              >
+                <AppIcon :name="isLiked ? 'heart-filled' : 'heart'" :size="18" />
+                <span>{{ isLiked ? 'Beğenildi' : 'Beğen' }}</span>
+              </AppButton>
+            </div>
           </div>
 
-          <div class="film-actions-card__rating">
+          <div class="film-actions-card__zone film-actions-card__rating">
             <span class="film-actions-card__label">Puanın</span>
             <StarRatingInput v-model="userRating" />
           </div>
 
-          <div class="film-actions-card__list-picker">
-            <template v-if="auth.isAuthenticated.value">
-              <div class="film-actions-card__select-row">
-                <AppSelect
-                  v-model="selectedListId"
-                  :options="listOptions"
-                  aria-label="Özel liste seç"
-                />
-                <AppButton
-                  variant="secondary"
-                  :disabled="!selectedListId"
-                  :loading="addingToList"
-                  @click="handleAddToList"
-                >
-                  Listeye ekle
-                </AppButton>
-              </div>
-            </template>
-            <AppButton variant="ghost" size="compact" @click="handleOpenNewList">
-              <AppIcon name="plus" :size="16" />
-              <span>Yeni liste oluştur</span>
-            </AppButton>
+          <div class="film-actions-card__zone film-actions-card__list-picker">
+            <span class="film-actions-card__label">Listeye ekle</span>
+            <div class="film-actions-card__list-controls">
+              <template v-if="auth.isAuthenticated.value">
+                <div class="film-actions-card__select-row">
+                  <AppSelect
+                    v-model="selectedListId"
+                    :options="listOptions"
+                    aria-label="Özel liste seç"
+                  />
+                  <AppButton
+                    variant="secondary"
+                    :disabled="!selectedListId"
+                    :loading="addingToList"
+                    @click="handleAddToList"
+                  >
+                    Listeye ekle
+                  </AppButton>
+                </div>
+              </template>
+              <AppButton variant="ghost" size="compact" @click="handleOpenNewList">
+                <AppIcon name="plus" :size="16" />
+                <span>Yeni liste oluştur</span>
+              </AppButton>
+            </div>
           </div>
         </section>
 
-        <DiarySection
-          :film="film"
-          :entries="filmDiaryEntries"
-        />
+        <div class="film-detail__reading-column">
+          <DiarySection
+            :film="film"
+            :entries="filmDiaryEntries"
+          />
+        </div>
 
         <section class="film-reviews-panel" aria-labelledby="film-reviews-heading">
           <div class="film-reviews-panel__header">
@@ -578,11 +592,10 @@ const backdropStyle = computed(() => {
 .film-hero__backdrop {
   position: absolute;
   inset: 0;
-  background-position: center;
+  background-position: center 22%;
   background-size: cover;
-  filter: blur(2px);
-  opacity: 0.36;
-  transform: scale(1.03);
+  opacity: 0.48;
+  transform: scale(1.01);
   z-index: -2;
 }
 
@@ -590,7 +603,8 @@ const backdropStyle = computed(() => {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(18, 17, 16, 0.72) 0%, rgba(18, 17, 16, 0.9) 65%, var(--ink) 100%);
+    linear-gradient(90deg, rgba(18, 17, 16, 0.94) 0%, rgba(18, 17, 16, 0.78) 45%, rgba(18, 17, 16, 0.42) 100%),
+    linear-gradient(180deg, rgba(18, 17, 16, 0.42) 0%, rgba(18, 17, 16, 0.24) 48%, var(--ink) 100%);
   z-index: -1;
 }
 
@@ -609,9 +623,20 @@ const backdropStyle = computed(() => {
 }
 
 .film-hero__poster {
+  position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
+  box-shadow: var(--shadow-float);
+}
+
+.film-hero__poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 247, 237, 0.16);
+  pointer-events: none;
 }
 
 .film-hero__info {
@@ -638,9 +663,28 @@ const backdropStyle = computed(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  gap: 10px 12px;
   color: var(--text-soft);
   font-size: 14px;
+}
+
+.film-hero__meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.film-hero__rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--glass-dark);
 }
 
 .film-hero__votes {
@@ -694,18 +738,31 @@ const backdropStyle = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 40px;
-  padding-block: 36px 72px;
+  padding-block: 36px 56px;
+}
+
+.film-detail__reading-column {
+  width: 100%;
+  max-width: 860px;
 }
 
 .film-actions-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px;
+  gap: 20px 24px;
   padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
   background: var(--surface);
-  align-items: center;
+  box-shadow: var(--shadow-card);
+  align-items: start;
+}
+
+.film-actions-card__zone {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
 }
 
 .film-actions-card__buttons {
@@ -715,25 +772,29 @@ const backdropStyle = computed(() => {
 }
 
 .film-actions-card__rating {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-subtle);
 }
 
 .film-actions-card__label {
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .film-actions-card__list-picker {
   grid-column: 1 / -1;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.film-actions-card__list-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
 }
 
 .film-actions-card__select-row {
@@ -752,6 +813,8 @@ const backdropStyle = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  width: 100%;
+  max-width: 860px;
 }
 
 .review-form {
@@ -799,16 +862,19 @@ const backdropStyle = computed(() => {
 @media (max-width: 860px) {
   .film-detail__loading,
   .film-hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 180px minmax(0, 1fr);
     gap: 24px;
-  }
-
-  .film-hero__poster {
-    max-width: 240px;
   }
 
   .film-actions-card {
     grid-template-columns: 1fr;
+  }
+
+  .film-actions-card__rating {
+    padding-left: 0;
+    padding-top: 18px;
+    border-left: none;
+    border-top: 1px solid var(--line-subtle);
   }
 
   .review-form__top {
@@ -816,15 +882,60 @@ const backdropStyle = computed(() => {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .film-detail__loading,
+  .film-hero__grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .film-hero__poster {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .film-hero__info {
+    align-items: center;
+  }
+
+  .film-hero__meta,
+  .film-hero__tags,
+  .film-hero__studio-tags {
+    justify-content: center;
+  }
+
+  .film-hero__credits {
+    width: 100%;
+  }
+
   .film-hero__credit-row {
     grid-template-columns: 1fr;
     gap: 4px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .film-detail__body {
+    gap: 32px;
+    padding-block: 28px 36px;
   }
 
   .film-actions-card,
   .review-form {
     padding: 18px;
+  }
+
+  .film-actions-card__select-row {
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1 1 100%;
+  }
+
+  .film-actions-card__select-row :deep(select) {
+    width: 100%;
+    max-width: 100%;
   }
 }
 </style>

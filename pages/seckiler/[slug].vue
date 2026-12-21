@@ -143,8 +143,9 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
             {{ collection.description }}
           </p>
           <div v-if="collection" class="curated-hero__meta">
-            <span>Küratör: {{ collection.curator }}</span>
-            <span>{{ films.length }} film</span>
+            <span class="curated-hero__meta-pill">Küratör: {{ collection.curator }}</span>
+            <span class="curated-hero__meta-dot" aria-hidden="true" />
+            <span class="curated-hero__meta-pill">{{ films.length }} film</span>
           </div>
         </div>
       </header>
@@ -179,7 +180,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
               <h3>{{ item.title }}</h3>
               <p>{{ item.subtitle }}</p>
             </div>
-            <AppIcon name="arrow-up-right" :size="18" />
+            <AppIcon name="arrow-up-right" :size="18" class="curated-other-card__arrow" />
           </NuxtLink>
         </div>
       </section>
@@ -192,7 +193,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding-block: 36px 72px;
+  padding-block: 36px 56px;
 }
 
 .curated-hero {
@@ -200,9 +201,19 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   overflow: hidden;
   isolation: isolate;
   padding: 40px 32px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.curated-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--curated-accent, var(--accent));
+  z-index: 1;
 }
 
 .curated-hero__bg {
@@ -210,14 +221,16 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   inset: 0;
   background-position: center;
   background-size: cover;
-  opacity: 0.3;
+  opacity: 0.4;
   z-index: -2;
 }
 
 .curated-hero__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(18, 17, 16, 0.94) 0%, rgba(18, 17, 16, 0.72) 100%);
+  background:
+    radial-gradient(ellipse 58% 95% at 88% 12%, color-mix(in srgb, var(--curated-accent, var(--accent)) 24%, transparent), transparent 64%),
+    linear-gradient(115deg, rgba(18, 17, 16, 0.94) 0%, rgba(18, 17, 16, 0.78) 58%, rgba(18, 17, 16, 0.54) 100%);
   z-index: -1;
 }
 
@@ -245,10 +258,29 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 .curated-hero__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  align-items: center;
+  gap: 8px 12px;
   padding-top: 8px;
-  color: var(--muted);
+  color: var(--text-soft);
   font-size: 13px;
+}
+
+.curated-hero__meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--glass-dark);
+}
+
+.curated-hero__meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--curated-accent, var(--accent));
+  opacity: 0.85;
+  flex-shrink: 0;
 }
 
 .curated-page__error {
@@ -283,15 +315,33 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   justify-content: space-between;
   gap: 16px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--pearl);
+  transition:
+    border-color var(--motion-editorial),
+    background-color var(--motion-editorial),
+    transform var(--motion-editorial);
 }
 
 .curated-other-card:hover {
-  border-color: var(--muted);
+  border-color: var(--line-hover);
   background: var(--surface-raised);
+  transform: translateY(-2px);
+}
+
+.curated-other-card__arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition:
+    transform var(--motion-editorial),
+    color var(--motion-editorial);
+}
+
+.curated-other-card:hover .curated-other-card__arrow {
+  color: var(--accent-soft);
+  transform: translate(3px, -3px);
 }
 
 .curated-other-card__copy {
@@ -314,8 +364,24 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 }
 
 @media (max-width: 600px) {
+  .curated-page {
+    padding-block: 28px 36px;
+  }
+
   .curated-hero {
     padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curated-other-card,
+  .curated-other-card__arrow {
+    transition: none;
+  }
+
+  .curated-other-card:hover,
+  .curated-other-card:hover .curated-other-card__arrow {
+    transform: none;
   }
 }
 </style>
