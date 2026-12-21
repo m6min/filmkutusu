@@ -117,11 +117,13 @@ function closeMenu(): void {
             </button>
             <NuxtLink
               to="/hesabim"
-              class="site-header__account-link"
+              class="site-header__icon-btn site-header__account-link"
               active-class="is-selected"
+              aria-label="Hesabım"
+              title="Hesabım"
             >
-              <AppIcon name="user" :size="16" />
-              <span>Film kutum</span>
+              <AppIcon name="user" :size="18" />
+              <span class="sr-only">Hesabım</span>
             </NuxtLink>
             <button
               type="button"
@@ -318,6 +320,15 @@ function closeMenu(): void {
   transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
 }
 
+.site-header__account-link {
+  padding: 0 10px;
+}
+
+.site-header__account-link.is-selected {
+  color: var(--pearl);
+  background: rgba(255, 247, 237, 0.1);
+}
+
 .site-header__badge {
   display: inline-flex;
   align-items: center;
@@ -409,7 +420,6 @@ function closeMenu(): void {
   }
 
   .site-header__link,
-  .site-header__account-link,
   .site-header__register {
     justify-content: flex-start;
     width: 100%;
@@ -426,6 +436,7 @@ function closeMenu(): void {
     align-items: stretch;
   }
 
+  .site-header__account-link,
   .site-header__watchlist-btn,
   .site-header__logout-mobile {
     display: inline-flex;
