@@ -1,16 +1,21 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import AppAlert from '~/components/atoms/AppAlert.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
 import AppChip from '~/components/atoms/AppChip.vue'
 import AppHeading from '~/components/atoms/AppHeading.vue'
 import BreadcrumbNav from '~/components/molecules/BreadcrumbNav.vue'
+import PaginationBar from '~/components/molecules/PaginationBar.vue'
 import SearchBar from '~/components/molecules/SearchBar.vue'
 import ReviewsSection from '~/components/organisms/ReviewsSection.vue'
 import { useLibrary } from '~/composables/useLibrary'
 import { useToast } from '~/composables/useToast'
 import type { BreadcrumbItem, Review, ReviewSortOption } from '~/types'
 
+const PAGE_SIZE = 10
+
+const route = useRoute()
+const router = useRouter()
 const library = useLibrary()
 const toast = useToast()
 
@@ -36,27 +41,67 @@ const SORT_OPTIONS: Array<{ value: ReviewSortOption; label: string }> = [
   { value: 'lowest', label: 'En düşük puan' },
 ]
 
+function readPageQuery(value: unknown): number {
+  const raw = Array.isArray(value) ? value[0] : value
+  if (typeof raw !== 'string') return 1
+  const parsed = Number.parseInt(raw, 10)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1
+}
+
 const sortBy = ref<ReviewSortOption>('newest')
 const filmFilter = ref('')
+const currentPage = ref<number>(readPageQuery(route.query.page))
+const hasLoaded = ref(false)
 const loading = ref(false)
 const error = ref<string | null>(null)
 const reviews = ref<Review[]>([])
+
+function syncPageQuery(nextPage: number): void {
+  const normalized = nextPage > 1 ? nextPage : 1
+  const currentQueryPage = readPageQuery(route.query.page)
+  const hasPageParam = route.query.page !== undefined
+  if (normalized === currentQueryPage && (normalized > 1 ? hasPageParam : !hasPageParam)) {
+    return
+  }
+
+  const nextQuery = { ...route.query }
+  if (normalized > 1) {
+    nextQuery.page = String(normalized)
+  } else {
+    delete nextQuery.page
+  }
+
+  void router.replace({ query: nextQuery })
+}
 
 async function loadReviews(): Promise<void> {
   if (!import.meta.client) return
   loading.value = true
   error.value = null
   try {
-    reviews.value = await library.fetchPublicReviews({ maxItems: 50 })
+    reviews.value = await library.fetchPublicReviews({ maxItems: 120 })
   } catch (err) {
     error.value = err instanceof Error ? err.message : 'Yorumlar yüklenirken bir hata oluştu.'
   } finally {
     loading.value = false
+    hasLoaded.value = true
   }
 }
 
 onMounted(() => {
   void loadReviews()
+})
+
+watch(
+  () => route.query.page,
+  (nextQueryPage) => {
+    currentPage.value = readPageQuery(nextQueryPage)
+  },
+)
+
+watch([filmFilter, sortBy], () => {
+  currentPage.value = 1
+  syncPageQuery(1)
 })
 
 const filteredReviews = computed<Review[]>(() => {
@@ -87,6 +132,32 @@ const filteredReviews = computed<Review[]>(() => {
 
   return list
 })
+
+const totalReviews = computed(() => filteredReviews.value.length)
+const totalPages = computed(() => Math.max(1, Math.ceil(totalReviews.value / PAGE_SIZE)))
+const safePage = computed(() => Math.min(currentPage.value, totalPages.value))
+const paginatedReviews = computed<Review[]>(() => {
+  const start = (safePage.value - 1) * PAGE_SIZE
+  return filteredReviews.value.slice(start, start + PAGE_SIZE)
+})
+
+watch([hasLoaded, totalPages], ([loaded, maxPage]) => {
+  // Ilk yukleme bitmeden sayfa parametresi sifirlanmaz.
+  if (loaded && !loading.value && currentPage.value > maxPage) {
+    currentPage.value = maxPage
+    syncPageQuery(maxPage)
+  }
+})
+
+function handlePageChange(nextPage: number): void {
+  const target = Math.max(1, Math.min(totalPages.value, nextPage))
+  currentPage.value = target
+  syncPageQuery(target)
+  if (import.meta.client) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
+}
 
 async function handleDeleteReview(review: Review): Promise<void> {
   const ok = await library.deleteReview(review.id)
@@ -126,14 +197,21 @@ function handleClearFilter(): void {
       />
     </header>
 
-    <div class="reviews-page__controls" role="group" aria-label="Yorum sıralaması">
-      <AppChip
-        v-for="option in SORT_OPTIONS"
-        :key="option.value"
-        :label="option.label"
-        :active="sortBy === option.value"
-        @click="sortBy = option.value"
-      />
+    <div class="reviews-page__toolbar">
+      <div class="reviews-page__controls" role="group" aria-label="Yorum sıralaması">
+        <AppChip
+          v-for="option in SORT_OPTIONS"
+          :key="option.value"
+          :label="option.label"
+          :active="sortBy === option.value"
+          @click="sortBy = option.value"
+        />
+      </div>
+
+      <p v-if="hasLoaded && !error && totalReviews > 0" class="reviews-page__summary">
+        {{ totalReviews }} yorum
+        <template v-if="totalPages > 1"> · Sayfa {{ safePage }} / {{ totalPages }}</template>
+      </p>
     </div>
 
     <div v-if="error" class="reviews-page__error">
@@ -141,19 +219,30 @@ function handleClearFilter(): void {
       <AppButton variant="secondary" @click="loadReviews">Tekrar dene</AppButton>
     </div>
 
-    <ReviewsSection
-      v-else
-      :reviews="filteredReviews"
-      :auto-fetch="false"
-      show-film
-      :empty-title="loading ? 'Yorumlar yükleniyor...' : 'Eşleşen yorum bulunamadı'"
-      :empty-description="
-        loading
-          ? 'Topluluk değerlendirmeleri getiriliyor.'
-          : 'Farklı bir film adı deneyebilir veya bir film sayfasından ilk yorumu sen yazabilirsin.'
-      "
-      @delete="handleDeleteReview"
-    />
+    <template v-else>
+      <ReviewsSection
+        :reviews="paginatedReviews"
+        :auto-fetch="false"
+        show-film
+        :empty-title="loading ? 'Yorumlar yükleniyor...' : 'Eşleşen yorum bulunamadı'"
+        :empty-description="
+          loading
+            ? 'Topluluk değerlendirmeleri getiriliyor.'
+            : 'Farklı bir film adı deneyebilir veya bir film sayfasından ilk yorumu sen yazabilirsin.'
+        "
+        @delete="handleDeleteReview"
+      />
+
+      <PaginationBar
+        v-if="!loading && totalPages > 1"
+        :page="safePage"
+        :total-pages="totalPages"
+        :disabled="loading"
+        aria-label="Yorum sayfalama"
+        class="reviews-page__pagination"
+        @change="handlePageChange"
+      />
+    </template>
   </div>
 </template>
 
@@ -191,10 +280,29 @@ function handleClearFilter(): void {
   width: min(100%, 400px);
 }
 
+.reviews-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .reviews-page__controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.reviews-page__summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reviews-page__pagination {
+  margin-top: 8px;
 }
 
 .reviews-page__error {
