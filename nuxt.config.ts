@@ -12,6 +12,9 @@ export default defineNuxtConfig({
     strict: true,
     typeCheck: false,
   },
+  experimental: {
+    appManifest: false,
+  },
   nitro: {
     prerender: {
       crawlLinks: false,
