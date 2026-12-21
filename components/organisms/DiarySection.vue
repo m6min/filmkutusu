@@ -14,6 +14,7 @@ import FormField from '~/components/molecules/FormField.vue'
 import StarRatingInput from '~/components/molecules/StarRatingInput.vue'
 import { useLibrary } from '~/composables/useLibrary'
 import { useToast } from '~/composables/useToast'
+import { formatDateInputValue } from '~/utils/format'
 import type { DiaryEntry, FilmRatingValue, FilmSummary } from '~/types'
 
 const props = withDefaults(
@@ -44,7 +45,6 @@ const formOpen = ref(props.showAddForm)
 const submitting = ref(false)
 const formError = ref<string | null>(null)
 
-const today = new Date().toISOString().slice(0, 10)
 const draft = reactive<{
   watchedDate: string
   rating: FilmRatingValue | null
@@ -52,7 +52,7 @@ const draft = reactive<{
   rewatch: boolean
   note: string
 }>({
-  watchedDate: today,
+  watchedDate: formatDateInputValue(null),
   rating: null,
   liked: false,
   rewatch: false,
@@ -63,7 +63,7 @@ const resolvedEntries = computed(() => props.entries ?? library.diaryEntries.val
 const isLoading = computed(() => props.loading || library.loading.value)
 
 function resetDraft(): void {
-  draft.watchedDate = today
+  draft.watchedDate = formatDateInputValue(null)
   draft.rating = null
   draft.liked = false
   draft.rewatch = false

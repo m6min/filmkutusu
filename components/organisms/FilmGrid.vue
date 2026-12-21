@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import AppAlert from '~/components/atoms/AppAlert.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
-import AppIcon from '~/components/atoms/AppIcon.vue'
 import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import FilmCard from '~/components/molecules/FilmCard.vue'

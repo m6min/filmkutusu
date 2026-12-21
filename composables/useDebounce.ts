@@ -1,4 +1,4 @@
-import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
+import { getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue'
 
 export function useDebounce<T>(source: Ref<T>, delayMs = 300): Ref<T> {
   const debounced = ref(source.value) as Ref<T>
@@ -15,7 +15,7 @@ export function useDebounce<T>(source: Ref<T>, delayMs = 300): Ref<T> {
     source,
     (nextValue) => {
       clearTimer()
-      if (!import.meta.client) {
+      if (import.meta.server === true) {
         debounced.value = nextValue
         return
       }
@@ -27,9 +27,11 @@ export function useDebounce<T>(source: Ref<T>, delayMs = 300): Ref<T> {
     { flush: 'post' },
   )
 
-  onBeforeUnmount(() => {
-    clearTimer()
-  })
+  if (getCurrentScope()) {
+    onScopeDispose(() => {
+      clearTimer()
+    })
+  }
 
   return debounced
 }

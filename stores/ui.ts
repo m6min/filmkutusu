@@ -21,6 +21,9 @@ export const useUiStore = defineStore('ui', () => {
   const globalLoading = ref(false)
 
   const toastTimers = new Map<string, ReturnType<typeof setTimeout>>()
+  let previousFocusEl: HTMLElement | null = null
+  let previousBodyOverflow = ''
+  let bodyScrollLocked = false
 
   const hasModal = computed(() => activeModal.value !== null)
   const hasToasts = computed(() => toasts.value.length > 0)
@@ -77,6 +80,13 @@ export const useUiStore = defineStore('ui', () => {
   }
 
   function openModal(name: ModalName, payload: ModalPayload | null = null): void {
+    if (typeof document !== 'undefined' && !bodyScrollLocked) {
+      previousFocusEl =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null
+      previousBodyOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      bodyScrollLocked = true
+    }
     activeModal.value = name
     modalPayload.value = payload
     mobileMenuOpen.value = false
@@ -85,6 +95,14 @@ export const useUiStore = defineStore('ui', () => {
   function closeModal(): void {
     activeModal.value = null
     modalPayload.value = null
+    if (typeof document !== 'undefined' && bodyScrollLocked) {
+      document.body.style.overflow = previousBodyOverflow
+      bodyScrollLocked = false
+      if (previousFocusEl?.isConnected) {
+        previousFocusEl.focus()
+      }
+      previousFocusEl = null
+    }
   }
 
   function setMobileMenuOpen(open: boolean): void {
