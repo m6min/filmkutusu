@@ -57,7 +57,7 @@ const watchlistLabel = computed(() =>
         </div>
       </NuxtLink>
 
-      <div v-if="showActions" class="film-card__actions">
+      <div v-if="showActions" class="film-card__actions" :class="{ 'has-active': inWatchlist }">
         <button
           type="button"
           class="film-card__action-btn"
@@ -110,8 +110,13 @@ const watchlistLabel = computed(() =>
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--motion-editorial),
+    border-color var(--motion-fast),
+    box-shadow var(--motion-editorial);
 }
 
 .film-card__poster-link {
@@ -128,19 +133,34 @@ const watchlistLabel = computed(() =>
 }
 
 .film-card__poster-link :deep(.app-poster__img) {
-  transition: transform 240ms ease;
+  transition: transform 320ms var(--ease-editorial);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .film-card__poster-link:hover :deep(.app-poster__img) {
-    transform: scale(1.03);
+  .film-card:hover .film-card__media {
+    transform: translateY(-3px);
+    border-color: var(--line-hover);
+    box-shadow: var(--shadow-float);
+  }
+
+  .film-card:hover .film-card__poster-link :deep(.app-poster__img) {
+    transform: scale(1.035);
+  }
+
+  .film-card:hover .film-card__title {
+    color: var(--accent-soft);
   }
 }
 
 .film-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 17, 16, 0.05) 35%, rgba(18, 17, 16, 0.9) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(18, 17, 16, 0.04) 28%,
+    rgba(18, 17, 16, 0.42) 62%,
+    rgba(18, 17, 16, 0.94) 100%
+  );
   pointer-events: none;
 }
 
@@ -151,13 +171,24 @@ const watchlistLabel = computed(() =>
   flex-direction: column;
   gap: 6px;
   padding: 24px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.film-card.is-featured .film-card__media {
+  border-color: var(--line-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .film-card.is-featured:hover .film-card__media {
+    border-color: var(--line-hover);
+  }
 }
 
 .film-card__featured-meta {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--muted);
+  color: var(--text-soft);
   font-size: 13px;
 }
 
@@ -192,26 +223,40 @@ const watchlistLabel = computed(() =>
   justify-content: center;
   min-width: var(--touch-secondary);
   min-height: var(--touch-secondary);
-  border: 1px solid rgba(255, 247, 237, 0.2);
+  border: 1px solid rgba(255, 247, 237, 0.14);
   border-radius: var(--radius-md);
-  background: rgba(18, 17, 16, 0.82);
+  background: rgba(18, 17, 16, 0.74);
   color: var(--pearl);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition:
+    opacity var(--motion-fast),
     background-color var(--motion-fast),
     border-color var(--motion-fast),
     color var(--motion-fast);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .film-card__action-btn:not(.is-active) {
+    opacity: 0;
+  }
+
+  .film-card:hover .film-card__action-btn,
+  .film-card:focus-within .film-card__action-btn {
+    opacity: 1;
+  }
+}
+
 .film-card__action-btn:hover {
-  background: var(--surface-raised);
-  border-color: var(--muted);
+  background: rgba(53, 48, 43, 0.88);
+  border-color: var(--line-hover);
 }
 
 .film-card__action-btn.is-active {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
+  box-shadow: var(--shadow-accent);
 }
 
 .film-card__action-btn:focus-visible {
@@ -282,12 +327,15 @@ const watchlistLabel = computed(() =>
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .film-card__media,
   .film-card__poster-link :deep(.app-poster__img),
   .film-card__action-btn,
   .film-card__title {
     transition: none;
   }
 
+  .film-card:hover .film-card__media,
+  .film-card:hover .film-card__poster-link :deep(.app-poster__img),
   .film-card__poster-link:hover :deep(.app-poster__img) {
     transform: none;
   }

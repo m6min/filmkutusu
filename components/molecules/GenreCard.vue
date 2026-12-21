@@ -73,7 +73,7 @@ function onImageError(): void {
   display: flex;
   min-height: 150px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background:
@@ -81,7 +81,13 @@ function onImageError(): void {
     linear-gradient(155deg, var(--surface-raised) 0%, var(--surface) 58%, var(--ink) 100%);
   color: var(--pearl);
   text-decoration: none;
-  transition: border-color var(--motion-fast);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 247, 237, 0.05),
+    var(--shadow-card);
+  transition:
+    transform var(--motion-editorial),
+    border-color var(--motion-fast),
+    box-shadow var(--motion-editorial);
 }
 
 .genre-card.size-wide {
@@ -132,6 +138,14 @@ function onImageError(): void {
 }
 
 .genre-card__count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 247, 237, 0.14);
+  border-radius: var(--radius-pill);
+  background: var(--glass-dark);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--text-soft);
   font-family: var(--font-body);
   font-size: 12px;
@@ -147,7 +161,9 @@ function onImageError(): void {
   height: 32px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 247, 237, 0.22);
-  background: rgba(18, 17, 16, 0.55);
+  background: var(--glass-dark);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--pearl);
   transition:
     transform var(--motion-fast),
@@ -185,7 +201,11 @@ function onImageError(): void {
 
 @media (hover: hover) and (pointer: fine) {
   .genre-card:hover {
-    border-color: var(--muted);
+    transform: translateY(-2px);
+    border-color: var(--line-hover);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 247, 237, 0.08),
+      var(--shadow-float);
   }
 
   .genre-card:hover .genre-card__image {
@@ -207,6 +227,7 @@ function onImageError(): void {
     transition: none;
   }
 
+  .genre-card:hover,
   .genre-card:hover .genre-card__image,
   .genre-card:hover .genre-card__arrow {
     transform: none;

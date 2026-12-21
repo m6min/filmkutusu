@@ -234,10 +234,12 @@ async function handleDelete(entry: DiaryEntry): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 20px;
-  border: 1px solid var(--line);
+  padding: 22px;
+  border: 1px solid var(--line-subtle);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line-subtle));
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface-raised) 0%, var(--surface) 100%);
+  box-shadow: var(--shadow-float);
 }
 
 .diary-section__row {

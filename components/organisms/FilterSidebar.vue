@@ -65,14 +65,16 @@ const sortOptions: SelectOption[] = [
   { value: 'title_asc', label: 'Ada göre (A-Z)' },
 ]
 
-const hasActiveFilters = computed(() =>
-  Boolean(
-    props.modelValue.genre ||
-      props.modelValue.studio ||
-      props.modelValue.year ||
-      props.modelValue.sort !== 'popular',
-  ),
-)
+const activeFilterCount = computed(() => {
+  let count = 0
+  if (props.modelValue.genre) count += 1
+  if (props.modelValue.studio) count += 1
+  if (props.modelValue.year) count += 1
+  if (props.modelValue.sort !== 'popular') count += 1
+  return count
+})
+
+const hasActiveFilters = computed(() => activeFilterCount.value > 0)
 
 function updateField<K extends keyof FilterSidebarState>(key: K, value: FilterSidebarState[K]): void {
   emit('update:modelValue', {
@@ -103,6 +105,9 @@ function handleReset(): void {
       >
         <AppIcon name="filter" :size="18" />
         <span>Filtrele ve sırala</span>
+        <span v-if="activeFilterCount > 0" class="filter-sidebar__badge" aria-hidden="true">
+          {{ activeFilterCount }}
+        </span>
       </AppButton>
     </div>
 
@@ -191,14 +196,38 @@ function handleReset(): void {
   display: none;
 }
 
+.filter-sidebar__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
 .filter-sidebar__panel {
   display: flex;
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 901px) {
+  .filter-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+  }
 }
 
 .filter-sidebar__header {

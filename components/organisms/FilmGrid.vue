@@ -166,7 +166,7 @@ const secondaryFilms = computed(() =>
 
 .film-grid__bento-lead :deep(.film-card__media) {
   height: 100%;
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
 }
 
 .film-grid__bento-lead :deep(.film-card__poster-link) {
@@ -179,13 +179,17 @@ const secondaryFilms = computed(() =>
 
 .film-grid__bento-skeleton-lead {
   min-height: 440px;
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
 }
 
 .film-grid__bento-side {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+}
+
+.film-grid__bento-side :deep(.film-card__media) {
+  border-radius: var(--radius-lg);
 }
 
 .film-grid__skeleton-card {

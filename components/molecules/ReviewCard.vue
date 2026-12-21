@@ -150,10 +150,18 @@ function toggleSpoiler(): void {
   flex-direction: column;
   gap: 12px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   min-width: 0;
+  transition: border-color var(--motion-fast), box-shadow var(--motion-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .review-card:hover {
+    border-color: var(--line-hover);
+  }
 }
 
 .review-card.is-compact {
@@ -255,14 +263,20 @@ function toggleSpoiler(): void {
 }
 
 .review-card__spoiler-box {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-  padding: 14px;
-  border: 1px solid var(--warning-border);
+  padding: 16px;
+  border: 1px solid rgba(154, 123, 68, 0.45);
   border-radius: var(--radius-md);
-  background: var(--warning-bg);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 210, 122, 0.1), transparent 65%),
+    rgba(28, 25, 23, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 247, 237, 0.06);
 }
 
 .review-card__spoiler-note {
@@ -320,5 +334,11 @@ function toggleSpoiler(): void {
   flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-card {
+    transition: none;
+  }
 }
 </style>

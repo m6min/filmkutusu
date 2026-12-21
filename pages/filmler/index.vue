@@ -225,17 +225,6 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
       />
     </header>
 
-    <div v-if="activeChips.length > 0" class="catalog-page__chips" aria-label="Aktif filtreler">
-      <AppChip
-        v-for="chip in activeChips"
-        :key="chip.key"
-        :label="chip.label"
-        active
-        removable
-        @remove="handleRemoveChip(chip.key)"
-      />
-    </div>
-
     <div class="catalog-page__layout">
       <FilterSidebar
         v-model="filterState"
@@ -245,11 +234,32 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
       />
 
       <section class="catalog-page__results" aria-label="Film listesi">
-        <div v-if="!pending && !errorMessage" class="catalog-page__meta">
-          <p class="catalog-page__count">
+        <div
+          v-if="(!pending && !errorMessage) || activeChips.length > 0"
+          class="catalog-page__toolbar"
+        >
+          <p v-if="!pending && !errorMessage" class="catalog-page__count">
             <strong>{{ totalResults }}</strong> film bulundu
             <span v-if="totalPages > 1"> · Sayfa {{ currentQuery.page }} / {{ totalPages }}</span>
           </p>
+
+          <div v-if="activeChips.length > 0" class="catalog-page__chips" aria-label="Aktif filtreler">
+            <AppChip
+              v-for="chip in activeChips"
+              :key="chip.key"
+              :label="chip.label"
+              active
+              removable
+              @remove="handleRemoveChip(chip.key)"
+            />
+            <button
+              type="button"
+              class="catalog-page__clear-all"
+              @click="handleResetFilters"
+            >
+              Tümünü temizle
+            </button>
+          </div>
         </div>
 
         <FilmGrid
@@ -288,7 +298,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding-block: 40px 72px;
+  padding-block: 40px 56px;
 }
 
 .catalog-page__header {
@@ -297,6 +307,8 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .catalog-page__title-group {
@@ -317,10 +329,45 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   width: min(100%, 420px);
 }
 
+.catalog-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
 .catalog-page__chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+
+.catalog-page__clear-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-secondary);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+}
+
+.catalog-page__clear-all:hover {
+  background: var(--surface-raised);
+  color: var(--pearl);
+}
+
+.catalog-page__clear-all:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .catalog-page__layout {
@@ -335,13 +382,6 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   flex-direction: column;
   gap: 20px;
   min-width: 0;
-}
-
-.catalog-page__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
 }
 
 .catalog-page__count {
@@ -361,7 +401,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 
 @media (max-width: 900px) {
   .catalog-page {
-    padding-block: 28px 56px;
+    padding-block: 28px 36px;
   }
 
   .catalog-page__layout {
@@ -371,6 +411,12 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 
   .catalog-page__search {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-page__clear-all {
+    transition: none;
   }
 }
 </style>

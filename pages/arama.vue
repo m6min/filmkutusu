@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import AppChip from '~/components/atoms/AppChip.vue'
 import AppHeading from '~/components/atoms/AppHeading.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import AppTag from '~/components/atoms/AppTag.vue'
@@ -14,6 +15,7 @@ import { useUiStore } from '~/stores/ui'
 import type { FilmSummary, SearchSuggestion } from '~/types'
 
 const PAGE_SIZE = 16
+const QUICK_PICKS = ['Bilim kurgu', 'Gerilim', 'Dram', 'Animasyon', 'Klasik', 'Belgesel']
 
 const route = useRoute()
 const router = useRouter()
@@ -135,10 +137,16 @@ function suggestionTypeLabel(type: SearchSuggestion['type']): string {
 
 function handleSubmit(value: string): void {
   const trimmed = value.trim()
+  suggestions.value = []
   void router.replace({
     path: '/arama',
     query: trimmed ? { q: trimmed } : undefined,
   })
+}
+
+function handleQuickPick(term: string): void {
+  searchInput.value = term
+  handleSubmit(term)
 }
 
 function handleClear(): void {
@@ -207,6 +215,17 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
           </ul>
         </div>
       </div>
+      <div v-if="!activeQuery" class="search-page__quick-picks" aria-label="Popüler aramalar">
+        <span class="search-page__quick-label">Hızlı keşfet:</span>
+        <div class="search-page__quick-chips">
+          <AppChip
+            v-for="pick in QUICK_PICKS"
+            :key="pick"
+            :label="pick"
+            @click="handleQuickPick(pick)"
+          />
+        </div>
+      </div>
     </header>
 
     <section class="search-page__results" aria-label="Arama sonuçları">
@@ -264,7 +283,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 36px;
-  padding-block: 44px 72px;
+  padding-block: 44px 56px;
 }
 
 .search-page__hero {
@@ -282,6 +301,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 }
 
 .search-page__bar-wrap {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -289,10 +309,38 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 }
 
 .search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
   padding: 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-hover);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-float);
+}
+
+.search-page__quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 4px;
+}
+
+.search-page__quick-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.search-page__quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .search-suggestions__label {
@@ -366,5 +414,12 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  .search-page {
+    padding-block: 28px 36px;
+    gap: 28px;
+  }
 }
 </style>

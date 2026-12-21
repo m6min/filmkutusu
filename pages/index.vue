@@ -140,7 +140,12 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
       </section>
 
       <section v-if="showJoinBanner" class="join-banner" aria-labelledby="join-heading">
-        <h2 id="join-heading">Film arşivin burada başlasın.</h2>
+        <div class="join-banner__copy">
+          <h2 id="join-heading">Film arşivin burada başlasın.</h2>
+          <p class="join-banner__subtitle">
+            İzlediğin filmleri puanla, kişisel listelerini oluştur ve sinema günlüğünü düzenli tut.
+          </p>
+        </div>
         <AppButton to="/kayit" variant="primary" size="large">
           <span>Hesap oluştur</span>
           <AppIcon name="arrow-up-right" :size="18" />
@@ -163,7 +168,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 24px;
-  padding-block: 64px;
+  padding-block: 64px 56px;
 }
 
 .home-content > section {
@@ -200,11 +205,14 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 
 .home-reviews,
 .genre-section {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
   padding: 28px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: 20px;
-  align-self: start;
+  box-shadow: var(--shadow-card);
 }
 
 .genre-cards {
@@ -231,23 +239,44 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 }
 
 .join-banner {
+  position: relative;
   grid-column: 1 / -1;
   margin-top: 8px;
-  padding: 40px 32px;
-  border: 1px solid var(--line);
+  padding: 48px 32px;
+  border: 1px solid var(--line-subtle);
+  border-top-color: rgba(255, 176, 143, 0.35);
   border-radius: 20px;
-  background: var(--surface);
+  background:
+    radial-gradient(ellipse 68% 90% at 50% 0%, rgba(255, 120, 84, 0.16), transparent 68%),
+    linear-gradient(180deg, var(--surface-raised) 0%, var(--surface) 100%);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 20px;
+  overflow: hidden;
+}
+
+.join-banner__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
 }
 
 .join-banner h2 {
   margin: 0;
   font-size: clamp(26px, 3.2vw, 36px);
   color: var(--pearl);
+}
+
+.join-banner__subtitle {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .join-signin {
@@ -283,17 +312,11 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   .genre-section {
     padding: 24px;
   }
-
-  .genre-cards > :deep(.genre-card:first-child),
-  .genre-cards > :deep(.genre-card:last-child) {
-    grid-column: auto;
-    min-height: 240px;
-  }
 }
 
 @media (max-width: 600px) {
   .home-content {
-    padding-block: 40px;
+    padding-block: 40px 36px;
     gap: 20px;
   }
 
@@ -305,7 +328,6 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
 
   .genre-cards > :deep(.genre-card:first-child),
   .genre-cards > :deep(.genre-card:last-child) {
-    grid-column: 1 / -1;
     min-height: 200px;
   }
 
@@ -314,7 +336,13 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   }
 
   .join-banner {
-    padding: 28px 20px;
+    padding: 36px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .genre-cards {
+    grid-template-columns: 1fr;
   }
 }
 </style>

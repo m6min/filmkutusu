@@ -4,6 +4,7 @@ import AppAlert from '~/components/atoms/AppAlert.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
 import AppChip from '~/components/atoms/AppChip.vue'
 import AppHeading from '~/components/atoms/AppHeading.vue'
+import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
 import BreadcrumbNav from '~/components/molecules/BreadcrumbNav.vue'
 import PaginationBar from '~/components/molecules/PaginationBar.vue'
 import SearchBar from '~/components/molecules/SearchBar.vue'
@@ -219,25 +220,35 @@ function handleClearFilter(): void {
       <AppButton variant="secondary" @click="loadReviews">Tekrar dene</AppButton>
     </div>
 
+    <div v-else-if="loading" class="reviews-page__skeletons" aria-busy="true" aria-label="Yorumlar yükleniyor">
+      <div v-for="n in 3" :key="n" class="reviews-page__skeleton-card">
+        <div class="reviews-page__skeleton-head">
+          <AppSkeleton variant="circle" width="40px" height="40px" />
+          <div class="reviews-page__skeleton-meta">
+            <AppSkeleton variant="text" width="32%" />
+            <AppSkeleton variant="text" width="22%" height="12px" />
+          </div>
+        </div>
+        <AppSkeleton variant="text" width="54%" height="16px" />
+        <AppSkeleton variant="text" width="94%" />
+        <AppSkeleton variant="text" width="76%" />
+      </div>
+    </div>
+
     <template v-else>
       <ReviewsSection
         :reviews="paginatedReviews"
         :auto-fetch="false"
         show-film
-        :empty-title="loading ? 'Yorumlar yükleniyor...' : 'Eşleşen yorum bulunamadı'"
-        :empty-description="
-          loading
-            ? 'Topluluk değerlendirmeleri getiriliyor.'
-            : 'Farklı bir film adı deneyebilir veya bir film sayfasından ilk yorumu sen yazabilirsin.'
-        "
+        empty-title="Eşleşen yorum bulunamadı"
+        empty-description="Farklı bir film adı deneyebilir veya bir film sayfasından ilk yorumu sen yazabilirsin."
         @delete="handleDeleteReview"
       />
 
       <PaginationBar
-        v-if="!loading && totalPages > 1"
+        v-if="totalPages > 1"
         :page="safePage"
         :total-pages="totalPages"
-        :disabled="loading"
         aria-label="Yorum sayfalama"
         class="reviews-page__pagination"
         @change="handlePageChange"
@@ -251,7 +262,7 @@ function handleClearFilter(): void {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding-block: 36px 72px;
+  padding-block: 36px 56px;
 }
 
 .reviews-page__header {
@@ -286,6 +297,39 @@ function handleClearFilter(): void {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.reviews-page__skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reviews-page__skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.reviews-page__skeleton-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews-page__skeleton-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
 }
 
 .reviews-page__controls {
@@ -313,6 +357,10 @@ function handleClearFilter(): void {
 }
 
 @media (max-width: 760px) {
+  .reviews-page {
+    padding-block: 28px 36px;
+  }
+
   .reviews-page__search {
     width: 100%;
   }

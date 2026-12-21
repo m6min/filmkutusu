@@ -77,8 +77,9 @@ const formattedDate = computed(() => {
         <span class="sr-only">Düzenle</span>
       </AppButton>
       <AppButton
-        variant="danger"
+        variant="ghost"
         size="compact"
+        class="diary-row__delete-btn"
         :aria-label="`${entry.filmTitle} kaydını sil`"
         @click="emit('delete', entry)"
       >
@@ -96,10 +97,23 @@ const formattedDate = computed(() => {
   align-items: center;
   gap: 16px;
   padding: 14px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   min-width: 0;
+  transition:
+    transform var(--motion-editorial),
+    border-color var(--motion-fast),
+    box-shadow var(--motion-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .diary-row:hover {
+    transform: translateY(-1px);
+    border-color: var(--line-hover);
+    box-shadow: var(--shadow-float);
+  }
 }
 
 .diary-row__date {
@@ -193,6 +207,27 @@ const formattedDate = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.diary-row__delete-btn {
+  color: var(--muted);
+}
+
+.diary-row__delete-btn:hover,
+.diary-row__delete-btn:focus-visible {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-row {
+    transition: none;
+  }
+
+  .diary-row:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 760px) {

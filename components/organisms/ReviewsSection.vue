@@ -92,7 +92,13 @@ onMounted(() => {
   <div class="reviews-section" :class="{ 'is-compact': compact }">
     <div v-if="loading" class="reviews-section__list" aria-busy="true" aria-label="Yorumlar yükleniyor">
       <div v-for="n in (compact ? 2 : 3)" :key="n" class="reviews-section__skeleton">
-        <AppSkeleton variant="text" width="40%" />
+        <div class="reviews-section__skeleton-head">
+          <AppSkeleton variant="circle" width="36px" height="36px" />
+          <div class="reviews-section__skeleton-meta">
+            <AppSkeleton variant="text" width="42%" />
+            <AppSkeleton variant="text" width="28%" height="11px" />
+          </div>
+        </div>
         <AppSkeleton variant="text" width="90%" />
         <AppSkeleton variant="text" width="70%" />
       </div>
@@ -141,16 +147,32 @@ onMounted(() => {
 
 .reviews-section.is-compact :deep(.review-card) {
   background: var(--ink);
+  border-color: var(--line-subtle);
 }
 
 .reviews-section__skeleton {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.reviews-section__skeleton-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews-section__skeleton-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
 }
 
 .reviews-section__error {

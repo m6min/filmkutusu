@@ -37,9 +37,10 @@ withDefaults(
   flex-direction: column;
   gap: 8px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   min-width: 0;
 }
 
@@ -62,10 +63,11 @@ withDefaults(
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 120, 84, 0.22);
   border-radius: var(--radius-md);
-  background: var(--surface-raised);
+  background: rgba(255, 120, 84, 0.12);
   color: var(--accent-soft);
   flex-shrink: 0;
 }

@@ -47,14 +47,17 @@ const metaLine = computed(() => {
   gap: 14px;
   min-height: 156px;
   padding: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--pearl);
   text-decoration: none;
+  box-shadow: var(--shadow-card);
   transition:
+    transform var(--motion-editorial),
     background-color var(--motion-fast),
-    border-color var(--motion-fast);
+    border-color var(--motion-fast),
+    box-shadow var(--motion-editorial);
 }
 
 .studio-card:focus-visible {
@@ -119,8 +122,10 @@ const metaLine = computed(() => {
 
 @media (hover: hover) and (pointer: fine) {
   .studio-card:hover {
+    transform: translateY(-2px);
     background: var(--surface-raised);
-    border-color: var(--control-border);
+    border-color: var(--line-hover);
+    box-shadow: var(--shadow-float);
   }
 
   .studio-card:hover .studio-card__arrow {
@@ -135,6 +140,7 @@ const metaLine = computed(() => {
     transition: none;
   }
 
+  .studio-card:hover,
   .studio-card:hover .studio-card__arrow {
     transform: none;
   }
