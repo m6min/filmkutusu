@@ -12,6 +12,18 @@ export default defineNuxtConfig({
     strict: true,
     typeCheck: false,
   },
+  nitro: {
+    prerender: {
+      crawlLinks: false,
+      routes: [
+        '/hakkinda',
+        '/sss',
+        '/iletisim',
+        '/gizlilik',
+        '/kullanim-kosullari',
+      ],
+    },
+  },
   app: {
     head: {
       htmlAttrs: {
