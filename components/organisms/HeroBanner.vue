@@ -201,6 +201,7 @@ function toggleSpoiler(): void {
 <template>
   <section
     class="hero-banner"
+    :class="{ 'has-header': authStore.isAuthenticated }"
     :style="heroStyle"
     aria-labelledby="hero-heading"
     @pointermove="handlePointerMove"
@@ -345,10 +346,23 @@ function toggleSpoiler(): void {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: clamp(88px, 11svh, 112px) clamp(20px, 5vw, 88px) clamp(64px, 8svh, 80px);
+  padding: clamp(24px, 4svh, 44px) clamp(20px, 5vw, 88px) clamp(76px, 9svh, 96px);
   overflow: hidden;
   isolation: isolate;
   background: var(--ink);
+}
+
+.hero-banner.has-header {
+  padding-top: clamp(92px, 11svh, 112px);
+  padding-bottom: clamp(64px, 8svh, 80px);
+}
+
+.hero-banner:not(.has-header) .hero-banner__copy {
+  padding-bottom: clamp(8px, 2svh, 20px);
+}
+
+.hero-banner:not(.has-header) .hero-banner__wall-wrap {
+  height: min(680px, 82svh);
 }
 
 /* Fareyi takip eden radyal projektor isigi */
@@ -914,8 +928,16 @@ function toggleSpoiler(): void {
 @media (max-width: 960px) {
   .hero-banner {
     min-height: auto;
-    padding-top: 96px;
+    padding-top: 36px;
     padding-bottom: 84px;
+  }
+
+  .hero-banner.has-header {
+    padding-top: 96px;
+  }
+
+  .hero-banner:not(.has-header) .hero-banner__copy {
+    padding-bottom: 0;
   }
 
   .hero-banner__inner {
@@ -923,7 +945,8 @@ function toggleSpoiler(): void {
     gap: 28px;
   }
 
-  .hero-banner__wall-wrap {
+  .hero-banner__wall-wrap,
+  .hero-banner:not(.has-header) .hero-banner__wall-wrap {
     height: 360px;
   }
 
@@ -940,7 +963,11 @@ function toggleSpoiler(): void {
 
 @media (max-width: 600px) {
   .hero-banner {
-    padding: 92px 18px 76px;
+    padding: 28px 18px 76px;
+  }
+
+  .hero-banner.has-header {
+    padding-top: 92px;
   }
 
   .hero-banner__title {
@@ -959,7 +986,8 @@ function toggleSpoiler(): void {
     gap: 10px;
   }
 
-  .hero-banner__wall-wrap {
+  .hero-banner__wall-wrap,
+  .hero-banner:not(.has-header) .hero-banner__wall-wrap {
     height: 320px;
   }
 
