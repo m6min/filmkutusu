@@ -95,8 +95,7 @@ function handleSubmit(): void {
 <template>
   <article class="contact-page">
     <header class="contact-page__header">
-      <p class="contact-page__eyebrow">İletişim</p>
-      <AppHeading :level="1" visual-size="xl">Bize ulaşın</AppHeading>
+      <AppHeading :level="1" visual-size="xl" eyebrow="İletişim">Bize ulaşın</AppHeading>
       <p class="contact-page__lead">
         Önerileriniz, film kataloğuyla ilgili düzeltme talepleriniz veya karşılaştığınız
         bir sorun için aşağıdaki formu doldurabilirsiniz.
@@ -186,7 +185,7 @@ function handleSubmit(): void {
         v-slot="{ id, describedBy, invalid }"
         label="Mesajınız"
         for="contact-message"
-        hint="En az 10, en fazla 2000 karakter."
+        :hint="`En az 10, en fazla 2000 karakter. (${form.message.length} / 2000)`"
         :error="errors.message"
         required
       >
@@ -231,15 +230,6 @@ function handleSubmit(): void {
   gap: var(--space-4);
 }
 
-.contact-page__eyebrow {
-  margin: 0;
-  color: var(--accent-soft);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .contact-page__lead {
   margin: 0;
   color: var(--text-soft);
@@ -273,6 +263,11 @@ function handleSubmit(): void {
 
 .contact-form__note {
   margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-raised);
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;

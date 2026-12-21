@@ -207,9 +207,19 @@ async function handleRemoveFilm(filmId: string, filmTitle: string): Promise<void
             :key="film.id"
             class="search-result-row"
           >
-            <div class="search-result-row__meta">
-              <span class="search-result-row__title">{{ film.title }}</span>
-              <span class="search-result-row__sub">{{ film.year }} — {{ film.director }}</span>
+            <div class="search-result-row__left">
+              <div class="search-result-row__poster">
+                <AppPosterImage
+                  :src="film.posterUrl"
+                  :title="film.title"
+                  :year="film.year"
+                  aspect-ratio="2 / 3"
+                />
+              </div>
+              <div class="search-result-row__meta">
+                <span class="search-result-row__title">{{ film.title }}</span>
+                <span class="search-result-row__sub">{{ film.year }} — {{ film.director }}</span>
+              </div>
             </div>
 
             <AppButton
@@ -314,6 +324,11 @@ async function handleRemoveFilm(filmId: string, filmTitle: string): Promise<void
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .list-detail__info {
@@ -374,10 +389,26 @@ async function handleRemoveFilm(filmId: string, filmTitle: string): Promise<void
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
+}
+
+.search-result-row__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.search-result-row__poster {
+  width: 36px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--line-subtle);
 }
 
 .search-result-row__meta {

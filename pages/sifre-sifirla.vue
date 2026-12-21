@@ -46,7 +46,7 @@ async function handleSubmit(): Promise<void> {
 <template>
   <section class="auth-page" aria-labelledby="reset-heading">
     <header class="auth-page__header">
-      <AppHeading id="reset-heading" :level="1" visual-size="lg">
+      <AppHeading id="reset-heading" :level="1" visual-size="lg" eyebrow="Hesap kurtarma">
         Şifre sıfırla
       </AppHeading>
       <p class="auth-page__subtitle">

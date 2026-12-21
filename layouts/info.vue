@@ -35,17 +35,17 @@ import WatchlistDrawer from '~/components/organisms/WatchlistDrawer.vue'
 
 .layout-info__main {
   flex: 1 0 auto;
-  padding: 48px 18px 24px;
+  padding: 48px 18px 56px;
 }
 
 .layout-info__container {
-  width: min(760px, 100%);
+  width: min(840px, 100%);
   margin-inline: auto;
 }
 
 @media (max-width: 600px) {
   .layout-info__main {
-    padding-top: 32px;
+    padding: 32px 18px 36px;
   }
 }
 </style>

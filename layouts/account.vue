@@ -24,6 +24,7 @@ const accountLinks: Array<{ to: string; label: string; icon: IconName; exact?: b
 
     <div class="shell layout-account__body">
       <aside class="layout-account__sidebar" aria-label="Hesap menüsü">
+        <p class="layout-account__eyebrow">Hesabım</p>
         <nav class="layout-account__nav">
           <NuxtLink
             v-for="link in accountLinks"
@@ -73,10 +74,21 @@ const accountLinks: Array<{ to: string; label: string; icon: IconName; exact?: b
 .layout-account__sidebar {
   position: sticky;
   top: calc(var(--header-height) + 20px);
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  padding: 14px 12px 12px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.layout-account__eyebrow {
+  margin: 0 0 10px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .layout-account__nav {
@@ -86,17 +98,19 @@ const accountLinks: Array<{ to: string; label: string; icon: IconName; exact?: b
 }
 
 .layout-account__link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: var(--touch-primary);
   padding: 10px 14px;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   color: var(--text-soft);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color var(--motion-fast), color var(--motion-fast);
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
 }
 
 .layout-account__link:hover {
@@ -105,8 +119,21 @@ const accountLinks: Array<{ to: string; label: string; icon: IconName; exact?: b
 }
 
 .layout-account__link.is-active {
-  background: rgba(255, 120, 84, 0.16);
+  border-color: rgba(255, 120, 84, 0.32);
+  background: rgba(255, 120, 84, 0.14);
   color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.layout-account__link.is-active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  background: var(--accent);
 }
 
 .layout-account__main {
@@ -122,13 +149,37 @@ const accountLinks: Array<{ to: string; label: string; icon: IconName; exact?: b
 
   .layout-account__sidebar {
     position: static;
-    padding: 8px;
+    padding: 6px;
+    border-radius: var(--radius-lg);
     overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  }
+
+  .layout-account__sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .layout-account__eyebrow {
+    display: none;
   }
 
   .layout-account__nav {
     flex-direction: row;
     gap: 6px;
+    padding-right: 28px;
+  }
+
+  .layout-account__link {
+    min-height: var(--touch-secondary);
+    padding: 8px 12px;
+    scroll-snap-align: start;
+  }
+
+  .layout-account__link.is-active::before {
+    display: none;
   }
 }
 

@@ -642,7 +642,7 @@ async function handleSaveProfile(): Promise<void> {
 
 .account-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -665,7 +665,7 @@ async function handleSaveProfile(): Promise<void> {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .account-bento__side {
@@ -872,6 +872,12 @@ async function handleSaveProfile(): Promise<void> {
   }
 }
 
+@media (max-width: 1099px) {
+  .account-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .account-bento {
     grid-template-columns: 1fr;
@@ -883,6 +889,14 @@ async function handleSaveProfile(): Promise<void> {
 }
 
 @media (max-width: 680px) {
+  .account-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-stats__static {
+    grid-column: 1 / -1;
+  }
+
   .profile-hero,
   .bento-card {
     padding: 18px;

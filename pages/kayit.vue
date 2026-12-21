@@ -72,7 +72,7 @@ async function handleSubmit(): Promise<void> {
 <template>
   <section class="auth-page" aria-labelledby="register-heading">
     <header class="auth-page__header">
-      <AppHeading id="register-heading" :level="1" visual-size="lg">
+      <AppHeading id="register-heading" :level="1" visual-size="lg" eyebrow="Yeni üyelik">
         Kayıt ol
       </AppHeading>
       <p class="auth-page__subtitle">
@@ -134,49 +134,51 @@ async function handleSubmit(): Promise<void> {
         </template>
       </FormField>
 
-      <FormField
-        label="Şifre"
-        for="register-password"
-        :error="errors.password"
-        required
-      >
-        <template #default="{ id, describedBy, invalid }">
-          <PasswordField
-            :id="id"
-            v-model="form.password"
-            name="password"
-            autocomplete="new-password"
-            placeholder="En az 6 karakter"
-            :aria-describedby="describedBy"
-            :invalid="invalid"
-            :disabled="auth.loading.value"
-            @update:model-value="clearFieldError('password')"
-            @blur="validateField('password')"
-          />
-        </template>
-      </FormField>
+      <div class="auth-page__password-row">
+        <FormField
+          label="Şifre"
+          for="register-password"
+          :error="errors.password"
+          required
+        >
+          <template #default="{ id, describedBy, invalid }">
+            <PasswordField
+              :id="id"
+              v-model="form.password"
+              name="password"
+              autocomplete="new-password"
+              placeholder="En az 6 karakter"
+              :aria-describedby="describedBy"
+              :invalid="invalid"
+              :disabled="auth.loading.value"
+              @update:model-value="clearFieldError('password')"
+              @blur="validateField('password')"
+            />
+          </template>
+        </FormField>
 
-      <FormField
-        label="Şifre tekrar"
-        for="register-password-confirm"
-        :error="errors.passwordConfirm"
-        required
-      >
-        <template #default="{ id, describedBy, invalid }">
-          <PasswordField
-            :id="id"
-            v-model="form.passwordConfirm"
-            name="passwordConfirm"
-            autocomplete="new-password"
-            placeholder="Şifreni tekrar gir"
-            :aria-describedby="describedBy"
-            :invalid="invalid"
-            :disabled="auth.loading.value"
-            @update:model-value="clearFieldError('passwordConfirm')"
-            @blur="validateField('passwordConfirm')"
-          />
-        </template>
-      </FormField>
+        <FormField
+          label="Şifre tekrar"
+          for="register-password-confirm"
+          :error="errors.passwordConfirm"
+          required
+        >
+          <template #default="{ id, describedBy, invalid }">
+            <PasswordField
+              :id="id"
+              v-model="form.passwordConfirm"
+              name="passwordConfirm"
+              autocomplete="new-password"
+              placeholder="Şifreni tekrar gir"
+              :aria-describedby="describedBy"
+              :invalid="invalid"
+              :disabled="auth.loading.value"
+              @update:model-value="clearFieldError('passwordConfirm')"
+              @blur="validateField('passwordConfirm')"
+            />
+          </template>
+        </FormField>
+      </div>
 
       <AppButton
         type="submit"
@@ -221,6 +223,19 @@ async function handleSubmit(): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.auth-page__password-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 560px) {
+  .auth-page__password-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .auth-page__link {

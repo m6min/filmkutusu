@@ -49,8 +49,7 @@ const features: FeatureItem[] = [
 <template>
   <article class="info-page">
     <header class="info-page__header">
-      <p class="info-page__eyebrow">Hakkında</p>
-      <AppHeading :level="1" visual-size="xl">
+      <AppHeading :level="1" visual-size="xl" eyebrow="Hakkında">
         Sinemayı düzenli takip etmenin sade yolu
       </AppHeading>
       <p class="info-page__lead">
@@ -78,10 +77,13 @@ const features: FeatureItem[] = [
       </AppHeading>
       <ul class="feature-grid">
         <li
-          v-for="feature in features"
+          v-for="(feature, index) in features"
           :key="feature.title"
           class="feature-card"
         >
+          <span class="feature-card__index" aria-hidden="true">
+            {{ String(index + 1).padStart(2, '0') }}
+          </span>
           <h3 class="feature-card__title">{{ feature.title }}</h3>
           <p class="feature-card__description">{{ feature.description }}</p>
         </li>
@@ -147,16 +149,6 @@ const features: FeatureItem[] = [
   gap: var(--space-4);
 }
 
-.info-page__eyebrow {
-  margin: 0;
-  color: var(--accent-soft);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .info-page__lead {
   margin: 0;
   color: var(--text-soft);
@@ -194,14 +186,35 @@ const features: FeatureItem[] = [
 }
 
 .feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   padding: var(--space-5);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.feature-card__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 120, 84, 0.28);
+  background: rgba(255, 120, 84, 0.12);
+  color: var(--accent-soft);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
 }
 
 .feature-card__title {
-  margin: 0 0 var(--space-2);
+  margin: 0;
   color: var(--pearl);
   font-family: var(--font-heading);
   font-size: 17px;
@@ -218,17 +231,17 @@ const features: FeatureItem[] = [
 
 .tmdb-attribution {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-6);
   padding: var(--space-6);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .tmdb-attribution__logo-wrap {
   flex-shrink: 0;
-  padding-top: 4px;
 }
 
 .tmdb-attribution__logo {
@@ -266,6 +279,7 @@ const features: FeatureItem[] = [
 
   .tmdb-attribution {
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-4);
   }
 }

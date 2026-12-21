@@ -158,8 +158,9 @@ function toggleItem(id: string): void {
 <template>
   <article class="faq-page">
     <header class="faq-page__header">
-      <p class="faq-page__eyebrow">Yardım merkezi</p>
-      <AppHeading :level="1" visual-size="xl">Sıkça sorulan sorular</AppHeading>
+      <AppHeading :level="1" visual-size="xl" eyebrow="Yardım merkezi">
+        Sıkça sorulan sorular
+      </AppHeading>
       <p class="faq-page__lead">
         Hesap, puanlama, spoiler gizleme, listeler ve veri gizliliği hakkında en sık
         sorulan soruların yanıtlarını burada bulabilirsiniz.
@@ -243,15 +244,6 @@ function toggleItem(id: string): void {
   gap: var(--space-4);
 }
 
-.faq-page__eyebrow {
-  margin: 0;
-  color: var(--accent-soft);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .faq-page__lead {
   margin: 0;
   color: var(--text-soft);
@@ -272,15 +264,17 @@ function toggleItem(id: string): void {
 }
 
 .faq-item {
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
+  border-left: 3px solid transparent;
   border-radius: var(--radius-lg);
   background: var(--surface);
   overflow: hidden;
-  transition: border-color var(--motion-fast);
+  transition: border-color var(--motion-fast), background-color var(--motion-fast);
 }
 
 .faq-item.is-open {
-  border-color: var(--control-border);
+  border-color: rgba(255, 120, 84, 0.32);
+  border-left-color: var(--accent);
 }
 
 .faq-item__heading {
@@ -344,7 +338,8 @@ function toggleItem(id: string): void {
 }
 
 .faq-item__panel {
-  padding: 0 var(--space-5) var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--line-subtle);
 }
 
 .faq-item__answer {

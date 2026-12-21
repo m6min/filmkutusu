@@ -259,22 +259,27 @@ async function handleToggleLiked(item: UserFilmState): Promise<void> {
 }
 
 .library-page__tabs {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  max-width: 100%;
 }
 
 .library-page__tab {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: var(--touch-secondary);
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
   color: var(--text-soft);
   font-size: 13px;
   font-weight: 500;
@@ -288,9 +293,10 @@ async function handleToggleLiked(item: UserFilmState): Promise<void> {
 }
 
 .library-page__tab.is-active {
-  border-color: var(--accent);
+  border-color: rgba(255, 120, 84, 0.32);
   background: rgba(255, 120, 84, 0.16);
   color: var(--pearl);
+  font-weight: 600;
 }
 
 .library-page__tab:focus-visible {
@@ -323,10 +329,18 @@ async function handleToggleLiked(item: UserFilmState): Promise<void> {
   grid-template-columns: 84px minmax(0, 1fr);
   gap: 14px;
   padding: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   min-width: 0;
+  transition: border-color var(--motion-fast), transform var(--motion-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .library-card:hover {
+    border-color: var(--line-hover);
+  }
 }
 
 .library-card__poster-link {
@@ -385,8 +399,29 @@ async function handleToggleLiked(item: UserFilmState): Promise<void> {
   gap: 8px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 480px) {
+  .library-page__tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .library-page__tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 6px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .library-card__actions :deep(.app-button) {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-page__tab,
+  .library-card {
     transition: none;
   }
 }

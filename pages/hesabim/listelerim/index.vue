@@ -5,6 +5,7 @@ import AppBadge from '~/components/atoms/AppBadge.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
 import AppHeading from '~/components/atoms/AppHeading.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
+import AppPosterImage from '~/components/atoms/AppPosterImage.vue'
 import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import { useListsStore } from '~/stores/lists'
@@ -91,6 +92,27 @@ async function handleDelete(list: FilmList): Promise<void> {
         :key="list.id"
         class="list-card"
       >
+        <NuxtLink
+          :to="`/hesabim/listelerim/${list.id}`"
+          class="list-card__collage"
+          :aria-label="`${list.title} listesini aç`"
+        >
+          <div
+            v-for="slot in 4"
+            :key="slot"
+            class="list-card__slot"
+          >
+            <AppPosterImage
+              v-if="list.items[slot - 1]"
+              :src="list.items[slot - 1]?.filmPosterUrl"
+              :title="list.items[slot - 1]?.filmTitle ?? ''"
+              :year="list.items[slot - 1]?.filmYear"
+              aspect-ratio="2 / 3"
+            />
+            <div v-else class="list-card__slot-empty" aria-hidden="true" />
+          </div>
+        </NuxtLink>
+
         <div class="list-card__top">
           <AppBadge :tone="list.isPublic ? 'info' : 'neutral'" size="sm">
             {{ list.isPublic ? 'Herkese açık' : 'Gizli' }}
@@ -181,11 +203,46 @@ async function handleDelete(list: FilmList): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--line);
+  padding: 16px;
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   min-width: 0;
+  transition: border-color var(--motion-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list-card:hover {
+    border-color: var(--line-hover);
+  }
+}
+
+.list-card__collage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.list-card__collage:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.list-card__slot {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-input);
+  border: 1px solid var(--line-subtle);
+}
+
+.list-card__slot-empty {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(155deg, rgba(255, 247, 237, 0.04) 0%, rgba(18, 17, 16, 0.45) 100%);
 }
 
 .list-card__top {
@@ -242,6 +299,12 @@ async function handleDelete(list: FilmList): Promise<void> {
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-card {
+    transition: none;
+  }
 }
 </style>

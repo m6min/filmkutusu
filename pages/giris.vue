@@ -61,7 +61,7 @@ async function handleSubmit(): Promise<void> {
 <template>
   <section class="auth-page" aria-labelledby="login-heading">
     <header class="auth-page__header">
-      <AppHeading id="login-heading" :level="1" visual-size="lg">
+      <AppHeading id="login-heading" :level="1" visual-size="lg" eyebrow="Tekrar hoş geldin">
         Giriş yap
       </AppHeading>
       <p class="auth-page__subtitle">

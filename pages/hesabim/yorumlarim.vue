@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import AppAlert from '~/components/atoms/AppAlert.vue'
+import AppBadge from '~/components/atoms/AppBadge.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
 import AppCheckbox from '~/components/atoms/AppCheckbox.vue'
 import AppHeading from '~/components/atoms/AppHeading.vue'
@@ -98,7 +99,12 @@ async function handleDelete(review: Review): Promise<void> {
 <template>
   <div class="my-reviews-page">
     <header class="my-reviews-page__header">
-      <AppHeading :level="1" visual-size="lg">Yorumlarım</AppHeading>
+      <div class="my-reviews-page__title-row">
+        <AppHeading :level="1" visual-size="lg">Yorumlarım</AppHeading>
+        <AppBadge tone="neutral" size="sm">
+          {{ library.userReviews.value.length }} yorum
+        </AppBadge>
+      </div>
       <p class="my-reviews-page__subtitle">
         Yazdığın tüm film yorumlarını düzenleyebilir veya silebilirsin.
       </p>
@@ -230,6 +236,13 @@ async function handleDelete(review: Review): Promise<void> {
   gap: 6px;
 }
 
+.my-reviews-page__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .my-reviews-page__subtitle {
   margin: 0;
   color: var(--muted);
@@ -248,9 +261,11 @@ async function handleDelete(review: Review): Promise<void> {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  border: 1px solid var(--accent);
+  border: 1px solid rgba(255, 120, 84, 0.35);
+  border-top: 2px solid var(--accent);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .review-edit-form__rating {

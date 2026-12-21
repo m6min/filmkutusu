@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import AppAlert from '~/components/atoms/AppAlert.vue'
+import AppBadge from '~/components/atoms/AppBadge.vue'
+import AppButton from '~/components/atoms/AppButton.vue'
 import AppCheckbox from '~/components/atoms/AppCheckbox.vue'
 import AppHeading from '~/components/atoms/AppHeading.vue'
 import AppSelect from '~/components/atoms/AppSelect.vue'
@@ -46,6 +48,13 @@ const filteredEntries = computed<DiaryEntry[]>(() =>
   }),
 )
 
+const hasActiveFilters = computed(() => Boolean(selectedYear.value) || onlyRewatch.value)
+
+function resetFilters(): void {
+  selectedYear.value = ''
+  onlyRewatch.value = false
+}
+
 async function handleDelete(entry: DiaryEntry): Promise<void> {
   const ok = await library.deleteDiaryEntry(entry.id)
   if (ok) {
@@ -86,6 +95,20 @@ async function handleDelete(entry: DiaryEntry): Promise<void> {
         v-model="onlyRewatch"
         label="Yalnızca yeniden izlemeler"
       />
+
+      <div class="diary-page__filters-meta">
+        <AppBadge tone="neutral" size="sm">
+          {{ filteredEntries.length }} kayıt
+        </AppBadge>
+        <AppButton
+          v-if="hasActiveFilters"
+          variant="ghost"
+          size="compact"
+          @click="resetFilters"
+        >
+          Sıfırla
+        </AppButton>
+      </div>
     </div>
 
     <DiarySection
@@ -129,5 +152,20 @@ async function handleDelete(entry: DiaryEntry): Promise<void> {
 
 .diary-page__year {
   width: min(220px, 100%);
+}
+
+.diary-page__filters-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .diary-page__filters-meta {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 </style>

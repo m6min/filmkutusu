@@ -20,14 +20,26 @@ useSeoMeta({
 <template>
   <article class="legal-page">
     <header class="legal-page__header">
-      <p class="legal-page__eyebrow">Yasal bilgilendirme</p>
-      <AppHeading :level="1" visual-size="xl">Gizlilik politikası</AppHeading>
+      <AppHeading :level="1" visual-size="xl" eyebrow="Yasal bilgilendirme">
+        Gizlilik politikası
+      </AppHeading>
       <p class="legal-page__meta">Son güncelleme: Aralık 2026</p>
       <p class="legal-page__lead">
         filmkutusu, kullanıcı gizliliğini temel ilke olarak benimser. Bu sayfa hangi
         verilerin ne amaçla işlendiğini, nerede saklandığını ve haklarınızı açıklar.
       </p>
     </header>
+
+    <nav class="legal-toc" aria-label="İçindekiler">
+      <span class="legal-toc__label">İçindekiler</span>
+      <div class="legal-toc__links">
+        <a href="#privacy-collected" class="legal-toc__pill">1. Veriler</a>
+        <a href="#privacy-firebase" class="legal-toc__pill">2. Saklama</a>
+        <a href="#privacy-catalog" class="legal-toc__pill">3. Katalog</a>
+        <a href="#privacy-rights" class="legal-toc__pill">4. Haklar</a>
+        <a href="#privacy-security" class="legal-toc__pill">5. Güvenlik</a>
+      </div>
+    </nav>
 
     <section class="legal-section" aria-labelledby="privacy-collected">
       <AppHeading id="privacy-collected" :level="2" visual-size="md">
@@ -136,13 +148,55 @@ useSeoMeta({
   gap: var(--space-3);
 }
 
-.legal-page__eyebrow {
-  margin: 0;
-  color: var(--accent-soft);
-  font-size: 13px;
+.legal-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.legal-toc__label {
+  color: var(--muted);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.legal-toc__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legal-toc__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--motion-fast), color var(--motion-fast), background-color var(--motion-fast);
+}
+
+.legal-toc__pill:hover {
+  border-color: rgba(255, 120, 84, 0.4);
+  background: rgba(255, 120, 84, 0.14);
+  color: var(--pearl);
+}
+
+.legal-toc__pill:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .legal-page__meta {
@@ -163,9 +217,11 @@ useSeoMeta({
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-6);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: calc(var(--header-height) + 20px);
 }
 
 .legal-section__text {
@@ -201,6 +257,12 @@ useSeoMeta({
 @media (max-width: 640px) {
   .legal-section {
     padding: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-toc__pill {
+    transition: none;
   }
 }
 </style>
