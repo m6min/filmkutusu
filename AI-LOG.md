@@ -143,3 +143,28 @@ Bu dosya, `filmkutusu` projesinde gelistirme sureci boyunca yapay zeka araclarin
 - **Amac / Istem Ozeti:** `nuxt build` ve Express API acikken `nuxt generate` dogrulamalarinin yapilmasi; `README.md` (render modu tablosu dahil), `PROJE-ANLATIMI.md`, `RAPOR-TASLAGI.md` ve `DEMO-SENARYOSU.md` teslim belgelerinin olusturulmasi.
 - **Cikti Degerlendirmesi:** Uretim derlemesi, statik sayfa uretimi ve tum dokumantasyon dosyalari tamamlandi; gizli bilgi ve emoji taramasi temiz gecti.
 - **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+
+### Kayit 17 - Vite 7 `#app-manifest` ve Firestore Indeks Duzeltmeleri
+
+- **Tarih:** 2026-12-21
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** Gelistirme sunucusunda olusan Vite 7 `#app-manifest` pre-transform hatasinin giderilmesi ve yeni profil olustururken Firestore'da cikan bilesik indeks hatasinin kaldirilmasi.
+- **Cikti Degerlendirmesi:** `nuxt.config.ts` icine `experimental.appManifest: false` eklendi (`debb6fc`). `stores/library.ts` ve `stores/lists.ts` icindeki `where` + `orderBy` bilesik sorgulari tek alanli `where` ve istemci tarafli `.sort()` ile degistirildi (`889c9e7`).
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 18 - Header Profil Sadelemesi, Bento Profil ve Yorum Sayfalamasi
+
+- **Tarih:** 2026-12-21
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** Header'daki profil baglantisinin ikon-yalniz hale getirilmesi, `pages/hesabim/index.vue` profil sayfasinin varsayilan kapali duzenleme formlu bento duzenine gecirilmesi ve `pages/yorumlar.vue` sayfasina URL senkronlu sayfalama eklenmesi.
+- **Cikti Degerlendirmesi:** `SiteHeader.vue` ve `hesabim/index.vue` guncellendi (`a3cfe31`); `yorumlar.vue` icinde mevcut `PaginationBar` ile `?page=` senkronlu, sayfa basina 10 yorumlu sayfalama kuruldu (`36b2cdc`).
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
+
+### Kayit 19 - Paralel UI Modernizasyonu ve Misafir Header Davranisi
+
+- **Tarih:** 2026-12-22
+- **Arac:** Antigravity
+- **Amac / Istem Ozeti:** 2025-2026 karanlik-mod sinema UI trendleri dogrultusunda `HeroBanner.vue` korunarak tum uygulama yuzeylerinin 5 paralel paketle yenilenmesi; ardindan giris yapilmamisken ana sayfada header'in gizlenmesi ve metin konumunun optik olarak hizalanmasi.
+- **Cikti Degerlendirmesi:** Tasarim token'lari, dokunsal butonlar, cam modallar/cekmece (`<Transition>`), 4'lu liste afis kolajlari, kart hover koreografisi ve yasal/hesap sayfalari 5 ayri commit olarak yayinlandi (`c27b8fd`..`dbc49a5`). `SiteHeader.vue` icinde misafirlere gizleme (`5f1859d`) ve `HeroBanner.vue` icinde `has-header` tabanli dikey hizalama (`20e7f2b`) tamamlandi.
+- **Elle Yapilan Duzeltmeler:** Gerekmedi.
