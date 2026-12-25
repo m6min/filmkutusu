@@ -160,6 +160,10 @@ function handlePageChange(nextPage: number): void {
   }
 }
 
+function handleReviewUpdated(updated: Review): void {
+  reviews.value = reviews.value.map((item) => (item.id === updated.id ? updated : item))
+}
+
 async function handleDeleteReview(review: Review): Promise<void> {
   const ok = await library.deleteReview(review.id)
   if (ok) {
@@ -242,6 +246,7 @@ function handleClearFilter(): void {
         show-film
         empty-title="Eşleşen yorum bulunamadı"
         empty-description="Farklı bir film adı deneyebilir veya bir film sayfasından ilk yorumu sen yazabilirsin."
+        @updated="handleReviewUpdated"
         @delete="handleDeleteReview"
       />
 
