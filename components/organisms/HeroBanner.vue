@@ -316,7 +316,7 @@ function toggleSpoiler(): void {
   pointer-events: none;
   background:
     radial-gradient(600px circle at var(--mx, 30%) var(--my, 40%), rgba(255, 120, 84, 0.13), transparent 60%),
-    radial-gradient(900px 500px at 85% 110%, rgba(188, 61, 58, 0.25), transparent 70%);
+    radial-gradient(900px 500px at 85% 110%, rgba(34, 128, 77, 0.25), transparent 70%);
 }
 
 /* Analog film grain dokusu */

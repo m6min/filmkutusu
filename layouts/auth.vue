@@ -123,7 +123,7 @@ import ToastContainer from '~/components/organisms/ToastContainer.vue'
   background: radial-gradient(
     circle,
     rgba(255, 120, 84, 0.14) 0%,
-    rgba(188, 61, 58, 0.06) 42%,
+    rgba(34, 128, 77, 0.08) 42%,
     transparent 72%
   );
   pointer-events: none;

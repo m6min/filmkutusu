@@ -27,8 +27,8 @@
   --accent-hover: #ff9476;
   --accent-soft: #ffb08f;
   --on-accent: #21120d;
-  --priority: #bc3d3a;
-  --priority-hover: #a93230;
+  --priority: #22804d;
+  --priority-hover: #1b6b40;
 
   /* Puanlama ve kenarlık renkleri */
   --rating: #ffd27a;
@@ -99,7 +99,7 @@
   --shadow-float: 0 20px 48px -16px rgba(0, 0, 0, 0.68);
   --shadow-modal: 0 28px 72px -16px rgba(0, 0, 0, 0.78);
   --shadow-accent: 0 10px 28px -8px rgba(255, 120, 84, 0.45);
-  --shadow-priority: 0 10px 28px -8px rgba(188, 61, 58, 0.48);
+  --shadow-priority: 0 10px 28px -8px rgba(34, 128, 77, 0.48);
 
   /* Hareket geçişleri */
   --motion: 180ms ease;
