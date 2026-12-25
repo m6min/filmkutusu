@@ -113,6 +113,10 @@ async function handleSubmit(): Promise<void> {
       formOpen.value = false
       emit('saved', created)
     }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Günlük kaydı eklenemedi.'
+    formError.value = msg
+    toast.error(msg)
   } finally {
     submitting.value = false
   }
@@ -165,6 +169,10 @@ async function handleSaveEdit(entry: DiaryEntry): Promise<void> {
       editError.value = msg
       toast.error(msg)
     }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Günlük kaydı güncellenemedi.'
+    editError.value = msg
+    toast.error(msg)
   } finally {
     editSaving.value = false
   }

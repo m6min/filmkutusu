@@ -121,6 +121,9 @@ async function handleSaveEdit(review: Review): Promise<void> {
     } else {
       toast.error(libraryStore.error || 'Yorum güncellenemedi.')
     }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Yorum güncellenemedi.'
+    toast.error(msg)
   } finally {
     saving.value = false
   }

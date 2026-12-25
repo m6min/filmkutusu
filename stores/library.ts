@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { acceptHMRUpdate, defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import {
   addDoc,
@@ -491,3 +491,7 @@ export const useLibraryStore = defineStore('library', () => {
     deleteDiaryEntry,
   }
 })
+
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useLibraryStore, import.meta.hot))
+}

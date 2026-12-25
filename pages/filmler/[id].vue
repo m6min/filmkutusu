@@ -24,7 +24,7 @@ import { useLibrary } from '~/composables/useLibrary'
 import { useToast } from '~/composables/useToast'
 import { useListsStore } from '~/stores/lists'
 import { useUiStore } from '~/stores/ui'
-import type { BreadcrumbItem, FilmRatingValue, FilmSummary, Review, SelectOption } from '~/types'
+import type { BreadcrumbItem, DiaryEntry, FilmRatingValue, FilmSummary, Review, SelectOption } from '~/types'
 import { formatCompactCount, formatRuntime, slugifyTr } from '~/utils/format'
 import { validateReviewDraftFields } from '~/utils/validators'
 
@@ -266,6 +266,15 @@ async function handleReviewSubmit(): Promise<void> {
   }
 }
 
+async function handleDeleteDiaryEntry(entry: DiaryEntry): Promise<void> {
+  const ok = await library.deleteDiaryEntry(entry.id)
+  if (ok) {
+    toast.success('Günlük kaydı silindi.')
+  } else {
+    toast.error(library.error.value || 'Günlük kaydı silinemedi.')
+  }
+}
+
 async function handleDeleteReview(review: Review): Promise<void> {
   const ok = await library.deleteReview(review.id)
   if (ok) {
@@ -457,6 +466,7 @@ const backdropStyle = computed(() => {
           <DiarySection
             :film="film"
             :entries="filmDiaryEntries"
+            @delete="handleDeleteDiaryEntry"
           />
         </div>
 
