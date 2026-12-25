@@ -442,6 +442,25 @@ export const useLibraryStore = defineStore('library', () => {
     }
   }
 
+  function syncAuthorProfile(
+    targetUid: string,
+    patch: { authorUsername?: string; authorAvatarColor?: string },
+  ): void {
+    if (!targetUid) return
+    const applyPatch = (item: Review): Review => {
+      if (item.uid !== targetUid) return item
+      return {
+        ...item,
+        ...(patch.authorUsername !== undefined ? { authorUsername: patch.authorUsername } : {}),
+        ...(patch.authorAvatarColor !== undefined
+          ? { authorAvatarColor: patch.authorAvatarColor }
+          : {}),
+      }
+    }
+    userReviews.value = userReviews.value.map(applyPatch)
+    publicReviews.value = publicReviews.value.map(applyPatch)
+  }
+
   async function deleteDiaryEntry(entryId: string): Promise<boolean> {
     const db = getDb()
     if (!db) {
@@ -489,6 +508,7 @@ export const useLibraryStore = defineStore('library', () => {
     addDiaryEntry,
     updateDiaryEntry,
     deleteDiaryEntry,
+    syncAuthorProfile,
   }
 })
 

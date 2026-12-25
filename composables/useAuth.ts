@@ -60,6 +60,22 @@ export function useAuth() {
     listsStore.reset()
   }
 
+  async function updateUserProfile(patch: {
+    username?: string
+    bio?: string
+    avatarColor?: string
+    favoriteGenreSlugs?: string[]
+  }): Promise<boolean> {
+    const ok = await authStore.updateUserProfile(patch)
+    if (ok && authStore.uid && authStore.profile) {
+      libraryStore.syncAuthorProfile(authStore.uid, {
+        authorUsername: authStore.profile.username,
+        authorAvatarColor: authStore.profile.avatarColor,
+      })
+    }
+    return ok
+  }
+
   return {
     profile,
     uid,
@@ -75,7 +91,7 @@ export function useAuth() {
     register,
     logout,
     resetPassword: authStore.resetPassword,
-    updateUserProfile: authStore.updateUserProfile,
+    updateUserProfile,
     clearError: authStore.clearError,
   }
 }

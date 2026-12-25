@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { acceptHMRUpdate, defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import {
   createUserWithEmailAndPassword,
@@ -11,7 +11,17 @@ import {
   type Unsubscribe,
   type User,
 } from 'firebase/auth'
-import { doc, getDoc, setDoc, updateDoc, type Firestore } from 'firebase/firestore'
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  setDoc,
+  updateDoc,
+  where,
+  type Firestore,
+} from 'firebase/firestore'
 import type { UserProfile } from '~/types'
 import { mapFirebaseError } from '~/utils/firebaseErrors'
 import { slugifyTr } from '~/utils/format'
@@ -314,6 +324,8 @@ export const useAuthStore = defineStore('auth', () => {
     error.value = null
 
     try {
+      const prevUsername = profile.value.username
+      const prevAvatarColor = profile.value.avatarColor
       const updatedFields = {
         username:
           patch.username !== undefined
@@ -337,6 +349,28 @@ export const useAuthStore = defineStore('auth', () => {
         ...profile.value,
         ...updatedFields,
       }
+
+      if (
+        updatedFields.avatarColor !== prevAvatarColor ||
+        updatedFields.username !== prevUsername
+      ) {
+        try {
+          const snap = await getDocs(
+            query(collection(db, 'reviews'), where('uid', '==', uid.value)),
+          )
+          await Promise.allSettled(
+            snap.docs.map((docSnap) =>
+              updateDoc(docSnap.ref, {
+                authorAvatarColor: updatedFields.avatarColor,
+                authorUsername: updatedFields.username,
+              }),
+            ),
+          )
+        } catch {
+          // Profil guncellemesi tamamlandigi icin yorum senkron hatasi akisi bozmaz.
+        }
+      }
+
       return true
     } catch (err) {
       error.value = mapFirebaseError(err, 'Profil güncellenirken bir hata oluştu.')
@@ -369,3 +403,7 @@ export const useAuthStore = defineStore('auth', () => {
     clearError,
   }
 })
+
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useAuthStore, import.meta.hot))
+}
