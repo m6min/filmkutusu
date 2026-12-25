@@ -15,7 +15,6 @@ const router = useRouter()
 
 const searchQuery = ref('')
 const isHome = computed(() => route.path === '/')
-const showHeader = computed(() => !isHome.value || auth.isAuthenticated.value)
 const menuOpen = computed(() => uiStore.mobileMenuOpen)
 const watchlistCount = computed(() => libraryStore.watchlist.length)
 
@@ -31,12 +30,6 @@ watch(
     uiStore.setMobileMenuOpen(false)
   },
 )
-
-watch(showHeader, (visible) => {
-  if (!visible) {
-    uiStore.setMobileMenuOpen(false)
-  }
-})
 
 function handleSearchSubmit(query: string): void {
   const trimmed = query.trim()
@@ -67,7 +60,6 @@ function closeMenu(): void {
 
 <template>
   <header
-    v-if="showHeader"
     class="site-header"
     :class="{ 'over-hero': isHome, 'menu-open': menuOpen }"
     @keydown.esc="closeMenu"
