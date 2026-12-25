@@ -54,15 +54,6 @@ import ToastContainer from '~/components/organisms/ToastContainer.vue'
     var(--ink);
 }
 
-.layout-auth::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--priority);
-  pointer-events: none;
-}
-
 .layout-auth__header {
   padding-block: 20px;
 }

@@ -46,8 +46,6 @@ function goFilms(): void {
 
 <template>
   <div class="error-page">
-    <div class="error-page__accent-line" aria-hidden="true" />
-
     <main class="error-page__main">
       <div class="error-page__card">
         <p class="error-page__brand">filmkutusu</p>
@@ -81,12 +79,6 @@ function goFilms(): void {
   flex-direction: column;
   background: var(--ink);
   color: var(--pearl);
-}
-
-.error-page__accent-line {
-  height: 3px;
-  width: 100%;
-  background: var(--accent);
 }
 
 .error-page__main {

@@ -106,17 +106,6 @@
   flex-shrink: 0;
 }
 
-/* Tüm ekranların üst kenarında ince marka vurgu çizgisi. */
-.site-header::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--priority);
-  pointer-events: none;
-  z-index: calc(var(--z-header) + 1);
-}
-
 .button:disabled,
 .text-link:disabled {
   opacity: 0.5;
