@@ -212,7 +212,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--line-subtle);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 14% 12%, rgba(255, 120, 84, 0.14), transparent 44%),
+    radial-gradient(circle at 14% 12%, rgba(var(--accent-rgb), 0.14), transparent 44%),
     radial-gradient(circle at 82% 8%, rgba(255, 210, 122, 0.08), transparent 40%),
     var(--glass-bg-strong);
   box-shadow: var(--shadow-modal);

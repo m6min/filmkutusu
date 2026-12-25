@@ -119,8 +119,8 @@ const accountLinks: Array<{ to: string; label: string; icon: IconName; exact?: b
 }
 
 .layout-account__link.is-active {
-  border-color: rgba(255, 120, 84, 0.32);
-  background: rgba(255, 120, 84, 0.14);
+  border-color: rgba(var(--accent-rgb), 0.32);
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent-soft);
   font-weight: 600;
 }

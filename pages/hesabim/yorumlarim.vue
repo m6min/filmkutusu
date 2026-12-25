@@ -261,7 +261,7 @@ async function handleDelete(review: Review): Promise<void> {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  border: 1px solid rgba(255, 120, 84, 0.35);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
   border-top: 2px solid var(--accent);
   border-radius: var(--radius-lg);
   background: var(--surface);

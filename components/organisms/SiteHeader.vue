@@ -304,8 +304,8 @@ function closeMenu(): void {
 
 .site-header__link.is-selected {
   color: var(--pearl);
-  background: rgba(255, 120, 84, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(255, 120, 84, 0.18);
+  background: rgba(var(--accent-rgb), 0.08);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.18);
 }
 
 .site-header__link.is-selected::after {
@@ -316,8 +316,8 @@ function closeMenu(): void {
 .site-header__login-link.is-selected,
 .site-header__account-link.is-selected {
   color: var(--pearl);
-  background: rgba(255, 120, 84, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(255, 120, 84, 0.24);
+  background: rgba(var(--accent-rgb), 0.12);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.24);
 }
 
 .site-header__search {

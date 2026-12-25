@@ -74,7 +74,7 @@ const emit = defineEmits<{
   border: 1px solid var(--line-subtle);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 50% 0%, rgba(255, 120, 84, 0.1) 0%, transparent 62%),
+    radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.1) 0%, transparent 62%),
     var(--surface);
   box-shadow: var(--shadow-card);
   text-align: center;
@@ -86,11 +86,11 @@ const emit = defineEmits<{
   justify-content: center;
   width: 60px;
   height: 60px;
-  border: 1px solid rgba(255, 120, 84, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius-pill);
-  background: rgba(255, 120, 84, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent-soft);
-  box-shadow: 0 0 28px -6px rgba(255, 120, 84, 0.32);
+  box-shadow: 0 0 28px -6px rgba(var(--accent-rgb), 0.32);
 }
 
 .empty-state__description {

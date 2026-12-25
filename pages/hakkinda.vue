@@ -203,8 +203,8 @@ const features: FeatureItem[] = [
   width: fit-content;
   padding: 2px 8px;
   border-radius: var(--radius-xs);
-  border: 1px solid rgba(255, 120, 84, 0.28);
-  background: rgba(255, 120, 84, 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-soft);
   font-family: var(--font-heading);
   font-size: 11px;

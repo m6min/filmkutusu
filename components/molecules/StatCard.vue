@@ -65,9 +65,9 @@ withDefaults(
   justify-content: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(255, 120, 84, 0.22);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   border-radius: var(--radius-md);
-  background: rgba(255, 120, 84, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-soft);
   flex-shrink: 0;
 }

@@ -98,7 +98,7 @@ const emit = defineEmits<{
   border-color: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
-  box-shadow: 0 6px 18px -6px rgba(255, 120, 84, 0.55);
+  box-shadow: 0 6px 18px -6px rgba(var(--accent-rgb), 0.55);
 }
 
 .app-chip.is-disabled,
@@ -156,7 +156,7 @@ const emit = defineEmits<{
   }
 
   .app-chip__remove:hover:not(:disabled) {
-    background: rgba(255, 120, 84, 0.18);
+    background: rgba(var(--accent-rgb), 0.18);
     color: var(--pearl);
   }
 }

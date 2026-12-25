@@ -127,7 +127,7 @@ function onChange(event: Event): void {
 .app-checkbox__input:checked + .app-checkbox__box {
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 120, 84, 0.18);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
 }
 
 .app-checkbox.is-invalid .app-checkbox__box {

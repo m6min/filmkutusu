@@ -293,8 +293,8 @@ async function handleToggleLiked(item: UserFilmState): Promise<void> {
 }
 
 .library-page__tab.is-active {
-  border-color: rgba(255, 120, 84, 0.32);
-  background: rgba(255, 120, 84, 0.16);
+  border-color: rgba(var(--accent-rgb), 0.32);
+  background: rgba(var(--accent-rgb), 0.16);
   color: var(--pearl);
   font-weight: 600;
 }
@@ -314,7 +314,7 @@ async function handleToggleLiked(item: UserFilmState): Promise<void> {
 }
 
 .library-page__tab.is-active .library-page__count {
-  background: rgba(255, 120, 84, 0.25);
+  background: rgba(var(--accent-rgb), 0.25);
   color: var(--accent-soft);
 }
 

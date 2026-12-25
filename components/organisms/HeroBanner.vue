@@ -315,7 +315,7 @@ function toggleSpoiler(): void {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(600px circle at var(--mx, 30%) var(--my, 40%), rgba(255, 120, 84, 0.13), transparent 60%),
+    radial-gradient(600px circle at var(--mx, 30%) var(--my, 40%), rgba(var(--accent-rgb), 0.13), transparent 60%),
     radial-gradient(900px 500px at 85% 110%, rgba(34, 128, 77, 0.25), transparent 70%);
 }
 
@@ -486,8 +486,8 @@ function toggleSpoiler(): void {
 
 .hero-banner__btn-primary {
   background: var(--accent);
-  color: #1a0f0b;
-  box-shadow: 0 10px 40px -10px rgba(255, 120, 84, 0.7);
+  color: var(--on-accent);
+  box-shadow: 0 10px 40px -10px rgba(var(--accent-rgb), 0.7);
 }
 
 .hero-banner__btn-ghost {
@@ -501,7 +501,7 @@ function toggleSpoiler(): void {
 @media (hover: hover) and (pointer: fine) {
   .hero-banner__btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 18px 50px -10px rgba(255, 120, 84, 0.9);
+    box-shadow: 0 18px 50px -10px rgba(var(--accent-rgb), 0.9);
   }
 
   .hero-banner__btn-ghost:hover {

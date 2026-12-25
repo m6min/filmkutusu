@@ -123,7 +123,7 @@ function onChange(event: Event): void {
   border-color: var(--accent-soft);
   box-shadow:
     inset 0 1px 2px rgba(0, 0, 0, 0.35),
-    0 0 0 3px rgba(255, 120, 84, 0.16);
+    0 0 0 3px rgba(var(--accent-rgb), 0.16);
 }
 
 .app-select.is-invalid {

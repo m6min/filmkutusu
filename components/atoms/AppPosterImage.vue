@@ -109,7 +109,7 @@ function onError(): void {
   border: 1px solid var(--line);
   border-radius: inherit;
   background:
-    radial-gradient(circle at 80% 15%, rgba(255, 120, 84, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 15%, rgba(var(--accent-rgb), 0.16), transparent 55%),
     linear-gradient(165deg, var(--surface-raised) 0%, var(--surface) 52%, var(--ink) 100%);
   color: var(--pearl);
 }

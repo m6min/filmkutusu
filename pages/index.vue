@@ -244,10 +244,10 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   margin-top: 8px;
   padding: 48px 32px;
   border: 1px solid var(--line-subtle);
-  border-top-color: rgba(255, 176, 143, 0.35);
+  border-top-color: rgba(var(--accent-soft-rgb), 0.35);
   border-radius: 20px;
   background:
-    radial-gradient(ellipse 68% 90% at 50% 0%, rgba(255, 120, 84, 0.16), transparent 68%),
+    radial-gradient(ellipse 68% 90% at 50% 0%, rgba(var(--accent-rgb), 0.16), transparent 68%),
     linear-gradient(180deg, var(--surface-raised) 0%, var(--surface) 100%);
   box-shadow: var(--shadow-card);
   display: flex;

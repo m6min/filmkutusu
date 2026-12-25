@@ -493,7 +493,7 @@ async function handleSaveProfile(): Promise<void> {
   width: 360px;
   height: 360px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 120, 84, 0.16) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.16) 0%, transparent 70%);
   pointer-events: none;
 }
 

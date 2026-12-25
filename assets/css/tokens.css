@@ -23,10 +23,12 @@
   --placeholder: #c1b5a7;
 
   /* Vurgu ve aksiyon renkleri */
-  --accent: #ff7854;
-  --accent-hover: #ff9476;
-  --accent-soft: #ffb08f;
-  --on-accent: #21120d;
+  --accent: #34d37b;
+  --accent-hover: #4fe08f;
+  --accent-soft: #7eebb0;
+  --accent-rgb: 52, 211, 123;
+  --accent-soft-rgb: 126, 235, 176;
+  --on-accent: #091d12;
   --priority: #22804d;
   --priority-hover: #1b6b40;
 
@@ -98,7 +100,7 @@
   --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
   --shadow-float: 0 20px 48px -16px rgba(0, 0, 0, 0.68);
   --shadow-modal: 0 28px 72px -16px rgba(0, 0, 0, 0.78);
-  --shadow-accent: 0 10px 28px -8px rgba(255, 120, 84, 0.45);
+  --shadow-accent: 0 10px 28px -8px rgba(var(--accent-rgb), 0.42);
   --shadow-priority: 0 10px 28px -8px rgba(34, 128, 77, 0.48);
 
   /* Hareket geçişleri */

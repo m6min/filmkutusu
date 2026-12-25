@@ -252,7 +252,7 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   border: 1px solid var(--line-subtle);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(ellipse 60% 100% at 96% 12%, rgba(255, 120, 84, 0.1), transparent 62%),
+    radial-gradient(ellipse 60% 100% at 96% 12%, rgba(var(--accent-rgb), 0.1), transparent 62%),
     linear-gradient(145deg, var(--surface-raised) 0%, var(--surface) 100%);
   box-shadow: var(--shadow-card);
 }
@@ -264,10 +264,10 @@ async function handleToggleWatchlist(film: FilmSummary): Promise<void> {
   width: 64px;
   height: 64px;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 120, 84, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(145deg, rgba(255, 120, 84, 0.18), rgba(255, 120, 84, 0.04)),
+    linear-gradient(145deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent-rgb), 0.04)),
     var(--surface-raised);
   color: var(--pearl);
   font-family: var(--font-heading);

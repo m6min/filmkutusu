@@ -50,7 +50,7 @@ import ToastContainer from '~/components/organisms/ToastContainer.vue'
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(circle at 20% 0%, rgba(255, 120, 84, 0.12), transparent 45%),
+    radial-gradient(circle at 20% 0%, rgba(var(--accent-rgb), 0.12), transparent 45%),
     var(--ink);
 }
 
@@ -122,7 +122,7 @@ import ToastContainer from '~/components/organisms/ToastContainer.vue'
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 120, 84, 0.14) 0%,
+    rgba(var(--accent-rgb), 0.14) 0%,
     rgba(34, 128, 77, 0.08) 42%,
     transparent 72%
   );

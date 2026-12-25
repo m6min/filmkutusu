@@ -136,7 +136,7 @@ a.button:focus-visible,
     transform: translateY(-1px);
     box-shadow:
       inset 0 1px 0 rgba(255, 247, 237, 0.34),
-      0 14px 34px -8px rgba(255, 120, 84, 0.56);
+      0 14px 34px -8px rgba(var(--accent-rgb), 0.56);
   }
 
   .button.secondary:hover:not(:disabled) {

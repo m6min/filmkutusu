@@ -273,7 +273,7 @@ function toggleItem(id: string): void {
 }
 
 .faq-item.is-open {
-  border-color: rgba(255, 120, 84, 0.32);
+  border-color: rgba(var(--accent-rgb), 0.32);
   border-left-color: var(--accent);
 }
 

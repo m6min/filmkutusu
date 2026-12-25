@@ -49,8 +49,8 @@ withDefaults(
 }
 
 .tone-accent {
-  background: rgba(255, 120, 84, 0.16);
-  border-color: rgba(255, 120, 84, 0.4);
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.4);
   color: var(--accent-soft);
 }
 

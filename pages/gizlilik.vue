@@ -189,8 +189,8 @@ useSeoMeta({
 }
 
 .legal-toc__pill:hover {
-  border-color: rgba(255, 120, 84, 0.4);
-  background: rgba(255, 120, 84, 0.14);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--pearl);
 }
 
