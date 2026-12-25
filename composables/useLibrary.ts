@@ -177,6 +177,7 @@ export function useLibrary() {
     updateReview: libraryStore.updateReview,
     deleteReview: libraryStore.deleteReview,
     submitDiaryEntry,
+    updateDiaryEntry: libraryStore.updateDiaryEntry,
     deleteDiaryEntry: libraryStore.deleteDiaryEntry,
   }
 }

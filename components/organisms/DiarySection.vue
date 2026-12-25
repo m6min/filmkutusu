@@ -36,6 +36,7 @@ const emit = defineEmits<{
   edit: [entry: DiaryEntry]
   delete: [entry: DiaryEntry]
   saved: [entry: DiaryEntry]
+  updated: [entry: DiaryEntry]
 }>()
 
 const library = useLibrary()
@@ -44,6 +45,24 @@ const toast = useToast()
 const formOpen = ref(props.showAddForm)
 const submitting = ref(false)
 const formError = ref<string | null>(null)
+
+const editingId = ref<string | null>(null)
+const editSaving = ref(false)
+const editError = ref<string | null>(null)
+
+const editDraft = reactive<{
+  watchedDate: string
+  rating: FilmRatingValue | null
+  liked: boolean
+  rewatch: boolean
+  note: string
+}>({
+  watchedDate: formatDateInputValue(null),
+  rating: null,
+  liked: false,
+  rewatch: false,
+  note: '',
+})
 
 const draft = reactive<{
   watchedDate: string
@@ -99,7 +118,62 @@ async function handleSubmit(): Promise<void> {
   }
 }
 
+function startEdit(entry: DiaryEntry): void {
+  editingId.value = entry.id
+  editDraft.watchedDate = entry.watchedDate
+  editDraft.rating = entry.rating
+  editDraft.liked = entry.liked
+  editDraft.rewatch = entry.rewatch
+  editDraft.note = entry.note
+  editError.value = null
+  emit('edit', entry)
+}
+
+function cancelEdit(): void {
+  editingId.value = null
+  editError.value = null
+}
+
+async function handleSaveEdit(entry: DiaryEntry): Promise<void> {
+  if (!editDraft.watchedDate) {
+    editError.value = 'İzleme tarihini seçmelisin.'
+    return
+  }
+
+  editSaving.value = true
+  editError.value = null
+  try {
+    const patch = {
+      watchedDate: editDraft.watchedDate,
+      rating: editDraft.rating,
+      liked: editDraft.liked,
+      rewatch: editDraft.rewatch,
+      note: editDraft.note.trim(),
+    }
+    const ok = await library.updateDiaryEntry(entry.id, patch)
+    if (ok) {
+      const updatedEntry: DiaryEntry = {
+        ...entry,
+        ...patch,
+        updatedAt: new Date().toISOString(),
+      }
+      toast.success('Günlük kaydı güncellendi.')
+      emit('updated', updatedEntry)
+      editingId.value = null
+    } else {
+      const msg = library.error.value || 'Günlük kaydı güncellenemedi.'
+      editError.value = msg
+      toast.error(msg)
+    }
+  } finally {
+    editSaving.value = false
+  }
+}
+
 async function handleDelete(entry: DiaryEntry): Promise<void> {
+  if (editingId.value === entry.id) {
+    cancelEdit()
+  }
   emit('delete', entry)
   if (props.entries !== undefined) return
   const ok = await library.deleteDiaryEntry(entry.id)
@@ -203,13 +277,82 @@ async function handleDelete(entry: DiaryEntry): Promise<void> {
     />
 
     <div v-else class="diary-section__list">
-      <DiaryRow
-        v-for="entry in resolvedEntries"
-        :key="entry.id"
-        :entry="entry"
-        @edit="emit('edit', $event)"
-        @delete="handleDelete"
-      />
+      <template v-for="entry in resolvedEntries" :key="entry.id">
+        <form
+          v-if="editingId === entry.id"
+          class="diary-section__form diary-section__form--edit"
+          novalidate
+          @submit.prevent="handleSaveEdit(entry)"
+        >
+          <AppHeading :level="3" visual-size="sm">
+            {{ entry.filmTitle }} kaydını düzenle
+          </AppHeading>
+
+          <AppAlert v-if="editError" tone="error" :message="editError" />
+
+          <div class="diary-section__row">
+            <FormField label="İzleme tarihi" :for="`diary-edit-date-${entry.id}`" required>
+              <template #default="{ id }">
+                <AppInput
+                  :id="id"
+                  v-model="editDraft.watchedDate"
+                  type="date"
+                  :disabled="editSaving"
+                />
+              </template>
+            </FormField>
+
+            <div class="diary-section__rating">
+              <span class="diary-section__label">Puanın</span>
+              <StarRatingInput v-model="editDraft.rating" :disabled="editSaving" />
+            </div>
+          </div>
+
+          <FormField label="Kısa not" :for="`diary-edit-note-${entry.id}`">
+            <template #default="{ id }">
+              <AppTextarea
+                :id="id"
+                v-model="editDraft.note"
+                :rows="2"
+                :maxlength="300"
+                placeholder="Bu izlemede sende kalan bir detay..."
+                :disabled="editSaving"
+              />
+            </template>
+          </FormField>
+
+          <div class="diary-section__checks">
+            <AppCheckbox
+              :id="`diary-edit-liked-${entry.id}`"
+              v-model="editDraft.liked"
+              label="Bu filmi beğendim"
+              :disabled="editSaving"
+            />
+            <AppCheckbox
+              :id="`diary-edit-rewatch-${entry.id}`"
+              v-model="editDraft.rewatch"
+              label="Yeniden izleme"
+              :disabled="editSaving"
+            />
+          </div>
+
+          <div class="diary-section__actions">
+            <AppButton variant="ghost" :disabled="editSaving" @click="cancelEdit">
+              Vazgeç
+            </AppButton>
+            <AppButton type="submit" variant="primary" :loading="editSaving">
+              Kaydet
+            </AppButton>
+          </div>
+        </form>
+
+        <DiaryRow
+          v-else
+          :entry="entry"
+          @edit="startEdit"
+          @delete="handleDelete"
+        />
+      </template>
     </div>
   </section>
 </template>

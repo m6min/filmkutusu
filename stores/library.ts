@@ -410,6 +410,38 @@ export const useLibraryStore = defineStore('library', () => {
     }
   }
 
+  async function updateDiaryEntry(
+    entryId: string,
+    patch: Partial<Pick<DiaryEntry, 'watchedDate' | 'rating' | 'liked' | 'rewatch' | 'note'>>,
+  ): Promise<boolean> {
+    const db = getDb()
+    if (!db) {
+      error.value = 'Firebase bağlantısı hazır değil.'
+      return false
+    }
+
+    const updatedAt = new Date().toISOString()
+    const payload: Partial<Pick<DiaryEntry, 'watchedDate' | 'rating' | 'liked' | 'rewatch' | 'note' | 'updatedAt'>> = {
+      ...patch,
+      updatedAt,
+    }
+    if (patch.note !== undefined) {
+      payload.note = patch.note.trim()
+    }
+
+    error.value = null
+    try {
+      await updateDoc(doc(db, 'diaryEntries', entryId), payload)
+      diaryEntries.value = diaryEntries.value
+        .map((item) => (item.id === entryId ? { ...item, ...payload } : item))
+        .sort((a, b) => b.watchedDate.localeCompare(a.watchedDate))
+      return true
+    } catch (err) {
+      error.value = mapFirebaseError(err, 'Günlük kaydı güncellenemedi.')
+      return false
+    }
+  }
+
   async function deleteDiaryEntry(entryId: string): Promise<boolean> {
     const db = getDb()
     if (!db) {
@@ -455,6 +487,7 @@ export const useLibraryStore = defineStore('library', () => {
     updateReview,
     deleteReview,
     addDiaryEntry,
+    updateDiaryEntry,
     deleteDiaryEntry,
   }
 })
