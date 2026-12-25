@@ -13,12 +13,6 @@ interface WallFilm {
   variant: string
 }
 
-interface ActivityItem {
-  user: string
-  film: string
-  rating: string
-}
-
 const props = withDefaults(
   defineProps<{
     banner?: Banner | null
@@ -131,8 +125,6 @@ const sampleAvatars: ReadonlyArray<{ name: string; color: string }> = [
   { name: 'can.ozkan', color: '#5B4B9E' },
 ]
 
-const sampleNames = ['Mert', 'Zeynep', 'Can', 'Elif', 'Deniz', 'Burak']
-
 const featuredRatingCard = computed(() => {
   const film = posterFilms.value[0] ?? props.films[0]
   if (!film) {
@@ -147,26 +139,6 @@ const featuredRatingCard = computed(() => {
     title: film.title,
     rating: formatShortRating(film.rating),
   }
-})
-
-const fallbackActivities: ReadonlyArray<ActivityItem> = [
-  { user: 'Mert', film: 'Past Lives', rating: '4,5' },
-  { user: 'Zeynep', film: 'Kış Uykusu', rating: '5' },
-  { user: 'Can', film: 'Drive', rating: '4' },
-  { user: 'Elif', film: 'Her', rating: '4,5' },
-  { user: 'Deniz', film: 'Arrival', rating: '5' },
-  { user: 'Burak', film: 'Whiplash', rating: '4,5' },
-]
-
-const tickerItems = computed<ActivityItem[]>(() => {
-  const source = props.films.length >= 6
-    ? props.films.slice(0, 6).map((film, index) => ({
-        user: sampleNames[index % sampleNames.length] ?? 'Mert',
-        film: film.title,
-        rating: formatShortRating(film.rating),
-      }))
-    : [...fallbackActivities]
-  return [...source, ...source]
 })
 
 function markPosterFailed(key: string): void {
@@ -319,22 +291,6 @@ function toggleSpoiler(): void {
         </div>
       </div>
     </div>
-
-    <div class="hero-banner__ticker" aria-hidden="true">
-      <div class="hero-banner__ticker-track">
-        <span
-          v-for="(activity, index) in tickerItems"
-          :key="`tk-${index}-${activity.user}-${activity.film}`"
-          class="hero-banner__ticker-item"
-        >
-          <b>{{ activity.user }}</b> {{ activity.film }} izledi
-          <em class="hero-banner__ticker-rating">
-            <AppIcon name="star" :size="13" />
-            <span>{{ activity.rating }}</span>
-          </em>
-        </span>
-      </div>
-    </div>
   </section>
 </template>
 
@@ -345,7 +301,7 @@ function toggleSpoiler(): void {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: clamp(88px, 11svh, 112px) clamp(20px, 5vw, 88px) clamp(64px, 8svh, 80px);
+  padding: clamp(88px, 11svh, 112px) clamp(20px, 5vw, 88px) clamp(36px, 5svh, 56px);
   overflow: hidden;
   isolation: isolate;
   background: var(--ink);
@@ -862,60 +818,11 @@ function toggleSpoiler(): void {
   border-radius: var(--radius-xs);
 }
 
-/* Alt canli aktivite bandi */
-.hero-banner__ticker {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  border-top: 1px solid rgba(255, 247, 237, 0.08);
-  padding: 14px 0;
-  overflow: hidden;
-  background: linear-gradient(90deg, var(--ink), transparent 10%, transparent 90%, var(--ink));
-}
-
-.hero-banner__ticker-track {
-  display: flex;
-  gap: 48px;
-  width: max-content;
-  font-size: 13px;
-  color: var(--muted);
-  animation: hero-tk 40s linear infinite;
-}
-
-.hero-banner__ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.hero-banner__ticker-item b {
-  color: var(--pearl);
-  font-weight: 500;
-}
-
-.hero-banner__ticker-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: var(--rating);
-  font-style: normal;
-  font-weight: 500;
-}
-
-@keyframes hero-tk {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (max-width: 960px) {
   .hero-banner {
     min-height: auto;
     padding-top: 96px;
-    padding-bottom: 84px;
+    padding-bottom: 48px;
   }
 
   .hero-banner__inner {
@@ -940,7 +847,7 @@ function toggleSpoiler(): void {
 
 @media (max-width: 600px) {
   .hero-banner {
-    padding: 92px 18px 76px;
+    padding: 92px 18px 40px;
   }
 
   .hero-banner__title {
@@ -1002,8 +909,7 @@ function toggleSpoiler(): void {
   .hero-banner__cta,
   .hero-banner__proof,
   .hero-banner__col,
-  .hero-banner__float,
-  .hero-banner__ticker-track {
+  .hero-banner__float {
     animation: none !important;
     transition: none !important;
   }
